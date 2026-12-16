@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "schema": {
   "id": "chuỗi duy nhất, dạng kebab-case",
   "category": "connector | stock_phrase | structure | formatting | punctuation | register | lexical",
@@ -19,7 +19,7 @@
    "id": "para-open-connector",
    "category": "connector",
    "pattern": "(?m)^[ \\t]*(?:[-*•][ \\t]+)?(?:Ngoài ra|Bên cạnh đó|Hơn nữa|Thêm vào đó|Đặc biệt|Nhìn chung|Đồng thời)[ \\t]*,",
-   "severity": "medium",
+   "severity": "low",
    "why": "Mở đoạn bằng từ nối kèm dấu phẩy là khuôn quen của văn máy; người viết thường vào thẳng ý.",
    "fix": "Bỏ từ nối, mở đoạn bằng chủ ngữ hoặc chi tiết cụ thể; nếu cần nối thì để ý trước dẫn sang.",
    "example_bad": "Ngoài ra, ứng dụng còn hỗ trợ chế độ tối.",
@@ -27,10 +27,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.016,
-    "ai_mac_dinh": 0.117,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.108,
+    "claude_mac_dinh": 0.139,
+    "claude_gia_nguoi": 0.032,
+    "gpt": 0.144,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -45,28 +46,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.015,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
-   }
-  },
-  {
-   "id": "khong-the-phu-nhan",
-   "category": "stock_phrase",
-   "pattern": "không thể (?:phủ nhận|chối cãi)",
-   "severity": "low",
-   "why": "Câu khẳng định rỗng, thường dùng để lót trước một ý ai cũng biết.",
-   "fix": "Bỏ cụm này và nói thẳng ý, hoặc đưa bằng chứng.",
-   "example_bad": "Không thể phủ nhận rằng mạng xã hội có nhiều tác động.",
-   "example_good": "Mạng xã hội làm tôi mất gần hai tiếng mỗi tối.",
-   "genres": null,
-   "source": "known",
-   "evidence": {
-    "nguoi": 0.031,
-    "ai_mac_dinh": 0.015,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.013,
+    "claude_mac_dinh": 0.012,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.119,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -81,10 +65,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.062,
-    "ai_mac_dinh": 0.454,
-    "ai_tu_nhien": 0.045,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.123,
+    "claude_mac_dinh": 0.36,
+    "claude_gia_nguoi": 0.095,
+    "gpt": 0.255,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -100,9 +85,10 @@
    "source": "known",
    "evidence": {
     "nguoi": 0.0,
-    "ai_mac_dinh": 0.029,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "claude_mac_dinh": 0.023,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -117,10 +103,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.088,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.023,
+    "claude_mac_dinh": 0.081,
+    "claude_gia_nguoi": 0.011,
+    "gpt": 0.008,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -135,10 +122,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.031,
-    "ai_mac_dinh": 0.059,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.03,
+    "claude_mac_dinh": 0.046,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.28,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -153,10 +141,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.015,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.015,
+    "claude_mac_dinh": 0.012,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.034,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -171,10 +160,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.0,
-    "ai_tu_nhien": 0.045,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.005,
+    "claude_mac_dinh": 0.0,
+    "claude_gia_nguoi": 0.032,
+    "gpt": 0.221,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -193,27 +183,10 @@
    "source": "known",
    "evidence": {
     "nguoi": 0.0,
-    "ai_mac_dinh": 0.659,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
-   }
-  },
-  {
-   "id": "em-dash",
-   "category": "punctuation",
-   "pattern": "(?<=\\S)\\s?—\\s?(?=\\S)",
-   "severity": "low",
-   "why": "Gạch dài (—) giữa câu ít gặp trong văn tiếng Việt thông thường nhưng rất hay xuất hiện ở văn dịch/văn máy.",
-   "fix": "Thay bằng dấu phẩy, dấu hai chấm, ngoặc đơn hoặc tách câu.",
-   "example_bad": "Kết quả — dù chưa hoàn hảo — vẫn đáng ghi nhận.",
-   "example_good": "Kết quả chưa hoàn hảo nhưng vẫn đáng ghi nhận.",
-   "genres": null,
-   "source": "known",
-   "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.0,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "claude_mac_dinh": 1.999,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -229,9 +202,10 @@
    "source": "known",
    "evidence": {
     "nguoi": 0.0,
-    "ai_mac_dinh": 0.0,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "claude_mac_dinh": 0.0,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.042,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -246,10 +220,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.059,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.003,
+    "claude_mac_dinh": 0.046,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.017,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -264,10 +239,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.015,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.003,
+    "claude_mac_dinh": 0.012,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -282,10 +258,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.016,
-    "ai_mac_dinh": 0.015,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.03,
+    "claude_mac_dinh": 0.012,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.034,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -300,28 +277,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.031,
-    "ai_mac_dinh": 0.249,
-    "ai_tu_nhien": 0.358,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
-   }
-  },
-  {
-   "id": "moi-la-dieu",
-   "category": "structure",
-   "severity": "low",
-   "pattern": "\\b(?:chính|có lẽ|thật ra|thực ra)\\b[^.!?\\n]{1,50}?\\bmới là\\b|\\bmới là (?:điều|thứ|cái|chỗ) (?:quan trọng|đáng|quý|cốt lõi)",
-   "why": "'Có lẽ chính X mới là điều quý nhất' là câu chốt kiểu châm ngôn hay gặp ở cuối bài văn máy.",
-   "fix": "Bỏ câu chốt, hoặc kết bằng một chi tiết cụ thể thay vì một nhận định chung.",
-   "example_bad": "Có lẽ chính những bữa cơm ấy mới là điều quý nhất.",
-   "example_good": "Bữa cơm ấy thường chỉ có canh rau với đĩa cá kho.",
-   "genres": null,
-   "source": "known",
-   "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.044,
-    "ai_tu_nhien": 0.045,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.033,
+    "claude_mac_dinh": 0.232,
+    "claude_gia_nguoi": 0.242,
+    "gpt": 0.008,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -342,9 +302,10 @@
    "source": "measured",
    "evidence": {
     "nguoi": 0.0,
-    "ai_mac_dinh": 0.835,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "claude_mac_dinh": 0.744,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -364,9 +325,10 @@
    "source": "measured",
    "evidence": {
     "nguoi": 0.0,
-    "ai_mac_dinh": 5.579,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "claude_mac_dinh": 8.449,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.025,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -382,9 +344,10 @@
    "source": "measured",
    "evidence": {
     "nguoi": 0.0,
-    "ai_mac_dinh": 9.973,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "claude_mac_dinh": 9.182,
+    "claude_gia_nguoi": 0.526,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -399,10 +362,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.421,
-    "ai_mac_dinh": 1.977,
-    "ai_tu_nhien": 0.045,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.813,
+    "claude_mac_dinh": 1.685,
+    "claude_gia_nguoi": 0.074,
+    "gpt": 0.017,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -417,10 +381,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.172,
-    "ai_mac_dinh": 1.128,
-    "ai_tu_nhien": 0.582,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.201,
+    "claude_mac_dinh": 1.011,
+    "claude_gia_nguoi": 0.337,
+    "gpt": 0.433,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -435,10 +400,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.343,
-    "ai_mac_dinh": 2.211,
-    "ai_tu_nhien": 0.358,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.408,
+    "claude_mac_dinh": 2.022,
+    "claude_gia_nguoi": 0.536,
+    "gpt": 1.171,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -453,10 +419,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.047,
-    "ai_mac_dinh": 0.395,
-    "ai_tu_nhien": 0.582,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.035,
+    "claude_mac_dinh": 0.337,
+    "claude_gia_nguoi": 0.263,
+    "gpt": 0.085,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -471,10 +438,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.25,
-    "ai_mac_dinh": 0.659,
-    "ai_tu_nhien": 0.762,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.302,
+    "claude_mac_dinh": 0.662,
+    "claude_gia_nguoi": 0.442,
+    "gpt": 0.204,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -489,10 +457,11 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.029,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.023,
+    "claude_mac_dinh": 0.023,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.382,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -507,10 +476,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.073,
-    "ai_tu_nhien": 0.0,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.003,
+    "claude_mac_dinh": 0.058,
+    "claude_gia_nguoi": 0.042,
+    "gpt": 0.008,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -525,10 +495,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.016,
-    "ai_mac_dinh": 0.351,
-    "ai_tu_nhien": 0.134,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.04,
+    "claude_mac_dinh": 0.314,
+    "claude_gia_nguoi": 0.137,
+    "gpt": 0.102,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -543,10 +514,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.016,
-    "ai_mac_dinh": 0.059,
-    "ai_tu_nhien": 0.045,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.018,
+    "claude_mac_dinh": 0.07,
+    "claude_gia_nguoi": 0.074,
+    "gpt": 0.076,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -561,10 +533,11 @@
    "genres": null,
    "source": "measured",
    "evidence": {
-    "nguoi": 0.047,
-    "ai_mac_dinh": 0.161,
-    "ai_tu_nhien": 0.045,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.033,
+    "claude_mac_dinh": 0.186,
+    "claude_gia_nguoi": 0.126,
+    "gpt": 0.221,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   },
   {
@@ -579,10 +552,315 @@
    "genres": null,
    "source": "known",
    "evidence": {
-    "nguoi": 0.0,
-    "ai_mac_dinh": 0.044,
-    "ai_tu_nhien": 0.045,
-    "don_vi": "lần/1000 âm tiết; 150 văn người, 150 AI mặc định, 50 AI 'viết như người' (12/2026)"
+    "nguoi": 0.003,
+    "claude_mac_dinh": 0.035,
+    "claude_gia_nguoi": 0.021,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "chu-khong-phai",
+   "category": "structure",
+   "pattern": "chứ không(?: phải| chỉ)?\\b",
+   "severity": "medium",
+   "why": "Phép đối 'A chứ không phải B' là cách AI hay dùng khi được bảo viết tự nhiên: dựng một ý sai để bác đi.",
+   "fix": "Nói thẳng điều mình muốn nói. Chỉ nhắc vế bị bác khi người đọc thật sự đang nghĩ như vậy.",
+   "example_bad": "Đây là chuyện thói quen chứ không phải chuyện tiền.",
+   "example_good": "Đây là chuyện thói quen, tiền thì nhà nào cũng thiếu.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.156,
+    "claude_mac_dinh": 0.116,
+    "claude_gia_nguoi": 0.61,
+    "gpt": 0.008,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "gan-nhu",
+   "category": "lexical",
+   "pattern": "\\bgần như\\b",
+   "severity": "low",
+   "why": "AI dùng 'gần như' dày gấp nhiều lần văn người để nói giảm cho có vẻ thận trọng.",
+   "fix": "Nói con số hoặc mức độ cụ thể; nếu không có thì bỏ.",
+   "example_bad": "Quán gần như lúc nào cũng kín chỗ.",
+   "example_good": "Tối thứ bảy quán kín chỗ từ 7 giờ.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.083,
+    "claude_mac_dinh": 0.256,
+    "claude_gia_nguoi": 0.536,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "khai-quat-moi-nguoi",
+   "category": "register",
+   "pattern": "\\bngười ta (?:hay|thường|vẫn|cứ)\\b|\\bai cũng\\b|\\b(?:nhà|người|chỗ|nơi|lần|ngày|năm) nào cũng\\b",
+   "severity": "low",
+   "why": "Khái quát kiểu 'ai cũng', 'nhà nào cũng', 'người ta hay' là cách AI giả giọng đời thường mà không có chi tiết thật.",
+   "fix": "Thay bằng một trường hợp cụ thể bạn biết, hoặc nói rõ là 'nhiều người' thay vì 'ai cũng'.",
+   "example_bad": "Ai cũng từng một lần lạc đường ở Hà Nội.",
+   "example_good": "Tuần đầu ra Hà Nội tôi lạc ở phố Hàng Bạc hai lần.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.166,
+    "claude_mac_dinh": 0.314,
+    "claude_gia_nguoi": 0.652,
+    "gpt": 0.034,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "co-khi-co-luc",
+   "category": "register",
+   "pattern": "\\b(?:có khi|có lúc|có người|có hôm)\\b",
+   "severity": "medium",
+   "why": "'Có khi... có lúc... có người...' xuất hiện trong gần một nửa bài AI 'viết như người', gấp khoảng 5 lần văn người: một kiểu liệt kê mơ hồ cho có vẻ đa dạng.",
+   "fix": "Kể một lần cụ thể (hôm nào, ai, chuyện gì) thay vì 'có khi... có lúc'.",
+   "example_bad": "Có hôm tôi ngồi cả buổi, có hôm chỉ ghé qua.",
+   "example_good": "Thứ ba tuần trước tôi ngồi từ 8 giờ đến trưa.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.279,
+    "claude_mac_dinh": 0.744,
+    "claude_gia_nguoi": 1.157,
+    "gpt": 0.008,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "nam-o-cho",
+   "category": "structure",
+   "pattern": "\\bnằm ở\\b|\\bở chỗ\\b|\\blà chuyện\\b",
+   "severity": "low",
+   "why": "'Vấn đề nằm ở chỗ', 'là chuyện...' là khung câu AI hay dùng để dẫn vào ý chính.",
+   "fix": "Nói luôn ý chính, bỏ khung dẫn.",
+   "example_bad": "Cái khó nằm ở chỗ không ai chịu bắt đầu.",
+   "example_good": "Không ai chịu bắt đầu trước.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.138,
+    "claude_mac_dinh": 0.372,
+    "claude_gia_nguoi": 0.799,
+    "gpt": 0.042,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "so-viet-bang-chu",
+   "category": "lexical",
+   "pattern": "\\b(?:hai|ba|bốn|sáu|bảy|tám|chín|mười|mươi|mấy|vài|dăm) (?:chục|trăm|nghìn|ngàn|triệu|tỷ|tuổi|tháng|tuần|ngày|giờ|phút|lần|người|năm)\\b",
+   "severity": "low",
+   "why": "AI 'viết như người' viết số bằng chữ (hai mươi năm, ba tuần) nhiều gấp khoảng 5 lần văn người; người viết báo, blog, diễn đàn thường gõ số.",
+   "fix": "Với số đo, thời gian, tiền: gõ bằng chữ số (20 năm, 3 tuần).",
+   "example_bad": "Tôi làm nghề này hơn hai mươi năm.",
+   "example_good": "Tôi làm nghề này hơn 20 năm.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.755,
+    "claude_mac_dinh": 1.569,
+    "claude_gia_nguoi": 3.239,
+    "gpt": 0.153,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "noi-that-gia",
+   "category": "register",
+   "pattern": "\\b(?:nói thật|thú thật|thật lòng mà nói|nói thẳng)\\b",
+   "severity": "medium",
+   "why": "'Nói thật', 'thú thật' là cách AI giả vẻ thân mật; trong văn người hiếm gấp khoảng 7 lần.",
+   "fix": "Bỏ cụm này; câu thật lòng không cần báo trước.",
+   "example_bad": "Nói thật, tôi chưa bao giờ thích món này.",
+   "example_good": "Tôi chưa bao giờ thích món này.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.04,
+    "claude_mac_dinh": 0.093,
+    "claude_gia_nguoi": 0.326,
+    "gpt": 0.008,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "nghe-thi",
+   "category": "structure",
+   "pattern": "\\bnghe thì\\b",
+   "severity": "medium",
+   "why": "Khung 'Nghe thì... nhưng...' gần như chỉ gặp ở văn AI cố viết tự nhiên.",
+   "fix": "Nói thẳng ý thứ hai.",
+   "example_bad": "Nghe thì đơn giản nhưng làm mới thấy khó.",
+   "example_good": "Làm rồi mới thấy khó.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.01,
+    "claude_mac_dinh": 0.035,
+    "claude_gia_nguoi": 0.126,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "khong-phai-vi",
+   "category": "structure",
+   "pattern": "\\bkhông phải (?:vì|để|do)\\b|\\bkhông có nghĩa là\\b",
+   "severity": "low",
+   "why": "'Không phải vì...', 'không có nghĩa là...' là cách bác bỏ một ý không ai nêu, hay gặp ở AI.",
+   "fix": "Nêu lý do thật, bỏ vế phủ định.",
+   "example_bad": "Tôi chọn nghề này không phải vì lương.",
+   "example_good": "Tôi chọn nghề này vì thích làm với trẻ con.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.058,
+    "claude_mac_dinh": 0.186,
+    "claude_gia_nguoi": 0.221,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "la-du",
+   "category": "structure",
+   "pattern": "\\blà đủ\\b",
+   "severity": "low",
+   "why": "'... là đủ' để chốt câu gặp ở AI nhiều gấp vài lần văn người.",
+   "fix": "Nói cụ thể cần gì, bao nhiêu.",
+   "example_bad": "Chỉ cần một cái chảo là đủ.",
+   "example_good": "Một cái chảo gang 26 cm dùng được hết các món này.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.025,
+    "claude_mac_dinh": 0.139,
+    "claude_gia_nguoi": 0.126,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "de-dam-bao",
+   "category": "stock_phrase",
+   "pattern": "\\b(?:để|nhằm) đảm bảo\\b|\\bđảm bảo rằng\\b",
+   "severity": "medium",
+   "why": "'Để đảm bảo', 'đảm bảo rằng' dày gấp gần 20 lần văn người trong câu trả lời của ChatGPT/GPT-4.",
+   "fix": "Nói việc cụ thể cần làm và vì sao; bỏ 'đảm bảo'.",
+   "example_bad": "Hãy kiểm tra lốp để đảm bảo an toàn.",
+   "example_good": "Kiểm tra lốp trước khi đi xa, lốp non dễ nổ khi chạy nhanh.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.05,
+    "claude_mac_dinh": 0.035,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 1.078,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "dieu-nay-giup",
+   "category": "connector",
+   "pattern": "\\bđiều này (?:giúp|sẽ|có thể|làm)\\b",
+   "severity": "medium",
+   "why": "Câu mở bằng 'Điều này giúp/sẽ/có thể...' là khuôn nối ý quen của GPT, rất hiếm trong văn người.",
+   "fix": "Gộp vào câu trước, nói rõ cái gì giúp cái gì.",
+   "example_bad": "Điều này giúp tiết kiệm thời gian.",
+   "example_good": "Làm sẵn từ tối thì sáng ra chỉ mất 5 phút.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.028,
+    "claude_mac_dinh": 0.07,
+    "claude_gia_nguoi": 0.0,
+    "gpt": 0.705,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "ban-co-the",
+   "category": "register",
+   "pattern": "\\bbạn có thể\\b",
+   "severity": "low",
+   "why": "'Bạn có thể...' lặp đi lặp lại là giọng hướng dẫn của ChatGPT; văn người có dùng nhưng thưa hơn nhiều.",
+   "fix": "Viết thẳng bước cần làm, hoặc đổi chủ ngữ.",
+   "example_bad": "Bạn có thể dùng giấm để lau kính.",
+   "example_good": "Lau kính bằng giấm pha loãng là sạch.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.38,
+    "claude_mac_dinh": 0.128,
+    "claude_gia_nguoi": 0.042,
+    "gpt": 1.783,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "day-la-mot",
+   "category": "structure",
+   "pattern": "\\bđây là một\\b",
+   "severity": "low",
+   "why": "'Đây là một...' để mở câu nhận xét là khuôn hay gặp ở GPT.",
+   "fix": "Nói luôn nhận xét về sự vật, không cần câu giới thiệu.",
+   "example_bad": "Đây là một cuốn sách đáng đọc.",
+   "example_good": "Cuốn này tôi đọc một mạch hết buổi chiều.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.116,
+    "claude_mac_dinh": 0.07,
+    "claude_gia_nguoi": 0.042,
+    "gpt": 0.594,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "su-danh-tu-hoa",
+   "category": "lexical",
+   "pattern": "\\bsự (?:phát triển|thay đổi|tiến bộ|kết hợp)\\b",
+   "severity": "low",
+   "why": "Danh từ hóa bằng 'sự' (sự phát triển, sự thay đổi) gặp ở GPT nhiều gấp khoảng 8 lần văn người.",
+   "fix": "Dùng động từ: 'phát triển', 'thay đổi', kèm ai làm gì.",
+   "example_bad": "Sự phát triển của công nghệ đã thay đổi cách học.",
+   "example_good": "Có điện thoại rồi, học sinh tra bài trên mạng.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.126,
+    "claude_mac_dinh": 0.209,
+    "claude_gia_nguoi": 0.042,
+    "gpt": 0.518,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
+   }
+  },
+  {
+   "id": "dem-y",
+   "category": "connector",
+   "pattern": "\\b(?:thứ (?:nhất|hai|ba) là|một là|hai là|ba là)\\b",
+   "severity": "low",
+   "why": "Đếm ý 'thứ nhất là... hai là...' trong văn xuôi gặp ở AI 'viết như người' gấp khoảng 3 lần văn người.",
+   "fix": "Viết ý thành câu, để thứ tự tự nói; chỉ đếm khi thật sự có danh sách.",
+   "example_bad": "Thứ hai là chuyện giá cả.",
+   "example_good": "Giá cũng đắt hơn chỗ cũ.",
+   "genres": null,
+   "source": "measured",
+   "evidence": {
+    "nguoi": 0.05,
+    "claude_mac_dinh": 0.151,
+    "claude_gia_nguoi": 0.273,
+    "gpt": 0.0,
+    "don_vi": "lần/1000 âm tiết, phần train: 827 văn người, 184 Claude mặc định, 167 Claude được dặn viết như người, 445 ChatGPT/GPT-4 (12/2026)"
    }
   }
  ]

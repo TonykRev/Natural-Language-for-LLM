@@ -5,8 +5,8 @@ nửa, chấm nửa còn lại, rồi đổi vai. Văn AI được chấm bằng
 nửa lần lượt (lấy trung bình). AUC = xác suất một văn AI ngẫu nhiên có điểm cao
 hơn một văn người ngẫu nhiên (0,5 = đoán mò, 1 = tách hoàn toàn).
 
-    python scripts/eval_checker.py --human ../data/human \
-        --set ai_mac_dinh=../data/ai:*[0-9].txt --set ai_tu_nhien=../data/ai:*_b.txt
+    python scripts/eval_checker.py --human ../data/human_v2 \
+        --set claude_A="../data/ai_v2/claude:A_*.txt" --set claude_C="../data/ai_v2/claude:C_*.txt"
 """
 from __future__ import annotations
 

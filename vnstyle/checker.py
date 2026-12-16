@@ -1,6 +1,14 @@
 """Check a text for AI-sounding Vietnamese and turn the result into fix instructions.
 
-Score (0–100, higher = more AI-like), deliberately simple:
+Score (0–100, higher = more AI-like). Two methods:
+
+* ``model`` (default when ``vnstyle/data/model.json`` and a human profile are
+  available): ``score = round(100 * p)`` where ``p`` is a logistic model over rule
+  densities and metric z-scores against the human profile of the genre (see
+  :mod:`vnstyle.model`). ``top_signals`` lists the features that pushed the
+  score up most.
+* ``rules+metrics`` (fallback when there is no model or no profile), unchanged
+  from v0.1:
 
 * Rule part ``R``: sum of severity weights of rule hits (low=1, medium=2,
   high=3), per 1000 syllables, with the length floored at 100 syllables so very
@@ -21,6 +29,7 @@ from typing import Any
 
 from .lexicon import DATA_DIR
 from .metrics import SHORT_DOC_WORDS, compute
+from .model import contributions, feature_vector, load_model, predict
 from .profile import METRIC_LABELS_VI, load_profile
 from .rules import SEVERITY_WEIGHT, find_matches, load_rules
 
@@ -38,9 +47,10 @@ RULE_SATURATION = 20.0
 W_RULES, W_METRICS = 0.6, 0.4
 
 #: Metrics compared against the human range, with the direction that reads as
-#: AI-written. Chosen from the human vs AI comparison (Dec 2026, 150 human docs
-#: vs 200 AI docs, see docs/bao-cao-so-sanh.md): only metrics with |d| >= ~0.4
-#: in the default or the "write like a human" AI set. A value is flagged only
+#: AI-written. Chosen from the human vs AI comparisons in docs/bao-cao-so-sanh.md
+#: (v0.1: 150 human / 200 Claude docs; v0.2 added paren, digit and ellipsis
+#: from 1,520 human / 1,610 AI docs): metrics with |d| >= ~0.4 in at least one
+#: AI set. A value is flagged only
 #: when it leaves the human p10-p90 range in that direction, so a human text
 #: that is unusual in the other direction is not penalised.
 CHECKED_METRICS: dict[str, str] = {
@@ -50,6 +60,7 @@ CHECKED_METRICS: dict[str, str] = {
     "sent_len_sd": "low", "sent_len_cv": "low", "sent_len_p90": "low",
     "para_words_cv": "low", "para_sent_cv": "low",
     "colloquial_per_1k": "low",
+    "paren_per_1k": "low", "digit_token_share": "low", "ellipsis_per_1k": "low",
 }
 _PARA_METRICS = {"para_sent_mean", "para_sent_cv", "para_words_cv", "para_open_connector_share"}
 _SENT_DISPERSION = {"sent_len_cv", "sent_len_sd", "sent_len_p90", "short_sent_share", "long_sent_share", "repeated_opener_share"}
@@ -100,7 +111,19 @@ METRIC_ADVICE: dict[tuple[str, str], str] = {
     ("sent_len_p90", "low"): "Thiếu câu dài. Người viết thường có vài câu dài, nhiều vế, nối bằng 'mà', 'thì', 'nên'.",
     ("mattr_100", "high"): "Từ vựng đa dạng bất thường, như cố tránh lặp. Người viết hay lặp lại từ khóa và đại từ ('này', 'cái', 'đó'); đừng thay từ đồng nghĩa liên tục.",
     ("triad_per_1k", "high"): "Liệt kê ba vế 'A, B và C' dày đặc. Giữ một hai cái thật sự cần.",
+    ("paren_per_1k", "low"): "Gần như không có ngoặc đơn. Người viết hay chêm chú thích, tên viết tắt, con số vào ngoặc.",
+    ("digit_token_share", "low"): "Ít chữ số. Văn người gõ số, ngày, giá, số đo bằng chữ số (20 năm, 3 tuần, 150.000 đồng).",
+    ("ellipsis_per_1k", "low"): "Không có dấu ba chấm nào. Ở thể loại này người viết hay bỏ lửng câu (...); dùng nếu hợp giọng.",
 }
+
+
+
+def _signal_label(feature: str, rule_cats: dict[str, str]) -> str:
+    """Vietnamese label for a model feature in ``top_signals``."""
+    kind, _, key = feature.partition(":")
+    if kind == "rule":
+        return f"luật '{key}'" + (f" ({rule_cats[key]})" if rule_cats.get(key) else "")
+    return f"chỉ số {METRIC_LABELS_VI.get(key, key)}"
 
 
 def default_human_profile_path() -> Path:
@@ -194,10 +217,27 @@ def check(
     ranges, source = metric_ranges(prof, genre)
     flags, checked = _metric_flags(m, ranges, source)
     m_part = (len(flags) / checked) if checked else None
-    score = round(100 * (W_RULES * r_part + W_METRICS * m_part)) if m_part is not None else round(100 * r_part)
+    legacy = round(100 * (W_RULES * r_part + W_METRICS * m_part)) if m_part is not None else round(100 * r_part)
+    model = load_model() if source != "heuristic" else None
+    model_prob = None
+    top_signals: list[dict[str, Any]] = []
+    if model:
+        rule_ids = [f.split(":", 1)[1] for f in model["features"] if f.startswith("rule:")]
+        feats = feature_vector(m, findings, prof, genre, rule_ids)
+        model_prob = predict(model, feats)
+        score, method = round(100 * model_prob), "model"
+        cats = {r.id: r.category for r in load_rules()}
+        for k, v in contributions(model, feats)[:5]:
+            if v <= 0:
+                break
+            top_signals.append({"feature": k, "label_vi": _signal_label(k, cats), "push": round(v, 3)})
+    else:
+        score, method = legacy, "rules+metrics"
 
     n_high = sum(1 for h in findings if h["severity"] == "high")
     parts = [f"Điểm {score}/100 (càng cao càng giống văn máy)."]
+    if top_signals:
+        parts.append("Đẩy điểm lên nhiều nhất: " + ", ".join(t["label_vi"] for t in top_signals[:3]) + ".")
     if findings:
         parts.append(f"{len(findings)} chỗ khớp luật ({n_high} mức nặng), mật độ {density:.1f} điểm/1000 âm tiết.")
     else:
@@ -222,8 +262,12 @@ def check(
         "metric_flags": flags,
         "metrics_checked": checked,
         "range_source": source,
+        "score_method": method,
         "score_parts": {"rule_density": round(density, 3), "rule_part": round(r_part, 3),
-                        "metric_part": None if m_part is None else round(m_part, 3)},
+                        "metric_part": None if m_part is None else round(m_part, 3),
+                        "model_prob": None if model_prob is None else round(model_prob, 4),
+                        "legacy_score": legacy},
+        "top_signals": top_signals,
         "metrics": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in m.items()},
         "summary_vi": " ".join(parts),
     }

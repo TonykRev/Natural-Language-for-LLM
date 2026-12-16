@@ -1,23 +1,22 @@
 # vnstyle
 
-`vnstyle` giúp LLM viết tiếng Việt đọc như người viết. Nó đo văn bản bằng các chỉ số rút ra từ văn người thật (viết trước khi ChatGPT ra mắt), dò các khuôn câu hay gặp ở văn máy, rồi chỉ ra chỗ cần sửa. Bản này là bản đầu, dựng trên mẫu nhỏ.
+`vnstyle` giúp LLM viết tiếng Việt đọc như người viết. Nó đo văn bản bằng các chỉ số rút ra từ văn người thật (viết trước khi ChatGPT ra mắt), dò các khuôn câu hay gặp ở văn máy, rồi chỉ ra chỗ cần sửa. Đây là bản 0.2.
 
 ## Đo được gì
 
-So 150 bài người (báo chí, blog, kỹ thuật, tạp chí khoa học, diễn đàn; bản thu 2013–2022) với 200 bài do Claude viết cùng chủ đề. Chi tiết ở [`docs/bao-cao-so-sanh.md`](docs/bao-cao-so-sanh.md).
+So 1.520 bài người (7 thể loại: tin tức, bình luận, blog, công nghệ, đánh giá và hỏi đáp, diễn đàn, bài khoa học; bản thu 2013–2022) với 1.610 bài AI từ 6 nguồn: Claude với ba kiểu lời nhắc (mặc định, "viết như người", dặn kỹ kèm đoạn mẫu), ChatGPT, GPT-4 và tin do LLM viết lại. Chi tiết ở [`docs/bao-cao-so-sanh.md`](docs/bao-cao-so-sanh.md).
 
-- **Văn AI mặc định lộ ở hình thức:** chia mục có tiêu đề, in đậm, gạch đầu dòng, nhiều dấu hai chấm. Văn người trong mẫu không có tiêu đề mục và không in đậm lần nào.
-- **Câu và đoạn của AI đều quá:** độ lệch chuẩn độ dài câu 9 âm tiết so với 15 ở người; người viết hay đặt câu rất dài cạnh câu rất ngắn.
-- **Khi được dặn "viết như người", AI bỏ hình thức nhưng lộ nhịp:** các đoạn dài gần bằng nhau, từ nối đầu vế dày gấp đôi, xưng "tôi" nhiều hơn, gần như không có ngoặc đơn, con số, dấu ba chấm hay câu hỏi.
-- **AI dùng từ đa dạng hơn người:** người viết lặp từ khóa và dùng khẩu ngữ ("thì", "thôi", "cái", "này", "vậy"); AI né lặp.
-- **Cụm AI hay dùng:** "không phải … mà là", "không chỉ … mà còn", "không chỉ là", gạch ngang "–" ngắt ý, nhóm từ trữ tình (ký ức, hành trình, khoảnh khắc…), nhóm từ công văn (cân nhắc, bền vững, góp phần…), "người đọc", "thực sự".
-- **Bộ chấm tách được đến đâu** (kiểm định chéo): với văn AI mặc định AUC 0,999; với văn AI "viết như người" AUC 0,76. Con số thứ hai mới là thước đo thật, và còn nhiều chỗ để cải thiện.
+- **Mỗi mô hình lộ một kiểu.** Claude mặc định lộ ở hình thức: tiêu đề mục, in đậm, gạch đầu dòng. ChatGPT và GPT-4 lộ ở danh sách, dấu hai chấm, liệt kê ba vế, ít khẩu ngữ, và "bạn có thể", "để đảm bảo", "điều này giúp".
+- **Câu của AI đều quá:** độ lệch chuẩn độ dài câu 8–11 âm tiết so với 15 ở người; người viết hay đặt câu rất dài cạnh câu rất ngắn.
+- **Dặn "viết như người" chỉ đổi lớp ngoài:** hình thức biến mất nhưng đoạn dài bằng nhau, không có ngoặc đơn, chữ số, dấu ba chấm.
+- **Dặn kỹ thì nhịp câu gần như người, nhưng lộ ra khẩu ngữ giả:** "có khi… có lúc…", "chứ không phải", "gần như", "nói thật", "nghe thì… nhưng…", "nằm ở chỗ", và viết số bằng chữ ("tám giờ", "hai mươi năm") nhiều gấp khoảng 5 lần người.
+- **Bộ chấm tách được đến đâu** (AUC trên tập test giữ riêng, 0,5 là đoán mò): Claude mặc định 0,94, Claude "viết như người" 0,96, Claude dặn kỹ 0,88, ChatGPT 0,95, GPT-4 0,95, tin LLM viết lại so với tin người cùng năm 0,83. Bản 0.1 trên cùng tập chỉ đạt 0,58 với văn Claude cố viết như người.
 
 ## Thành phần
 
 - **Đo giọng văn** (`vnstyle.metrics`): hơn 40 chỉ số cho mỗi văn bản, như độ dài câu và độ biến thiên, nhịp đoạn, từ nối mở đoạn, cụm sáo, ngôi xưng, khẩu ngữ, gạch đầu dòng, chữ đậm, dấu câu, MATTR, liệt kê ba vế.
 - **Profile và so sánh** (`vnstyle.profile`, `vnstyle.contrast`): dựng profile văn người theo thể loại, so với văn AI bằng Cohen's d và n-gram (weighted log-odds, Monroe et al. 2008).
-- **Checker** (`vnstyle.checker`): chấm điểm 0–100 (càng cao càng giống văn máy) từ 31 luật regex (`vnstyle/data/rules.json`) và độ lệch so với khoảng p10–p90 của văn người, kèm gợi ý sửa. Profile văn người đã dựng sẵn ở `vnstyle/data/profiles/human_profile.json` (chỉ có số liệu, không có câu chữ).
+- **Checker** (`vnstyle.checker`, `vnstyle.model`): chấm điểm 0–100 (càng cao càng giống văn máy) từ 44 luật regex (`vnstyle/data/rules.json`) và độ lệch so với văn người cùng thể loại, bằng một mô hình hồi quy logistic nhỏ (`vnstyle/data/model.json`), kèm gợi ý sửa và danh sách tín hiệu đẩy điểm lên nhiều nhất. Profile văn người đã dựng sẵn ở `vnstyle/data/profiles/human_profile.json` (chỉ có số liệu, không có câu chữ).
 - **Giọng riêng** (`vnstyle.voice`): dựng profile từ bài viết của chính bạn.
 - **MCP server** (`vnstyle.server`): cắm vào Claude Desktop hoặc client MCP khác.
 
@@ -69,12 +68,17 @@ Nếu chưa cài gói, chạy được bằng `python -m vnstyle.cli ...` từ t
 
 Checker tìm profile văn người theo thứ tự: tham số `--profile`, biến môi trường `VNSTYLE_HUMAN_PROFILE`, rồi `vnstyle/data/profiles/human_profile.json` (có sẵn trong gói). Nếu xóa file đó, checker dùng vài ngưỡng tạm (`HEURISTIC_RANGES` trong `checker.py`).
 
-Đo lại luật và bộ chấm trên dữ liệu của bạn:
+Đo lại luật, huấn luyện lại mô hình và đánh giá trên dữ liệu của bạn (bố cục thư mục ghi trong `scripts/make_manifest.py`):
 
 ```bash
-python scripts/eval_rules.py --set nguoi=../data/human --set ai_mac_dinh="../data/ai:*[0-9].txt" --set ai_tu_nhien="../data/ai:*_b.txt"
-python scripts/eval_checker.py --human ../data/human --set ai_mac_dinh="../data/ai:*[0-9].txt" --set ai_tu_nhien="../data/ai:*_b.txt"
+python scripts/make_manifest.py ../data > /tmp/manifest.json
+python scripts/train_model.py /tmp/manifest.json --report       # học trên phần train, đo AUC trên phần test
+python scripts/train_model.py /tmp/manifest.json --all \
+    --out vnstyle/data/model.json --profile-out vnstyle/data/profiles/human_profile.json
+python scripts/eval_rules.py --set nguoi=../data/human_v2 --set claude=../data/ai_v2/claude
 ```
+
+Checker tìm file mô hình ở biến môi trường `VNSTYLE_MODEL`, rồi `vnstyle/data/model.json`.
 
 Profile giọng riêng được lưu ở `~/.vnstyle/profiles/<tên>.json`, đổi thư mục bằng biến `VNSTYLE_HOME`.
 
@@ -113,11 +117,14 @@ Prompt `viet_nhu_nguoi(topic, genre)`: quy trình hai lượt, viết nháp, g�
 
 ## Cách chấm điểm
 
-Xem docstring `vnstyle/checker.py`. Tóm tắt:
+Xem docstring `vnstyle/checker.py` và `vnstyle/model.py`. Tóm tắt:
 
-- `density` = tổng trọng số luật khớp (nhẹ 1, vừa 2, nặng 3) × 1000 / max(số âm tiết, 100)
-- `R = min(1, density / 20)`; `M` = tỉ lệ chỉ số lệch khỏi khoảng p10–p90 của văn người **theo chiều giống máy**. Chỉ xét 14 chỉ số tách tốt nhất (`CHECKED_METRICS`), mỗi chỉ số có một chiều: ví dụ chữ đậm chỉ bị tính khi nhiều hơn người, độ biến thiên độ dài câu chỉ bị tính khi thấp hơn người. Khoảng p10–p90 lấy theo thể loại nếu thể loại đó có ít nhất 5 bài.
-- `điểm = 100 × (0,6·R + 0,4·M)`; văn bản dưới 50 âm tiết thì chỉ tính `R`
+- Mỗi văn bản được biến thành 81 đặc trưng: mật độ khớp của từng luật (`log(1 + trọng số × 1000 / max(số âm tiết, 100))`, trọng số nhẹ 1, vừa 2, nặng 3) và z-score của từng chỉ số so với văn người cùng thể loại (`(giá trị − trung vị) / (p90 − p10)`, cắt ở ±4; bằng 0 nếu bài dưới 50 âm tiết).
+- `điểm = 100 × sigmoid(w·x + b)`, với trọng số trong `vnstyle/data/model.json`. Mô hình không dùng độ dài bài.
+- Kết quả có `score_method` (`model` hoặc `legacy`), `top_signals` (các luật hoặc chỉ số đẩy điểm lên nhiều nhất) và `score_parts.legacy_score` để so.
+- Nếu không có profile văn người hoặc file mô hình, checker dùng công thức của bản 0.1: `100 × (0,6·R + 0,4·M)`, với `R = min(1, mật độ luật / 20)` và `M` là tỉ lệ chỉ số lệch khỏi khoảng p10–p90 của văn người theo chiều giống máy.
+
+Ở ngưỡng 50 điểm, 10% bài người trong tập test bị chấm là giống AI. Điểm là tín hiệu để sửa văn, không đủ để kết luận một bài cụ thể do máy viết.
 
 ## Thêm luật và từ
 
@@ -136,8 +143,9 @@ Văn bản trong `tests/` là đoạn tự viết, không phải dữ liệu th�
 
 Văn bản gốc nằm ngoài repo, ở `../data/` (xem `../data/README.md`), vì phần lớn có bản quyền của trang gốc. Repo chỉ giữ số liệu thống kê.
 
-## Hạn chế của bản đầu
+## Hạn chế
 
-- Mẫu nhỏ: 150 bài người, 200 bài AI.
-- Văn AI mới có Claude. Một số dấu hiệu quen của ChatGPT (gạch ngang dài "—", "đóng vai trò quan trọng", "hãy cùng khám phá") có trong bộ luật dưới dạng `known` nhưng chưa đo được.
-- Bộ chấm bắt văn AI đã cố viết như người còn yếu (AUC 0,76).
+- Văn Claude dặn kỹ chỉ có 108 bài và thiếu thể loại công nghệ, bảo mật. Chưa có văn Gemini và các mô hình tiếng Việt.
+- Văn ChatGPT/GPT-4 là câu trả lời cho lời nhắc đa dạng, không cùng chủ đề với văn người, nên một phần chênh lệch là do loại văn bản.
+- Với văn Claude đã dặn kỹ, ở ngưỡng 50 điểm bộ chấm chỉ bắt được khoảng một nửa. Một kiểu dặn mới có thể né được.
+- Một số đặc trưng có trọng số (dấu ba chấm, ngoặc đơn) dễ bị thêm vào cho có. Gợi ý sửa nên đọc như lời khuyên về nhịp văn, không phải mẹo né bộ chấm.

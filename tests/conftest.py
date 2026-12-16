@@ -11,11 +11,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 HUMAN_TEXT = """Hôm qua mình đi xe buýt số 32 lên Cầu Giấy. Đông kinh khủng.
 
-Xe đến muộn gần hai mươi phút, cả bến đứng chờ mà chẳng ai nói gì. Mình đứng cạnh một bác bán rau, bác kể con gái mới thi đỗ, học ở tận Sài Gòn, mỗi tháng gửi tiền vào hơn ba triệu. Nghe mà thương.
+Xe đến muộn gần 20 phút, cả bến đứng chờ mà chẳng ai nói gì. Mình đứng cạnh một bác bán rau, bác kể con gái mới thi đỗ, học ở tận Sài Gòn, mỗi tháng gửi tiền vào hơn 3 triệu. Nghe mà thương.
 
 Lên xe thì hết chỗ ngồi. Thôi kệ.
 
-Đến trường đã gần tám giờ, lớp vào được một lúc rồi. Thầy nhìn mình một cái, không nói gì, nhưng mình biết thế là bị ghi tên đấy. Mai chắc phải dậy sớm hơn, hoặc đi xe máy của anh trai, mà anh ấy thì chẳng mấy khi cho mượn.
+Đến trường đã gần 8 giờ, lớp vào được một lúc rồi. Thầy nhìn mình một cái, không nói gì, nhưng mình biết thế là bị ghi tên đấy. Mai chắc phải dậy sớm hơn, hoặc đi xe máy của anh trai, mà anh ấy thì chẳng mấy khi cho mượn.
 """
 
 AI_TEXT = """## Giới thiệu

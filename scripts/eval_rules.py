@@ -2,9 +2,9 @@
 
 Ví dụ (từ thư mục repo):
     python scripts/eval_rules.py \
-        --set nguoi=../data/human \
-        --set ai_mac_dinh=../data/ai:*[0-9].txt \
-        --set ai_tu_nhien=../data/ai:*_b.txt
+        --set nguoi=../data/human_v2 \
+        --set claude_A="../data/ai_v2/claude:A_*.txt" \
+        --set claude_C="../data/ai_v2/claude:C_*.txt"
 
 Mỗi --set là NHÃN=THƯ_MỤC hoặc NHÃN=THƯ_MỤC:MẪU_TÊN_FILE. Tập đầu tiên được coi
 là văn người. Cột "tỉ số" = tần suất trên tập AI cao nhất / tần suất trên văn
