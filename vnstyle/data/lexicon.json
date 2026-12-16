@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "note": "Nhóm từ dùng để đo giọng văn. Mỗi mục là chữ thường hoặc có hoa đều được (so khớp không phân biệt hoa thường). Dùng '...' cho khoảng trống trong cụm (vd 'không chỉ ... mà còn'). Thêm từ bằng cách sửa 'items'.",
+  "groups": {
+    "connectors": {
+      "description": "Từ/cụm nối mở câu hoặc mở vế (đếm khi đứng đầu câu hoặc ngay sau dấu , ; :).",
+      "items": [
+        "Ngoài ra", "Bên cạnh đó", "Hơn nữa", "Hơn thế nữa", "Tuy nhiên", "Do đó", "Vì vậy", "Vì thế",
+        "Đặc biệt", "Đặc biệt là", "Cụ thể", "Cụ thể là", "Tóm lại", "Nói tóm lại", "Tổng kết lại",
+        "Nhìn chung", "Có thể nói", "Nói cách khác", "Thêm vào đó", "Đồng thời", "Trước hết",
+        "Trước tiên", "Đầu tiên", "Tiếp theo", "Sau đó", "Cuối cùng", "Như vậy", "Bởi vậy", "Bởi thế",
+        "Thế nhưng", "Nhưng", "Mà", "Rồi", "Thì", "Song", "Mặc dù vậy", "Dù vậy", "Tuy vậy",
+        "Ngược lại", "Trái lại", "Trong khi đó", "Bên cạnh", "Thứ nhất", "Thứ hai", "Thứ ba",
+        "Chính vì vậy", "Chính vì thế", "Từ đó", "Qua đó", "Nhờ đó", "Kết quả là", "Nói chung",
+        "Thật vậy", "Quả thật", "Ví dụ", "Chẳng hạn", "Và", "Còn", "Vậy nên", "Thành ra", "Thế là"
+      ]
+    },
+    "stock_phrases": {
+      "description": "Cụm sáo rỗng hay gặp trong văn máy hoặc văn mẫu.",
+      "items": [
+        "đóng vai trò quan trọng", "đóng vai trò vô cùng quan trọng", "giữ vai trò quan trọng",
+        "không thể phủ nhận", "ngày càng", "góp phần", "một cách hiệu quả", "một cách toàn diện",
+        "một cách nhanh chóng", "một cách bền vững", "toàn diện", "đa dạng", "phong phú",
+        "vô cùng", "thực sự", "hãy cùng", "trong bối cảnh", "không chỉ ... mà còn",
+        "điều này cho thấy", "có thể thấy", "có thể thấy rằng", "đáng chú ý", "nổi bật",
+        "tối ưu", "tiềm năng", "chìa khóa", "chìa khoá", "hành trình", "trải nghiệm tuyệt vời",
+        "mang lại", "mang đến", "nâng cao", "thúc đẩy", "bền vững", "xu hướng", "tầm quan trọng",
+        "không ngừng", "hiện đại", "linh hoạt", "hiệu quả", "đa chiều", "sâu sắc",
+        "là một trong những", "ngày nay", "hiện nay", "trong thời đại", "kỷ nguyên số",
+        "thời đại số", "cách mạng công nghiệp 4.0", "cuộc sống hiện đại", "giá trị cốt lõi",
+        "bước tiến", "đột phá", "khám phá", "lời kết", "kết luận"
+      ]
+    },
+    "hedges": {
+      "description": "Từ rào đón, giảm độ chắc chắn.",
+      "items": [
+        "có lẽ", "có thể", "dường như", "hình như", "có vẻ", "có vẻ như", "chắc là", "chắc có lẽ",
+        "phần nào", "tương đối", "khá là", "theo tôi", "theo mình", "tôi nghĩ", "mình nghĩ",
+        "tôi cho rằng", "e là", "không chắc", "nhiều khả năng", "ít nhiều", "một phần", "gần như",
+        "nói chung là", "kiểu như"
+      ]
+    },
+    "intensifiers": {
+      "description": "Từ nhấn mức độ.",
+      "items": [
+        "rất", "vô cùng", "cực kỳ", "cực kì", "hết sức", "thật sự", "thực sự", "quá", "lắm",
+        "siêu", "hoàn toàn", "tuyệt đối", "vô cùng to lớn", "đặc biệt", "cực", "khủng khiếp",
+        "kinh khủng", "tuyệt vời", "hết mức", "thậm chí"
+      ]
+    },
+    "first_person": {
+      "description": "Đại từ ngôi thứ nhất.",
+      "items": ["tôi", "mình", "tớ", "em", "tao", "chúng tôi", "chúng mình", "bọn mình", "chúng tớ", "tụi mình", "bọn tôi", "chúng ta", "ta"]
+    },
+    "second_person": {
+      "description": "Đại từ ngôi thứ hai / cách gọi người đọc.",
+      "items": ["bạn", "các bạn", "anh chị", "quý vị", "quý độc giả", "bạn đọc", "cậu", "mày", "các cậu", "anh em", "mọi người"]
+    },
+    "passive": {
+      "description": "Dấu hiệu bị động.",
+      "items": ["được", "bị"]
+    },
+    "colloquial": {
+      "description": "Tiểu từ khẩu ngữ, cuối câu (đếm ở mọi vị trí, nên là xấp xỉ).",
+      "items": ["nhé", "nhỉ", "à", "ạ", "đấy", "thế", "chứ", "cơ", "ha", "hả", "vậy", "luôn", "đó", "nha", "nè", "á", "hen", "hông", "đâu", "mà", "chớ", "nhá", "ấy", "kiểu"]
+    }
+  }
+}

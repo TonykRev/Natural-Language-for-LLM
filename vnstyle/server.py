@@ -1,0 +1,231 @@
+"""MCP server (stdio) exposing vnstyle to Claude Desktop and other MCP clients.
+
+Run: ``python -m vnstyle.server`` (or ``vnstyle serve``).
+
+The tool functions are plain module-level functions so they can be tested and
+reused without MCP; :func:`create_server` registers them on an ``MCPServer``
+(mcp >= 2; falls back to ``FastMCP`` on mcp 1.x).
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from . import checker as _checker
+from . import voice as _voice
+from .profile import METRIC_LABELS_VI
+from .rules import load_rules
+
+__all__ = [
+    "get_style_profile",
+    "check_text",
+    "suggest_fixes",
+    "list_rules",
+    "build_voice_profile",
+    "list_genres",
+    "viet_nhu_nguoi",
+    "create_server",
+    "TOOL_NAMES",
+    "main",
+]
+
+TOOL_NAMES = ("get_style_profile", "check_text", "suggest_fixes", "list_rules", "build_voice_profile", "list_genres")
+
+SUMMARY_METRICS: tuple[str, ...] = (
+    "sent_len_mean", "sent_len_cv", "short_sent_share", "long_sent_share", "para_sent_mean",
+    "para_open_connector_share", "connector_per_1k", "stock_phrase_per_1k", "first_person_per_1k",
+    "colloquial_per_1k", "bullet_line_share", "bold_per_1k", "comma_per_sent", "dash_per_1k",
+    "triad_per_1k", "mattr_100",
+)
+
+GENERAL_GUIDANCE: tuple[str, ...] = (
+    "Vào thẳng ý, không mở bài bằng 'Trong bối cảnh hiện nay' hay lời mời 'Hãy cùng tìm hiểu'.",
+    "Đừng mở đoạn bằng 'Ngoài ra,', 'Bên cạnh đó,', 'Hơn nữa,'; để ý trước dẫn sang ý sau.",
+    "Câu dài ngắn xen kẽ; đoạn cũng vậy, có đoạn chỉ một câu.",
+    "Thay cụm sáo (đóng vai trò quan trọng, góp phần nâng cao, đa dạng và phong phú) bằng chi tiết, số liệu, ví dụ thật.",
+    "Hạn chế gạch đầu dòng, chữ đậm và nhãn 'Ý chính:'; viết thành đoạn văn.",
+    "Không kết bài bằng 'Tóm lại,' nhắc lại toàn bộ; kết bằng ý mới hoặc việc cụ thể.",
+    "Ít gạch dài (—); dùng dấu phẩy, ngoặc đơn hoặc tách câu.",
+)
+
+
+def _fmt(v: float) -> str:
+    return f"{v:.2f}".rstrip("0").rstrip(".") if abs(v) < 100 else f"{v:.0f}"
+
+
+def _profile_guidance(mets: dict[str, dict[str, float]]) -> list[str]:
+    g: list[str] = []
+
+    def rng(k: str) -> tuple[float, float, float] | None:
+        v = mets.get(k)
+        return (v["p10"], v["p50"], v["p90"]) if v and v.get("n", 0) else None
+
+    if r := rng("sent_len_mean"):
+        g.append(f"Câu trung bình khoảng {_fmt(r[1])} âm tiết (đa số bài trong {_fmt(r[0])}–{_fmt(r[2])}).")
+    if r := rng("short_sent_share"):
+        g.append(f"Khoảng {r[1]:.0%} câu là câu ngắn dưới 8 âm tiết.")
+    if r := rng("para_sent_mean"):
+        g.append(f"Mỗi đoạn trung bình {_fmt(r[1])} câu.")
+    if r := rng("para_open_connector_share"):
+        g.append(f"Chỉ khoảng {r[1]:.0%} đoạn mở bằng từ nối (tối đa thường gặp {r[2]:.0%}).")
+    if r := rng("first_person_per_1k"):
+        g.append(f"Đại từ ngôi thứ nhất khoảng {_fmt(r[1])} lần/1000 âm tiết.")
+    if r := rng("bullet_line_share"):
+        g.append(f"Dòng gạch đầu dòng chiếm khoảng {r[1]:.0%} số dòng (p90 {r[2]:.0%}).")
+    if r := rng("comma_per_sent"):
+        g.append(f"Khoảng {_fmt(r[1])} dấu phẩy mỗi câu.")
+    return g
+
+
+def get_style_profile(genre: str | None = None, name: str | None = None) -> dict[str, Any]:
+    """Style profile of human Vietnamese writing for a genre (or a saved personal voice if ``name``).
+
+    Returns readable guidance plus the key metrics (p10/p50/p90).
+    """
+    if name:
+        try:
+            prof = _voice.load_voice_profile(name)
+        except FileNotFoundError:
+            return {"error": f"Không có profile giọng '{name}'.", "available": _voice.list_voice_profiles()}
+        block, source = prof.get("overall", {}), f"voice:{name}"
+    else:
+        prof = _checker.load_default_human_profile()
+        if prof is None:
+            return {
+                "source": "heuristic",
+                "genre": genre,
+                "note": "Chưa có profile văn người (data/profiles/human_profile.json). Chỉ dẫn dưới đây là chung.",
+                "guidance": list(GENERAL_GUIDANCE),
+                "key_metrics": {
+                    k: {"label_vi": METRIC_LABELS_VI.get(k, k), "p10": lo, "p90": hi}
+                    for k, (lo, hi) in _checker.HEURISTIC_RANGES.items()
+                },
+            }
+        groups = prof.get("groups") or {}
+        if genre and genre in groups:
+            block, source = groups[genre], f"profile:{genre}"
+        else:
+            block, source = prof.get("overall", {}), "profile:overall"
+    mets = block.get("metrics", {})
+    key = {
+        k: {"label_vi": METRIC_LABELS_VI.get(k, k), **{q: round(mets[k][q], 4) for q in ("p10", "p50", "p90")}}
+        for k in SUMMARY_METRICS
+        if k in mets and mets[k].get("n", 0)
+    }
+    out: dict[str, Any] = {
+        "source": source,
+        "genre": genre,
+        "n_docs": block.get("n_docs", 0),
+        "n_words": block.get("n_words", 0),
+        "guidance": _profile_guidance(mets) + list(GENERAL_GUIDANCE),
+        "key_metrics": key,
+        "top_para_openers": block.get("top_para_openers", [])[:10],
+    }
+    if genre and not name and source == "profile:overall":
+        out["note"] = f"Không có nhóm thể loại '{genre}', dùng số liệu tổng."
+    return out
+
+
+def check_text(text: str, genre: str | None = None) -> dict[str, Any]:
+    """Check Vietnamese text: score 0–100 (higher = more AI-like), rule findings and metric flags."""
+    res = _checker.check(text, genre=genre)
+    res.pop("metrics", None)
+    return res
+
+
+def _render(items: list[dict[str, Any]]) -> str:
+    lines: list[str] = []
+    cur = None
+    for it in items:
+        sev = {"high": "nặng", "medium": "vừa", "low": "nhẹ"}[it["severity"]]
+        if it["severity"] != cur:
+            cur = it["severity"]
+            lines.append(f"## Mức {sev}")
+        ex = f" Ví dụ trong bài: {'; '.join(repr(e) for e in it['examples'])}." if it["examples"] else ""
+        lines.append(f"- [{it['category']}] {it['instruction']} ({it['count']} lần).{ex}")
+    return "\n".join(lines) if lines else "Không có gì cần sửa theo luật và chỉ số hiện có."
+
+
+def suggest_fixes(text: str, genre: str | None = None) -> dict[str, Any]:
+    """Concrete, prioritised fix instructions for the text (high severity first)."""
+    res = _checker.check(text, genre=genre)
+    items = _checker.suggest(text, genre=genre, result=res)
+    return {"score": res["score"], "summary_vi": res["summary_vi"], "suggestions": items, "instructions_vi": _render(items)}
+
+
+def list_rules(category: str | None = None) -> dict[str, Any]:
+    """List detection rules, optionally filtered by category."""
+    rs = load_rules()
+    cats = sorted({r.category for r in rs})
+    sel = [r.to_dict() for r in rs if category is None or r.category == category]
+    return {"count": len(sel), "categories": cats, "rules": sel}
+
+
+def build_voice_profile(samples: list[str], name: str) -> dict[str, Any]:
+    """Build and save a personal voice profile from the user's own writing samples."""
+    prof = _voice.build_voice_profile(samples, name)
+    mets = prof["overall"]["metrics"]
+    return {
+        "name": name,
+        "path": prof.get("path"),
+        "n_samples": prof["n_samples"],
+        "n_words": prof["overall"]["n_words"],
+        "key_metrics": {k: round(mets[k]["p50"], 4) for k in SUMMARY_METRICS if k in mets},
+        "guidance": _profile_guidance(mets),
+    }
+
+
+def list_genres() -> dict[str, Any]:
+    """Genres available in the human profile, plus saved voice profiles."""
+    prof = _checker.load_default_human_profile()
+    genres = [
+        {"genre": g, "n_docs": b.get("n_docs", 0), "n_words": b.get("n_words", 0)}
+        for g, b in sorted((prof or {}).get("groups", {}).items())
+    ]
+    out: dict[str, Any] = {"genres": genres, "voice_profiles": _voice.list_voice_profiles()}
+    if prof is None:
+        out["note"] = "Chưa có profile văn người; dựng bằng 'vnstyle build-profile'."
+    return out
+
+
+def viet_nhu_nguoi(topic: str = "", genre: str = "") -> str:
+    """Prompt: two-pass workflow (draft -> check_text -> revise) for human-sounding Vietnamese."""
+    g = f" thuộc thể loại '{genre}'" if genre else ""
+    t = f" về: {topic}" if topic else ""
+    gen_arg = f', genre="{genre}"' if genre else ""
+    return (
+        f"Hãy viết một bài tiếng Việt{g}{t}, đọc như người viết.\n\n"
+        "Quy trình:\n"
+        f"1. Gọi get_style_profile(genre{'=' + repr(genre) if genre else '=None'}) để xem chỉ dẫn và số liệu văn người.\n"
+        "2. Viết bản nháp theo chỉ dẫn: vào thẳng ý, câu dài ngắn xen kẽ, ít từ nối mở đoạn, không cụm sáo, "
+        "không gạch đầu dòng/in đậm nếu không thật cần.\n"
+        f"3. Gọi check_text(text=<bản nháp>{gen_arg}). Nếu điểm trên 30 hoặc có lỗi mức nặng, "
+        f"gọi suggest_fixes(text=<bản nháp>{gen_arg}) và sửa theo từng chỉ dẫn, mức nặng trước.\n"
+        "4. Gọi check_text lần nữa cho bản đã sửa. Chỉ trả về bản cuối, không kèm điểm hay giải thích, "
+        "trừ khi người dùng hỏi.\n"
+        "Không thêm thông tin mới khi sửa; chỉ đổi cách diễn đạt."
+    )
+
+
+def create_server(name: str = "vnstyle") -> Any:
+    """Create the MCP server with all tools and the ``viet_nhu_nguoi`` prompt registered."""
+    try:
+        from mcp.server.mcpserver import MCPServer as _Server  # mcp >= 2
+    except ImportError:  # pragma: no cover - mcp 1.x
+        from mcp.server.fastmcp import FastMCP as _Server  # type: ignore[no-redef]
+
+    srv = _Server(name, instructions="Công cụ kiểm tra và hướng dẫn viết tiếng Việt tự nhiên như người viết.")
+    for fn in (get_style_profile, check_text, suggest_fixes, list_rules, build_voice_profile, list_genres):
+        srv.add_tool(fn)
+    if hasattr(srv, "prompt"):
+        srv.prompt(name="viet_nhu_nguoi", description="Viết tiếng Việt như người: nháp -> check_text -> sửa.")(viet_nhu_nguoi)
+    return srv
+
+
+def main() -> None:
+    """Entry point: run the server on stdio."""
+    create_server().run()
+
+
+if __name__ == "__main__":
+    main()

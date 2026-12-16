@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vnstyle"
+version = "0.1.0"
+description = "Đo giọng văn tiếng Việt, so sánh văn người với văn AI, và MCP server giúp LLM viết như người."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+vnstyle = "vnstyle.cli:main"
+
+[tool.setuptools]
+packages = ["vnstyle"]
+
+[tool.setuptools.package-data]
+vnstyle = ["data/*.json", "data/profiles/*.json", "data/profiles/.gitkeep"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
