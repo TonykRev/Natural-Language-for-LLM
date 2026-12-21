@@ -19,8 +19,9 @@ import datetime as _dt
 import json
 import math
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from .io import Doc
 from .metrics import METRIC_KEYS, aggregate, compute, paragraph_openers, percentile

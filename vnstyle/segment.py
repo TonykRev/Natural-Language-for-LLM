@@ -20,9 +20,10 @@ from __future__ import annotations
 
 import re
 import warnings
+from collections.abc import Callable
 from functools import lru_cache
 from statistics import mean
-from typing import Any, Callable
+from typing import Any
 
 from .metrics import _mattr, sd
 from .text import is_heading_line, normalize, split_lines, split_sentences, strip_markdown, tokenize

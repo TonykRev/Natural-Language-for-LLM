@@ -24,7 +24,6 @@ import argparse
 import datetime as dt
 import json
 import math
-import random
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -124,7 +123,7 @@ def fit(X, y, w, names, l2=0.01, iters=400, lr=0.05, seed=0):
 def featurise(docs, profile, rule_ids):
     names = None
     X = []
-    for r, d, m, f in docs:
+    for r, _d, m, f in docs:
         fv = feature_vector(m, f, profile, r["genre"] or None, rule_ids)
         if names is None:
             names = list(fv)

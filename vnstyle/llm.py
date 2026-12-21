@@ -30,7 +30,8 @@ import os
 import re
 import urllib.error
 import urllib.request
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from .checker import check, suggest
 from .rewrite import _NUM_WORDS, revision_prompt, rewrite_hints, vn_number

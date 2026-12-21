@@ -20,8 +20,9 @@ Scoring is untouched: this module only reads :func:`vnstyle.rules.find_matches`.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
 from .rules import SEVERITY_WEIGHT, find_matches, load_rules
 from .text import normalize
@@ -159,7 +160,8 @@ def vn_number(words: list[str]) -> int | None:
         return None
     if ws[0] in ("mốt", "lăm", "tư", "mươi", "linh", "lẻ"):
         return None
-    total, chunk = 0, []
+    total = 0
+    chunk: list[str] = []
     for w in ws:
         if w in _SCALES:
             v = _below_1000(chunk) if chunk else 1

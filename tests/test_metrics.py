@@ -1,9 +1,9 @@
 import math
 
 from vnstyle.contrast import contrast
+from vnstyle.io import Doc
 from vnstyle.metrics import METRIC_KEYS, aggregate, compute, percentile
 from vnstyle.profile import build_profile, compare, write_report_md
-from vnstyle.io import Doc
 
 
 def test_all_keys_present(human_text):

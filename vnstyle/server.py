@@ -98,8 +98,8 @@ def get_style_profile(genre: str | None = None, name: str | None = None) -> dict
             return {"error": f"Không có profile giọng '{name}'.", "available": _voice.list_voice_profiles()}
         block, source = prof.get("overall", {}), f"voice:{name}"
     else:
-        prof = _checker.load_default_human_profile()
-        if prof is None:
+        human = _checker.load_default_human_profile()
+        if human is None:
             return {
                 "source": "heuristic",
                 "genre": genre,
@@ -110,11 +110,11 @@ def get_style_profile(genre: str | None = None, name: str | None = None) -> dict
                     for k, (lo, hi) in _checker.HEURISTIC_RANGES.items()
                 },
             }
-        groups = prof.get("groups") or {}
+        groups = human.get("groups") or {}
         if genre and genre in groups:
             block, source = groups[genre], f"profile:{genre}"
         else:
-            block, source = prof.get("overall", {}), "profile:overall"
+            block, source = human.get("overall", {}), "profile:overall"
     gi = _genres.get_genre(genre)
     general = list(gi.guidance) if gi and gi.guidance else list(GENERAL_GUIDANCE)
     mets = block.get("metrics", {})
@@ -332,7 +332,7 @@ def create_server(name: str = "vnstyle") -> Any:
     try:
         from mcp.server.mcpserver import MCPServer as _Server  # mcp >= 2
     except ImportError:  # pragma: no cover - mcp 1.x
-        from mcp.server.fastmcp import FastMCP as _Server  # type: ignore[no-redef]
+        from mcp.server.fastmcp import FastMCP as _Server  # type: ignore[no-redef,attr-defined,unused-ignore]
 
     srv = _Server(name, instructions="Công cụ kiểm tra và hướng dẫn viết tiếng Việt tự nhiên như người viết.")
     for fn in (get_style_profile, check_text, suggest_fixes, rewrite_hints, check_paragraphs, list_rules,

@@ -50,7 +50,7 @@ def normalize(text: str) -> str:
     """Return *text* in Unicode NFC with ``\\n`` line endings and no NBSP/zero-width chars."""
     text = unicodedata.normalize("NFC", text)
     text = text.replace("\r\n", "\n").replace("\r", "\n")
-    text = text.replace(" ", " ").replace("​", "").replace("﻿", "")
+    text = text.replace(" ", " ").replace("\u200b", "").replace("﻿", "")
     return text
 
 

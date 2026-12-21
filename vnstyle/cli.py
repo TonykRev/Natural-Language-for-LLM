@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 from .checker import check, suggest
 from .contrast import contrast_texts
@@ -229,7 +229,7 @@ def cmd_genres(a: argparse.Namespace) -> int:
     from .checker import load_default_human_profile
     from .genres import GENRES
 
-    have = set(((load_default_human_profile() or {}).get("groups") or {}))
+    have = set((load_default_human_profile() or {}).get("groups") or {})
     print(f"{'Thể loại':<16} {'Tên':<28} Profile")
     for g in GENRES.values():
         state = "có" if g.id in have else ("chưa có, tự dựng (docs/the-loai-moi.md)" if not g.measured else "thiếu")

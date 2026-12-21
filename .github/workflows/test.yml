@@ -32,6 +32,19 @@ jobs:
       - name: Test
         run: python -m pytest -q
 
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ruff mypy -e ".[mcp]"
+      - name: ruff
+        run: ruff check vnstyle scripts tests
+      - name: mypy
+        run: mypy vnstyle
+
   tokenizers:
     # Optional word segmentation backends (tests skip when they are missing).
     runs-on: ubuntu-latest

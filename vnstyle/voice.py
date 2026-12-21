@@ -26,8 +26,9 @@ from __future__ import annotations
 
 import os
 import re
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from .io import Doc, read_doc
 from .metrics import METRIC_KEYS, SHORT_DOC_WORDS

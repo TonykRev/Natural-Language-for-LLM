@@ -22,7 +22,8 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from typing import Any, Iterable
+from collections.abc import Callable, Iterable
+from typing import Any
 
 from .text import split_sentences, tokenize
 
@@ -32,13 +33,13 @@ __all__ = ["doc_ngrams", "count_corpus", "contrast", "contrast_texts"]
 def doc_ngrams(text: str, n_max: int = 3, tokenizer: str | None = None) -> Counter[tuple[str, ...]]:
     """Counter of 1..n_max-unit n-grams in one text (within sentences); units are syllables by default."""
     c: Counter[tuple[str, ...]] = Counter()
+    tok: Callable[[str], list[str]] = tokenize
     if tokenizer and tokenizer != "syllable":
+        from functools import partial
+
         from .segment import word_tokenize
 
-        def tok(s: str) -> list[str]:
-            return word_tokenize(s, tokenizer)
-    else:
-        tok = tokenize
+        tok = partial(word_tokenize, tokenizer=tokenizer)
     for sent in split_sentences(text):
         toks = tok(sent)
         for n in range(1, n_max + 1):

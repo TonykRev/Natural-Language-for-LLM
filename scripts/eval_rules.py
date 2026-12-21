@@ -59,11 +59,11 @@ def main(argv=None):
     rules = load_rules(a.rules)
     res = evaluate(sets, rules)
     labels = [s[0] for s in sets]
-    head = f"{'luật':28}" + "".join(f"{l[:14]:>16}" for l in labels) + "   tỉ số"
+    head = f"{'luật':28}" + "".join(f"{lab[:14]:>16}" for lab in labels) + "   tỉ số"
     print(head)
     for r in rules:
-        vals = [res[l]["rules"][r.id]["per_1k"] for l in labels]
-        top = max(labels[1:], key=lambda l: res[l]["rules"][r.id]["per_1k"]) if len(labels) > 1 else labels[0]
+        vals = [res[lab]["rules"][r.id]["per_1k"] for lab in labels]
+        top = max(labels[1:], key=lambda lab: res[lab]["rules"][r.id]["per_1k"]) if len(labels) > 1 else labels[0]
         ratio = res[top]["rules"][r.id]["per_1k"] / (vals[0] + 0.01)
         weak = res[top]["rules"][r.id]["per_1k"] <= 1.5 * vals[0] or res[top]["rules"][r.id]["hits"] < 3
         flag = "  yếu" if weak else ""

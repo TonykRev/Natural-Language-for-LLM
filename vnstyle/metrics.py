@@ -12,8 +12,9 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
+from collections.abc import Iterable
 from statistics import mean
-from typing import Any, Iterable
+from typing import Any
 
 from .lexicon import count_group, load_lexicon, opening_item
 from .text import (
@@ -21,10 +22,10 @@ from .text import (
     is_bullet_line,
     is_heading_line,
     normalize,
+    split_line,
     split_lines,
     strip_markdown,
     tokenize,
-    split_line,
 )
 
 __all__ = ["METRIC_KEYS", "SHORT_DOC_WORDS", "compute", "aggregate", "percentile", "sd"]

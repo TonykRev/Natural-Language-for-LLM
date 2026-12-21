@@ -1,8 +1,14 @@
 import pytest
 
 from vnstyle.rewrite import (
-    MANUAL_RULES, STRATEGIES, apply_rewrites, render_hints, revision_prompt, rewrite_hints,
-    sentence_span, vn_number,
+    MANUAL_RULES,
+    STRATEGIES,
+    apply_rewrites,
+    render_hints,
+    revision_prompt,
+    rewrite_hints,
+    sentence_span,
+    vn_number,
 )
 from vnstyle.rules import Rule, find_matches, load_rules
 

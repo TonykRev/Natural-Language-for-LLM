@@ -39,7 +39,7 @@ underthesea = ["underthesea>=6"]
 pyvi = ["pyvi>=0.1.1"]
 claude = ["anthropic>=1"]
 all = ["mcp>=1.2", "underthesea>=6", "pyvi>=0.1.1", "anthropic>=1"]
-dev = ["pytest>=7", "build>=1", "twine>=5"]
+dev = ["pytest>=7", "build>=1", "twine>=5", "ruff>=0.15", "mypy>=1.10"]
 
 [project.scripts]
 vnstyle = "vnstyle.cli:main"
@@ -54,3 +54,19 @@ packages = ["vnstyle", "vnstyle.data", "vnstyle.data.profiles"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "PLE"]
+ignore = ["E501", "B905"]  # long Vietnamese strings and regexes; zip() lengths are equal by construction
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]  # sys.path setup before imports
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+ignore_missing_imports = true
