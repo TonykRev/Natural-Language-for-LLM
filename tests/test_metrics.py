@@ -43,7 +43,7 @@ def test_ai_vs_human_direction(human_text, ai_text):
 
 def test_mattr_and_repeats():
     m = compute(" ".join(["một"] * 200))
-    assert m["mattr_100"] == 1 / 100
+    assert abs(m["mattr_100"] - 1 / 100) < 1e-12  # sum() differs in the last bits before Python 3.12
     m = compute("Tôi thích mèo. Tôi thích chó. Trời đẹp quá.")
     assert abs(m["repeated_opener_share"] - 2 / 3) < 1e-9
 

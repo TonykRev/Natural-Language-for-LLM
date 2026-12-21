@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,23 +8,47 @@ version = "0.3.0"
 description = "Đo giọng văn tiếng Việt, so sánh văn người với văn AI, và MCP server giúp LLM viết như người."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "TonykRev" }]
+keywords = ["vietnamese", "tiếng việt", "llm", "mcp", "style", "writing", "ai detection", "stylometry"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: Vietnamese",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Linguistic",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/TonykRev/Natural-Language-for-LLM"
+Source = "https://github.com/TonykRev/Natural-Language-for-LLM"
+Issues = "https://github.com/TonykRev/Natural-Language-for-LLM/issues"
+Report = "https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/bao-cao-so-sanh.md"
 
 [project.optional-dependencies]
 mcp = ["mcp>=1.2"]
 underthesea = ["underthesea>=6"]
 pyvi = ["pyvi>=0.1.1"]
-dev = ["pytest>=7"]
+all = ["mcp>=1.2", "underthesea>=6", "pyvi>=0.1.1"]
+dev = ["pytest>=7", "build>=1", "twine>=5"]
 
 [project.scripts]
 vnstyle = "vnstyle.cli:main"
 
 [tool.setuptools]
-packages = ["vnstyle"]
+packages = ["vnstyle", "vnstyle.data", "vnstyle.data.profiles"]
 
 [tool.setuptools.package-data]
-vnstyle = ["data/*.json", "data/profiles/*.json", "data/profiles/.gitkeep"]
+"vnstyle.data" = ["*.json"]
+"vnstyle.data.profiles" = ["*.json", ".gitkeep"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

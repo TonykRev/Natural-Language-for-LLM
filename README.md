@@ -4,16 +4,17 @@
 
 ## Mới ở bản 0.3
 
-- **Gợi ý viết lại.** Lệnh `vnstyle rewrite` và tool MCP `rewrite_hints` trả về từng chỗ bị luật bắt, câu chứa nó và câu gợi ý viết lại. Prompt `viet_hai_luot` và `sua_ban_nhap` cho quy trình hai lượt: viết nháp, chạy checker, tự sửa. Xem [`docs/prompt-hai-luot.md`](docs/prompt-hai-luot.md).
+- **Gợi ý viết lại.** Lệnh `vnstyle rewrite` và tool MCP `rewrite_hints` trả về từng chỗ bị luật bắt, câu chứa nó và câu gợi ý viết lại. Prompt `viet_hai_luot` và `sua_ban_nhap` cho quy trình hai lượt: viết nháp, chạy checker, tự sửa. Xem [`docs/prompt-hai-luot.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/prompt-hai-luot.md).
 - **Giọng riêng.** `vnstyle voice build` dựng profile từ thư mục bài của bạn. `vnstyle check --voice <tên>` cho biết bài lệch giọng bạn bao nhiêu và lệch ở đâu.
-- **Thể loại mới:** `tech_report` (báo cáo kỹ thuật), `course_project` (bài tập lớn), `student_essay` (tiểu luận). Repo chưa có dữ liệu cho chúng; xem [`docs/the-loai-moi.md`](docs/the-loai-moi.md) để biết checker làm gì khác và cách tự dựng profile.
-- **Nguồn AI mới:** `scripts/gen_ai_samples.py` sinh văn từ Gemini, DeepSeek, Qwen theo bộ đề `scripts/de_bai.json`, để bạn tự đo và huấn luyện lại. Xem [`docs/sinh-van-ai.md`](docs/sinh-van-ai.md).
+- **Thể loại mới:** `tech_report` (báo cáo kỹ thuật), `course_project` (bài tập lớn), `student_essay` (tiểu luận). Repo chưa có dữ liệu cho chúng; xem [`docs/the-loai-moi.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/the-loai-moi.md) để biết checker làm gì khác và cách tự dựng profile.
+- **Nguồn AI mới:** `scripts/gen_ai_samples.py` sinh văn từ Gemini, DeepSeek, Qwen theo bộ đề `scripts/de_bai.json`, để bạn tự đo và huấn luyện lại. Xem [`docs/sinh-van-ai.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/sinh-van-ai.md).
 - **Tách từ ghép (tùy chọn):** `--tokenizer underthesea` hoặc `--tokenizer pyvi` thêm số liệu theo từ ghép và cho phép so n-gram theo từ. Mặc định vẫn đếm theo âm tiết.
+- **Đóng gói:** file `LICENSE` (MIT), GitHub Actions chạy test trên Python 3.10–3.13, workflow phát hành lên PyPI, hướng dẫn cài cho Cursor và Gemini CLI.
 - Điểm chấm của 7 thể loại cũ giống hệt bản 0.2. Test `tests/test_baseline.py` khóa điểm của 455 cặp văn bản và thể loại.
 
 ## Đo được gì
 
-So 1.520 bài người (7 thể loại: tin tức, bình luận, blog, công nghệ, đánh giá và hỏi đáp, diễn đàn, bài khoa học; bản thu 2013–2022) với 1.610 bài AI từ 6 nguồn: Claude với ba kiểu lời nhắc (mặc định, "viết như người", dặn kỹ kèm đoạn mẫu), ChatGPT, GPT-4 và tin do LLM viết lại. Chi tiết ở [`docs/bao-cao-so-sanh.md`](docs/bao-cao-so-sanh.md).
+So 1.520 bài người (7 thể loại: tin tức, bình luận, blog, công nghệ, đánh giá và hỏi đáp, diễn đàn, bài khoa học; bản thu 2013–2022) với 1.610 bài AI từ 6 nguồn: Claude với ba kiểu lời nhắc (mặc định, "viết như người", dặn kỹ kèm đoạn mẫu), ChatGPT, GPT-4 và tin do LLM viết lại. Chi tiết ở [`docs/bao-cao-so-sanh.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/bao-cao-so-sanh.md).
 
 - **Mỗi mô hình lộ một kiểu.** Claude mặc định lộ ở hình thức: tiêu đề mục, in đậm, gạch đầu dòng. ChatGPT và GPT-4 lộ ở danh sách, dấu hai chấm, liệt kê ba vế, ít khẩu ngữ, và "bạn có thể", "để đảm bảo", "điều này giúp".
 - **Câu của AI đều quá:** độ lệch chuẩn độ dài câu 8–11 âm tiết so với 15 ở người; người viết hay đặt câu rất dài cạnh câu rất ngắn.
@@ -33,6 +34,15 @@ So 1.520 bài người (7 thể loại: tin tức, bình luận, blog, công ngh
 Chỉ dùng thư viện chuẩn Python; MCP server cần thêm gói `mcp`. "Từ" trong mọi chỉ số là **âm tiết** (tách theo khoảng trắng). Tách từ ghép bằng `underthesea` hoặc `pyvi` là tùy chọn (`--tokenizer`, xem mục "Tách từ ghép"); nó thêm số liệu theo từ, không đổi điểm.
 
 ## Cài đặt
+
+Khi gói đã lên PyPI:
+
+```bash
+pip install vnstyle            # thư viện + CLI
+pip install "vnstyle[mcp]"     # thêm MCP server
+```
+
+Từ mã nguồn:
 
 ```bash
 pip install -e .            # chỉ thư viện + CLI
@@ -157,9 +167,21 @@ vnstyle voice build --input ~/bai-cua-toi --name toi --tokenizer pyvi
 
 Hai bộ tách cho kết quả gần nhau nhưng không giống hệt, nên đừng so profile dựng bằng bộ này với văn bản đo bằng bộ kia. Trên hai đoạn mẫu trong `tests/conftest.py`, tỉ lệ từ ghép của đoạn văn người khoảng 8%, của đoạn văn AI khoảng 50%. Đó mới là hai đoạn, chưa đo trên bộ dữ liệu.
 
-## Cắm vào Claude Desktop / client MCP
+## Cắm vào client MCP
 
-Thêm vào `claude_desktop_config.json` (hoặc file cấu hình MCP của client khác):
+Server chạy qua stdio bằng lệnh `python -m vnstyle.server` (hoặc `vnstyle serve`). `python` phải là trình thông dịch đã cài `vnstyle[mcp]`. Dùng đường dẫn đầy đủ (ví dụ `/home/ban/.venv/bin/python`) nếu client không thấy đúng môi trường.
+
+Khi gói đã lên PyPI, có thể chạy không cần cài trước bằng [uv](https://docs.astral.sh/uv/): thay `"command": "python", "args": ["-m", "vnstyle.server"]` bằng `"command": "uvx", "args": ["--from", "vnstyle[mcp]", "vnstyle", "serve"]`. Trước đó, cài từ GitHub:
+
+```bash
+pip install "vnstyle[mcp] @ git+https://github.com/TonykRev/Natural-Language-for-LLM"
+```
+
+`VNSTYLE_HOME` (thư mục profile giọng riêng) và `VNSTYLE_HUMAN_PROFILE` (profile văn người tự gộp) đặt trong `env` nếu cần.
+
+### Claude Desktop
+
+Thêm vào `claude_desktop_config.json`:
 
 ```json
 {
@@ -175,7 +197,51 @@ Thêm vào `claude_desktop_config.json` (hoặc file cấu hình MCP của clien
 }
 ```
 
-`python` phải là trình thông dịch đã cài `vnstyle` và `mcp`. Nếu chưa cài gói, thêm `"cwd": "/đường/dẫn/tới/repo"` hoặc đặt `PYTHONPATH` trong `env`.
+### Claude Code
+
+```bash
+claude mcp add vnstyle -- python -m vnstyle.server
+```
+
+### Cursor
+
+Tạo `.cursor/mcp.json` trong thư mục dự án (hoặc `~/.cursor/mcp.json` cho mọi dự án):
+
+```json
+{
+  "mcpServers": {
+    "vnstyle": {
+      "command": "python",
+      "args": ["-m", "vnstyle.server"]
+    }
+  }
+}
+```
+
+Mở Cursor Settings, mục MCP, kiểm tra `vnstyle` đã bật và hiện đủ tool. Để agent tự làm hai lượt, dán đoạn lời nhắc trong [`docs/prompt-hai-luot.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/prompt-hai-luot.md) vào Rules của dự án.
+
+### Gemini CLI
+
+```bash
+gemini mcp add vnstyle python -m vnstyle.server
+```
+
+Hoặc thêm vào `~/.gemini/settings.json` (hoặc `.gemini/settings.json` trong dự án):
+
+```json
+{
+  "mcpServers": {
+    "vnstyle": {
+      "command": "python",
+      "args": ["-m", "vnstyle.server"]
+    }
+  }
+}
+```
+
+Trong Gemini CLI, gõ `/mcp` để xem server và tool. Các prompt MCP (`viet_hai_luot`, `sua_ban_nhap`) hiện thành lệnh gạch chéo nếu bản Gemini CLI của bạn hỗ trợ prompt MCP; nếu không, dán đoạn lời nhắc trong `docs/prompt-hai-luot.md` vào `GEMINI.md`.
+
+Nếu chạy từ mã nguồn mà chưa cài gói, thêm `"cwd": "/đường/dẫn/tới/repo"` hoặc đặt `PYTHONPATH` trong `env`.
 
 Các tool:
 
@@ -219,6 +285,8 @@ Xem docstring `vnstyle/checker.py` và `vnstyle/model.py`. Tóm tắt:
 python3 -m pytest -q
 ```
 
+GitHub Actions (`.github/workflows/test.yml`) chạy test trên Python 3.10–3.13 (Linux), 3.13 trên Windows và macOS, một lượt có cài `pyvi` và `underthesea`, và một lượt dựng gói rồi cài thử. Phát hành lên PyPI: xem [`docs/phat-hanh.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/phat-hanh.md).
+
 Văn bản trong `tests/` là đoạn tự viết, không phải dữ liệu thật.
 
 ## Dữ liệu
@@ -231,3 +299,7 @@ Văn bản gốc nằm ngoài repo, ở `../data/` (xem `../data/README.md`), v�
 - Văn ChatGPT/GPT-4 là câu trả lời cho lời nhắc đa dạng, không cùng chủ đề với văn người, nên một phần chênh lệch là do loại văn bản.
 - Với văn Claude đã dặn kỹ, ở ngưỡng 50 điểm bộ chấm chỉ bắt được khoảng một nửa. Một kiểu dặn mới có thể né được.
 - Một số đặc trưng có trọng số (dấu ba chấm, ngoặc đơn) dễ bị thêm vào cho có. Gợi ý sửa nên đọc như lời khuyên về nhịp văn, không phải mẹo né bộ chấm.
+
+## Giấy phép
+
+MIT, xem [`LICENSE`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/LICENSE). Profile và mô hình trong gói chỉ chứa số liệu thống kê, không chứa văn bản gốc.
