@@ -4,13 +4,13 @@
 
 ## Đo được gì
 
-So 1.520 bài người (7 thể loại: tin tức, bình luận, blog, công nghệ, đánh giá và hỏi đáp, diễn đàn, bài khoa học; bản thu 2013–2022) với 1.610 bài AI từ 6 nguồn: Claude với ba kiểu lời nhắc (mặc định, "viết như người", dặn kỹ kèm đoạn mẫu), ChatGPT, GPT-4 và tin do LLM viết lại. Chi tiết ở [`docs/bao-cao-so-sanh.md`](docs/bao-cao-so-sanh.md).
+So 2.212 bài người (7 thể loại: tin tức, bình luận, blog, công nghệ, đánh giá và hỏi đáp, diễn đàn, bài khoa học; bản thu 2013–2022 và các bộ dữ liệu thu trước 12/2022) với 3.918 bài AI từ 10 nguồn: Claude với ba kiểu lời nhắc (mặc định, "viết như người", dặn kỹ kèm đoạn mẫu), ChatGPT, GPT-4, Gemini, Qwen, tin do GPT-4o mini hoặc Gemini viết lại, tin do Sailor2 viết tiếp và tin do LLM không rõ viết lại. Chi tiết ở [`docs/bao-cao-so-sanh.md`](docs/bao-cao-so-sanh.md).
 
 - **Mỗi mô hình lộ một kiểu.** Claude mặc định lộ ở hình thức: tiêu đề mục, in đậm, gạch đầu dòng. ChatGPT và GPT-4 lộ ở danh sách, dấu hai chấm, liệt kê ba vế, ít khẩu ngữ, và "bạn có thể", "để đảm bảo", "điều này giúp".
 - **Câu của AI đều quá:** độ lệch chuẩn độ dài câu 8–11 âm tiết so với 15 ở người; người viết hay đặt câu rất dài cạnh câu rất ngắn.
 - **Dặn "viết như người" chỉ đổi lớp ngoài:** hình thức biến mất nhưng đoạn dài bằng nhau, không có ngoặc đơn, chữ số, dấu ba chấm.
 - **Dặn kỹ thì nhịp câu gần như người, nhưng lộ ra khẩu ngữ giả:** "có khi… có lúc…", "chứ không phải", "gần như", "nói thật", "nghe thì… nhưng…", "nằm ở chỗ", và viết số bằng chữ ("tám giờ", "hai mươi năm") nhiều gấp khoảng 5 lần người.
-- **Bộ chấm tách được đến đâu** (AUC trên tập test giữ riêng, 0,5 là đoán mò): Claude mặc định 0,94, Claude "viết như người" 0,96, Claude dặn kỹ 0,88, ChatGPT 0,95, GPT-4 0,95, tin LLM viết lại so với tin người cùng năm 0,83. Bản 0.1 trên cùng tập chỉ đạt 0,58 với văn Claude cố viết như người.
+- **Bộ chấm tách được đến đâu** (AUC trên tập test giữ riêng, 0,5 là đoán mò): Claude mặc định 0,94 (riêng bài khoa học 0,74), Claude "viết như người" 0,96, Claude dặn kỹ 0,87, ChatGPT 0,93, GPT-4 0,94, Gemini 0,99, Qwen 0,99, tin GPT-4o mini hoặc Gemini viết lại 0,95, tin Sailor2 viết tiếp 0,90, tin LLM không rõ viết lại so với tin người cùng năm 0,82. Bản 0.1 trên cùng tập chỉ đạt 0,58 với văn Claude cố viết như người.
 
 ## Thành phần
 
