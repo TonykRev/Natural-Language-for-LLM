@@ -127,6 +127,24 @@ def cmd_rewrite(a: argparse.Namespace) -> int:
         res = check(text, genre=genre, profile=a.profile, voice=a.voice)
     except FileNotFoundError:
         return _voice_error(a.voice)
+    if a.llm:
+        from .llm import LLMError, llm_rewrite, make_backend
+
+        try:
+            out = llm_rewrite(text, make_backend(a.llm, a.model), genre=genre, voice=a.voice,
+                              rounds=a.rounds, target=a.target)
+        except LLMError as e:
+            print(f"Lỗi: {e}", file=sys.stderr)
+            return 1
+        if a.json:
+            print(json.dumps(out, ensure_ascii=False, indent=2))
+            return 0
+        for r in out["rounds"]:
+            state = "nhận" if r["accepted"] else f"bỏ ({r['reason']})"
+            print(f"Lượt {r['round']}: {r['score_before']} -> {r['score_after']}, {state}", file=sys.stderr)
+        print(f"Điểm: {out['score_before']} -> {out['score_after']}", file=sys.stderr)
+        print(out["text"])
+        return 0
     hints = rewrite_hints(text, findings=res["findings"])
     if a.apply:
         new, _ = apply_rewrites(text, include_draft=not a.auto_only, findings=res["findings"])
@@ -290,6 +308,11 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--prompt", action="store_true", help="In lời nhắc để LLM sửa lượt hai")
     g.add_argument("--json", action="store_true")
     w.add_argument("--auto-only", action="store_true", help="Chỉ áp gợi ý máy móc, bỏ bản nháp")
+    w.add_argument("--llm", default=None, choices=["claude", "gemini", "openai", "ollama"],
+                   help="Nhờ LLM viết lại theo gợi ý, kiểm tra rồi mới nhận (xem vnstyle/llm.py)")
+    w.add_argument("--model", default=None, help="Mô hình cho --llm (mặc định claude-opus-5-5 với claude)")
+    w.add_argument("--rounds", type=int, default=2, help="Số lượt viết lại tối đa với --llm")
+    w.add_argument("--target", type=int, default=30, help="Dừng khi điểm xuống tới mức này")
     w.set_defaults(func=cmd_rewrite)
 
     v = sub.add_parser("voice", help="Profile giọng riêng: build | list | show | delete")

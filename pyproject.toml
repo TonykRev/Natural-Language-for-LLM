@@ -37,7 +37,8 @@ Report = "https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/ba
 mcp = ["mcp>=1.2"]
 underthesea = ["underthesea>=6"]
 pyvi = ["pyvi>=0.1.1"]
-all = ["mcp>=1.2", "underthesea>=6", "pyvi>=0.1.1"]
+claude = ["anthropic>=1"]
+all = ["mcp>=1.2", "underthesea>=6", "pyvi>=0.1.1", "anthropic>=1"]
 dev = ["pytest>=7", "build>=1", "twine>=5"]
 
 [project.scripts]
