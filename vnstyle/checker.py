@@ -171,6 +171,23 @@ def _overuse(m: dict[str, Any], prof: dict[str, Any] | None, genre: str | None, 
     return out
 
 
+def default_thresholds_path() -> Path:
+    """``$VNSTYLE_THRESHOLDS`` if set, else ``vnstyle/data/thresholds.json`` (not shipped yet)."""
+    env = os.environ.get("VNSTYLE_THRESHOLDS")
+    return Path(env) if env else DATA_DIR / "thresholds.json"
+
+
+def _thresholds(genre: str | None) -> dict[str, Any] | None:
+    """Per-genre score thresholds from ``scripts/calibrate.py``, or None."""
+    import json
+
+    p = default_thresholds_path()
+    if not genre or not p.is_file():
+        return None
+    t = (json.loads(p.read_text(encoding="utf-8")).get("genres") or {}).get(genre)
+    return {"genre": genre, **t} if t else None
+
+
 def _signal_label(feature: str, rule_cats: dict[str, str]) -> str:
     """Vietnamese label for a model feature in ``top_signals``."""
     kind, _, key = feature.partition(":")
@@ -316,6 +333,10 @@ def check(
             parts.append(f"Thể loại {name} chưa có profile văn người; đang so với số liệu chung của 7 thể loại.")
     else:
         parts.append("Văn bản quá ngắn (dưới 50 âm tiết) nên không so chỉ số.")
+    thr = _thresholds(genre) if method == "model" else None
+    if thr:
+        parts.append(f"Ở thể loại này, 10% bài người viết được từ {thr['fpr10']:g} điểm trở lên, "
+                     f"3% từ {thr['fpr3']:g} điểm.")
     overuse = _overuse(m, prof, genre, source)
     if overuse:
         parts.append("Có dấu hiệu sửa quá tay: " + ", ".join(o["label_vi"] for o in overuse)
@@ -337,6 +358,7 @@ def check(
                         "legacy_score": legacy},
         "top_signals": top_signals,
         "overuse": overuse,
+        **({"thresholds": thr} if thr else {}),
         "metrics": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in m.items()},
         "summary_vi": " ".join(parts),
     }
