@@ -90,7 +90,7 @@ def test_manifest_split_is_stable(tmp_path, scripts):
     (tmp_path / "human_v2" / "blog_essay" / "0000.txt").write_text("genre: blog_essay\nset: v0\n---\nA.\n", encoding="utf-8")
     a, b = make_manifest.build(tmp_path), make_manifest.build(tmp_path)
     assert a == b and len(a) == 12
-    assert next(r for r in a if r["path"].endswith("blog_essay/0000.txt"))["split"] == "train"
+    assert next(r for r in a if Path(r["path"]).parts[-2:] == ("blog_essay", "0000.txt"))["split"] == "train"
     assert {r["split"] for r in a} == {"train", "test"}
 
 
