@@ -78,11 +78,22 @@ def cmd_check(a: argparse.Namespace) -> int:
         res = check(text, genre=genre, profile=a.profile, voice=a.voice, tokenizer=a.tokenizer)
     except FileNotFoundError:
         return _voice_error(a.voice)
+    rep = None
+    if a.by_paragraph:
+        from .paragraphs import paragraph_report
+
+        rep = paragraph_report(text, genre=genre, profile=a.profile)
     if a.json:
         res["suggestions"] = suggest(text, genre=genre, result=res)
+        if rep is not None:
+            res["paragraphs"] = rep
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
     print(res["summary_vi"])
+    if rep is not None:
+        from .paragraphs import render_paragraphs
+
+        print("\n" + render_paragraphs(rep) + "\n")
     for h in res["findings"]:
         mark = " (giọng riêng)" if h.get("in_voice") else ""
         print(f"  [{h['severity']}] {h['rule_id']}{mark}: «{h['match']}» — {h['fix']}")
@@ -264,6 +275,7 @@ def build_parser() -> argparse.ArgumentParser:
     k.add_argument("--profile", default=None, help="Profile văn người (mặc định data/profiles/human_profile.json)")
     k.add_argument("--voice", default=None, help="Tên profile giọng riêng (hoặc đường dẫn .json) để so độ lệch")
     k.add_argument("--json", action="store_true")
+    k.add_argument("--by-paragraph", action="store_true", help="Chỉ ra đoạn nào đẩy điểm lên nhiều nhất")
     k.add_argument("--tokenizer", default=None, choices=["syllable", "underthesea", "pyvi"],
                      help="Tách từ ghép (cần cài gói tương ứng); mặc định đếm theo âm tiết")
     k.set_defaults(func=cmd_check)

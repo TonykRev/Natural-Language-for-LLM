@@ -23,6 +23,7 @@ __all__ = [
     "check_text",
     "suggest_fixes",
     "rewrite_hints",
+    "check_paragraphs",
     "list_rules",
     "build_voice_profile",
     "list_genres",
@@ -35,7 +36,7 @@ __all__ = [
     "main",
 ]
 
-TOOL_NAMES = ("get_style_profile", "check_text", "suggest_fixes", "rewrite_hints", "list_rules",
+TOOL_NAMES = ("get_style_profile", "check_text", "suggest_fixes", "rewrite_hints", "check_paragraphs", "list_rules",
               "build_voice_profile", "list_genres")
 PROMPT_NAMES = ("viet_nhu_nguoi", "viet_hai_luot", "sua_ban_nhap")
 
@@ -207,6 +208,19 @@ def rewrite_hints(text: str, genre: str | None = None, voice: str | None = None)
     return out
 
 
+def check_paragraphs(text: str, genre: str | None = None) -> dict[str, Any]:
+    """Which paragraphs push the AI-likeness score up most (leave-one-out), for long texts.
+
+    Each block has ``share`` (percent of the total push), ``own_score`` and rule ``findings``.
+    Fix the blocks listed in ``top`` first.
+    """
+    from .paragraphs import paragraph_report, render_paragraphs
+
+    rep = paragraph_report(text, genre=genre)
+    rep["summary_vi"] = render_paragraphs(rep)
+    return rep
+
+
 def list_rules(category: str | None = None) -> dict[str, Any]:
     """List detection rules, optionally filtered by category."""
     rs = load_rules()
@@ -321,7 +335,8 @@ def create_server(name: str = "vnstyle") -> Any:
         from mcp.server.fastmcp import FastMCP as _Server  # type: ignore[no-redef]
 
     srv = _Server(name, instructions="Công cụ kiểm tra và hướng dẫn viết tiếng Việt tự nhiên như người viết.")
-    for fn in (get_style_profile, check_text, suggest_fixes, rewrite_hints, list_rules, build_voice_profile, list_genres):
+    for fn in (get_style_profile, check_text, suggest_fixes, rewrite_hints, check_paragraphs, list_rules,
+               build_voice_profile, list_genres):
         srv.add_tool(fn)
     if hasattr(srv, "prompt"):
         srv.prompt(name="viet_nhu_nguoi", description="Viết tiếng Việt như người: nháp -> check_text -> sửa.")(viet_nhu_nguoi)
