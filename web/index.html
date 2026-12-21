@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vnstyle: kiểm tra giọng văn tiếng Việt</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --line:#e3e3e6; --bg:#fafafa; --card:#fff; --hi:#b42318; --mid:#b54708; --ok:#067647; --accent:#2e5aac; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#ececef; --muted:#a0a0a8; --line:#34343a; --bg:#151517; --card:#1e1e21; --hi:#f97066; --mid:#fdb022; --ok:#47cd89; --accent:#84adff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 20px; }
+  textarea { width:100%; min-height: 260px; padding:12px; font: inherit; color: inherit; background: var(--card); border:1px solid var(--line); border-radius:8px; resize: vertical; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin: 10px 0 24px; }
+  select, button { font: inherit; padding: 8px 12px; border-radius: 8px; border:1px solid var(--line); background: var(--card); color: inherit; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: wait; }
+  #status { color: var(--muted); font-size: .92rem; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  .score { display:flex; align-items: baseline; gap: 12px; }
+  .score b { font-size: 2.6rem; font-variant-numeric: tabular-nums; }
+  .score span { color: var(--muted); }
+  .hi { color: var(--hi); } .mid { color: var(--mid); } .ok { color: var(--ok); }
+  .tag.hi { color: var(--hi); border-color: var(--hi); } .tag.mid { color: var(--mid); border-color: var(--mid); }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  ol, ul { margin: 0; padding-left: 1.3em; }
+  li { margin: 0 0 10px; }
+  .tag { display:inline-block; font-size:.78rem; padding: 1px 7px; border-radius: 999px; border:1px solid var(--line); color: var(--muted); margin-right: 6px; }
+  .orig { color: var(--muted); }
+  .sug { }
+  .sug del { color: var(--muted); }
+  .note { color: var(--muted); font-size: .9rem; }
+  details summary { cursor: pointer; color: var(--muted); }
+  footer { color: var(--muted); font-size: .88rem; margin-top: 32px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>vnstyle</h1>
+  <p class="lead">Dán một đoạn văn tiếng Việt để xem nó giống văn máy đến đâu và nên sửa chỗ nào. Mọi thứ chạy ngay trong trình duyệt: văn bản không được gửi đi đâu.</p>
+
+  <label for="text" class="note">Văn bản</label>
+  <textarea id="text" placeholder="Dán văn bản vào đây..."></textarea>
+  <div class="bar">
+    <label for="genre" class="note">Thể loại</label>
+    <select id="genre">
+      <option value="">không rõ</option>
+    </select>
+    <button id="run" class="primary" disabled>Kiểm tra</button>
+    <button id="sample" type="button">Văn mẫu</button>
+    <span id="status" role="status">Đang tải bộ chấm (khoảng 10 MB, lần đầu mất vài giây)…</span>
+  </div>
+
+  <div id="out" hidden>
+    <section class="card" aria-live="polite">
+      <div class="score"><b id="score">–</b><span>/100, càng cao càng giống văn máy</span></div>
+      <p id="summary" class="note"></p>
+      <p class="note">Điểm là tín hiệu để sửa văn, không đủ để kết luận một bài do máy viết. Ở ngưỡng 50, khoảng 10% bài người viết bị chấm nhầm.</p>
+    </section>
+    <section class="card" id="overuse-card" hidden>
+      <h2 class="mid">Có dấu hiệu sửa quá tay</h2>
+      <ul id="overuse"></ul>
+    </section>
+    <section class="card" id="para-card" hidden>
+      <h2>Đoạn đẩy điểm lên nhiều nhất</h2>
+      <ol id="paras"></ol>
+    </section>
+    <section class="card">
+      <h2>Gợi ý viết lại</h2>
+      <p class="note" id="hint-count"></p>
+      <ol id="hints"></ol>
+      <details id="draft-box" hidden><summary>Bản đã áp các gợi ý</summary><textarea id="draft" readonly></textarea></details>
+    </section>
+    <section class="card" id="fix-card" hidden>
+      <h2>Nhịp văn và chỉ số</h2>
+      <ul id="fixes"></ul>
+    </section>
+  </div>
+
+  <footer>
+    <a href="https://github.com/TonykRev/Natural-Language-for-LLM">Mã nguồn và báo cáo</a> · Giấy phép MIT · <span id="ver"></span>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script>
+const SAMPLE = `## Giới thiệu
+
+Trong bối cảnh hiện nay, giao thông công cộng đóng vai trò vô cùng quan trọng trong cuộc sống của người dân đô thị. Hãy cùng tìm hiểu những lợi ích nổi bật của xe buýt.
+
+Ngoài ra, xe buýt không chỉ giúp tiết kiệm chi phí mà còn góp phần nâng cao chất lượng môi trường. Điều này cho thấy tầm quan trọng của việc phát triển hệ thống giao thông một cách bền vững.
+
+- **Tiết kiệm chi phí:** Giá vé thấp, phù hợp với nhiều đối tượng.
+- **An toàn:** Tài xế được đào tạo bài bản.
+
+Tóm lại, xe buýt là phương tiện vô cùng cần thiết cho mọi người.`;
+
+const $ = (id) => document.getElementById(id);
+const SEV = { high: ["nặng", "hi"], medium: ["vừa", "mid"], low: ["nhẹ", ""] };
+const CONF = { auto: "sửa máy móc, giữ nghĩa", draft: "bản nháp, đọc lại nghĩa", manual: "cần tự viết lại" };
+let py = null;
+
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function li(html) { const el = document.createElement("li"); el.innerHTML = html; return el; }
+
+async function boot() {
+  try {
+    py = await loadPyodide();
+    const buf = await (await fetch("vnstyle.zip")).arrayBuffer();
+    py.unpackArchive(buf, "zip", { extractDir: "/home/pyodide" });
+    const info = JSON.parse(py.runPython(`
+import json, vnstyle
+from vnstyle.genres import GENRES
+json.dumps({"version": vnstyle.__version__, "genres": [[g.id, g.label_vi] for g in GENRES.values()]})
+`));
+    for (const [id, label] of info.genres) {
+      const o = document.createElement("option"); o.value = id; o.textContent = label; $("genre").append(o);
+    }
+    $("ver").textContent = "vnstyle " + info.version;
+    $("status").textContent = "Sẵn sàng.";
+    $("run").disabled = false;
+  } catch (e) {
+    $("status").textContent = "Không tải được bộ chấm: " + e;
+  }
+}
+
+function analyse(text, genre) {
+  py.globals.set("_text", text);
+  py.globals.set("_genre", genre || null);
+  return JSON.parse(py.runPython(`
+import json
+from vnstyle.checker import check, suggest
+from vnstyle.rewrite import rewrite_hints, apply_rewrites
+from vnstyle.paragraphs import paragraph_report
+res = check(_text, genre=_genre)
+hints = rewrite_hints(_text, findings=res["findings"])
+draft, applied = apply_rewrites(_text, findings=res["findings"])
+paras = paragraph_report(_text, genre=_genre) if _text.count("\\n") >= 2 else None
+fixes = [i for i in suggest(_text, result=res) if i["kind"] in ("metric",)]
+json.dumps({"res": {k: res[k] for k in ("score", "summary_vi", "overuse")}, "hints": hints,
+            "draft": draft, "n_applied": len(applied), "paras": paras, "fixes": fixes}, ensure_ascii=False)
+`));
+}
+
+function render(d) {
+  $("out").hidden = false;
+  const s = d.res.score;
+  $("score").textContent = s;
+  $("score").className = s >= 70 ? "hi" : s >= 40 ? "mid" : "ok";
+  $("summary").textContent = d.res.summary_vi;
+
+  $("overuse").replaceChildren(...d.res.overuse.map((o) => li(esc(o.advice_vi))));
+  $("overuse-card").hidden = !d.res.overuse.length;
+
+  const paras = d.paras && d.paras.top.length ? d.paras.top.map((i) => d.paras.blocks[i]) : [];
+  $("paras").replaceChildren(...paras.map((b) => li(
+    `<span class="tag">${b.share.toFixed(0)}%</span><span class="tag">dòng ${b.line_start}${b.line_end !== b.line_start ? "–" + b.line_end : ""}</span>${esc(b.preview)}`)));
+  $("para-card").hidden = !paras.length;
+
+  const order = { high: 0, medium: 1, low: 2 };
+  const hints = d.hints.slice().sort((a, b) => order[a.severity] - order[b.severity] || a.start - b.start);
+  $("hint-count").textContent = hints.length
+    ? `${hints.length} chỗ khớp luật. Gợi ý được sinh bằng luật, không dùng AI.`
+    : "Không có chỗ nào khớp luật.";
+  $("hints").replaceChildren(...hints.map((h) => {
+    const [sev, cls] = SEV[h.severity];
+    let body = `<span class="tag ${cls}">${sev}</span><span class="tag">${esc(h.rule_id)}</span>`;
+    body += `<div class="orig">${esc(h.sentence)}</div>`;
+    if (h.suggestion === null) {
+      body += `<div class="sug">→ ${esc(h.fix)}</div>`;
+      if (h.example_good) body += `<div class="note">Ví dụ: «${esc(h.example_bad)}» → «${esc(h.example_good)}»</div>`;
+    } else {
+      body += `<div class="sug">→ ${h.suggestion ? esc(h.suggestion) : "<em>bỏ câu hoặc dòng này</em>"} <span class="note">(${CONF[h.confidence]})</span></div>`;
+    }
+    return li(body);
+  }));
+  $("draft").value = d.draft;
+  $("draft-box").hidden = !d.n_applied;
+
+  $("fixes").replaceChildren(...d.fixes.map((f) => li(esc(f.instruction))));
+  $("fix-card").hidden = !d.fixes.length;
+}
+
+$("run").addEventListener("click", () => {
+  const text = $("text").value.trim();
+  if (!text) { $("status").textContent = "Chưa có văn bản."; return; }
+  $("run").disabled = true;
+  $("status").textContent = "Đang chấm…";
+  setTimeout(() => {
+    try { render(analyse(text, $("genre").value)); $("status").textContent = "Xong."; }
+    catch (e) { $("status").textContent = "Lỗi: " + e; }
+    finally { $("run").disabled = false; }
+  }, 10);
+});
+$("sample").addEventListener("click", () => { $("text").value = SAMPLE; $("genre").value = "blog_essay"; });
+boot();
+</script>
+</body>
+</html>
