@@ -163,3 +163,7 @@ python scripts/eval_rules.py --set nguoi=../data/human_v2 --set claude=../data/a
 | Luật | 31 | 44 |
 | Cách chấm | Công thức tay | Hồi quy logistic, có `top_signals` |
 | Đánh giá | Kiểm định chéo trên dữ liệu đã dùng để viết luật | Tập test giữ riêng, theo từng nguồn và kiểu lời nhắc |
+
+## Bản 0.3
+
+Bản 0.3 thêm gợi ý viết lại và giọng riêng, không đổi luật, mô hình hay profile. Điểm của mọi văn bản giống hệt bản 0.2; `tests/test_baseline.py` kiểm tra điều này trên 455 cặp văn bản và thể loại. Số liệu trong báo cáo này vẫn đúng.

@@ -19,6 +19,12 @@ Score (0–100, higher = more AI-like). Two methods:
   else a small built-in heuristic table).
 * ``score = round(100 * (0.6 * R + 0.4 * M))``; if no metric could be checked
   (e.g. text under 50 syllables) ``score = round(100 * R)``.
+
+With ``voice=`` (a saved voice name, a profile path or dict, see
+:mod:`vnstyle.voice`) the result also gets a ``voice`` block: distance 0–100
+from the user's own writing and the metrics that differ most. Findings then
+carry ``in_voice`` (the user also uses that pattern in their samples). The AI
+score above does not change.
 """
 
 from __future__ import annotations
@@ -202,11 +208,13 @@ def check(
     text: str,
     genre: str | None = None,
     profile: dict[str, Any] | str | Path | None = None,
+    voice: dict[str, Any] | str | Path | None = None,
 ) -> dict[str, Any]:
     """Check *text*; return ``{score, findings, metric_flags, summary_vi, ...}``.
 
     ``profile`` may be a profile dict, a path, or None (use the default human
-    profile when it exists). See the module docstring for the score formula.
+    profile when it exists). ``voice`` adds a ``voice`` block (see the module
+    docstring). See the module docstring for the score formula.
     """
     prof = _resolve_profile(profile)
     m = compute(text)
@@ -253,7 +261,7 @@ def check(
     else:
         parts.append("Văn bản quá ngắn (dưới 50 âm tiết) nên không so chỉ số.")
 
-    return {
+    res: dict[str, Any] = {
         "score": score,
         "genre": genre,
         "n_words": m["n_words"],
@@ -271,6 +279,16 @@ def check(
         "metrics": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in m.items()},
         "summary_vi": " ".join(parts),
     }
+    if voice is not None:
+        from .voice import mark_in_voice, resolve_voice, voice_distance
+
+        vprof = resolve_voice(voice)
+        vblock = voice_distance(m, vprof)
+        res["findings"] = mark_in_voice(findings, m["n_words"], vprof)
+        vblock["findings_in_voice"] = sum(1 for h in res["findings"] if h["in_voice"])
+        res["voice"] = vblock
+        res["summary_vi"] += " " + vblock["summary_vi"]
+    return res
 
 
 def suggest(
@@ -278,14 +296,17 @@ def suggest(
     genre: str | None = None,
     profile: dict[str, Any] | str | Path | None = None,
     result: dict[str, Any] | None = None,
+    voice: dict[str, Any] | str | Path | None = None,
 ) -> list[dict[str, Any]]:
     """Concrete fix instructions, grouped by rule / metric and ordered by severity.
 
-    Each item: ``{kind: "rule"|"metric", id, category, severity, count,
+    Each item: ``{kind: "rule"|"metric"|"voice", id, category, severity, count,
     instruction, why, examples}``. Pass ``result`` to reuse an earlier
-    :func:`check` result.
+    :func:`check` result. With a voice, rule items the user also writes get
+    ``in_voice: True`` and the metrics furthest from the voice come as
+    ``kind="voice"`` items (severity low).
     """
-    res = result or check(text, genre=genre, profile=profile)
+    res = result or check(text, genre=genre, profile=profile, voice=voice)
     rules = {r.id: r for r in load_rules()}
     grouped: dict[str, dict[str, Any]] = {}
     for h in res["findings"]:
@@ -304,6 +325,8 @@ def suggest(
                 "example_good": r.example_good if r else "",
             }
         g["count"] += 1
+        if "in_voice" in h:
+            g["in_voice"] = g.get("in_voice", True) and bool(h["in_voice"])
         if len(g["examples"]) < 3:
             g["examples"].append(h["match"])
     items = list(grouped.values())
@@ -321,6 +344,19 @@ def suggest(
                 "count": 1,
                 "instruction": advice,
                 "why": f"Giá trị {f['value']} nằm ngoài khoảng {f['p10']}–{f['p90']} ({f['range_source']}).",
+                "examples": [],
+            }
+        )
+    for f in (res.get("voice") or {}).get("flags", [])[:5]:
+        items.append(
+            {
+                "kind": "voice",
+                "id": f["metric"],
+                "category": "voice",
+                "severity": "low",
+                "count": 1,
+                "instruction": f["advice_vi"],
+                "why": f"Lệch khỏi giọng '{res['voice']['name']}' (z = {f['z']}).",
                 "examples": [],
             }
         )

@@ -1,6 +1,12 @@
 # vnstyle
 
-`vnstyle` giúp LLM viết tiếng Việt đọc như người viết. Nó đo văn bản bằng các chỉ số rút ra từ văn người thật (viết trước khi ChatGPT ra mắt), dò các khuôn câu hay gặp ở văn máy, rồi chỉ ra chỗ cần sửa. Đây là bản 0.2.
+`vnstyle` giúp LLM viết tiếng Việt đọc như người viết. Nó đo văn bản bằng các chỉ số rút ra từ văn người thật (viết trước khi ChatGPT ra mắt), dò các khuôn câu hay gặp ở văn máy, rồi chỉ ra chỗ cần sửa và gợi ý câu viết lại. Đây là bản 0.3.
+
+## Mới ở bản 0.3
+
+- **Gợi ý viết lại.** Lệnh `vnstyle rewrite` và tool MCP `rewrite_hints` trả về từng chỗ bị luật bắt, câu chứa nó và câu gợi ý viết lại. Prompt `viet_hai_luot` và `sua_ban_nhap` cho quy trình hai lượt: viết nháp, chạy checker, tự sửa. Xem [`docs/prompt-hai-luot.md`](docs/prompt-hai-luot.md).
+- **Giọng riêng.** `vnstyle voice build` dựng profile từ thư mục bài của bạn. `vnstyle check --voice <tên>` cho biết bài lệch giọng bạn bao nhiêu và lệch ở đâu.
+- Điểm chấm giống hệt bản 0.2. Test `tests/test_baseline.py` khóa điểm của 455 cặp văn bản và thể loại.
 
 ## Đo được gì
 
@@ -17,7 +23,8 @@ So 1.520 bài người (7 thể loại: tin tức, bình luận, blog, công ngh
 - **Đo giọng văn** (`vnstyle.metrics`): hơn 40 chỉ số cho mỗi văn bản, như độ dài câu và độ biến thiên, nhịp đoạn, từ nối mở đoạn, cụm sáo, ngôi xưng, khẩu ngữ, gạch đầu dòng, chữ đậm, dấu câu, MATTR, liệt kê ba vế.
 - **Profile và so sánh** (`vnstyle.profile`, `vnstyle.contrast`): dựng profile văn người theo thể loại, so với văn AI bằng Cohen's d và n-gram (weighted log-odds, Monroe et al. 2008).
 - **Checker** (`vnstyle.checker`, `vnstyle.model`): chấm điểm 0–100 (càng cao càng giống văn máy) từ 44 luật regex (`vnstyle/data/rules.json`) và độ lệch so với văn người cùng thể loại, bằng một mô hình hồi quy logistic nhỏ (`vnstyle/data/model.json`), kèm gợi ý sửa và danh sách tín hiệu đẩy điểm lên nhiều nhất. Profile văn người đã dựng sẵn ở `vnstyle/data/profiles/human_profile.json` (chỉ có số liệu, không có câu chữ).
-- **Giọng riêng** (`vnstyle.voice`): dựng profile từ bài viết của chính bạn.
+- **Gợi ý viết lại** (`vnstyle.rewrite`): với mỗi chỗ bị luật bắt, đưa ra câu viết lại. Sinh bằng luật, không gọi LLM.
+- **Giọng riêng** (`vnstyle.voice`): dựng profile từ bài viết của chính bạn, đo độ lệch so với giọng đó.
 - **MCP server** (`vnstyle.server`): cắm vào Claude Desktop hoặc client MCP khác.
 
 Chỉ dùng thư viện chuẩn Python; MCP server cần thêm gói `mcp`. "Từ" trong mọi chỉ số là **âm tiết** (tách theo khoảng trắng). Tách từ ghép bằng `underthesea` hoặc `pyvi` là tùy chọn cho sau này, hiện chưa dùng.
@@ -60,6 +67,18 @@ vnstyle compare --human data/human --ai data/ai --out-dir out/
 vnstyle check bai.txt --genre blog_essay
 vnstyle check bai.txt --json
 
+# Gợi ý viết lại từng chỗ
+vnstyle rewrite bai.txt --genre blog_essay
+vnstyle rewrite bai.txt --apply        # in bài đã áp gợi ý (--auto-only: chỉ chỗ chắc giữ nghĩa)
+vnstyle rewrite bai.txt --prompt       # in lời nhắc để LLM sửa lượt hai
+vnstyle rewrite bai.txt --json
+
+# Giọng riêng
+vnstyle voice build --input ~/bai-cua-toi --name toi
+vnstyle voice list
+vnstyle voice show toi
+vnstyle check bai.txt --voice toi
+
 # Chạy MCP server (stdio)
 vnstyle serve          # hoặc: python -m vnstyle.server
 ```
@@ -80,7 +99,37 @@ python scripts/eval_rules.py --set nguoi=../data/human_v2 --set claude=../data/a
 
 Checker tìm file mô hình ở biến môi trường `VNSTYLE_MODEL`, rồi `vnstyle/data/model.json`.
 
-Profile giọng riêng được lưu ở `~/.vnstyle/profiles/<tên>.json`, đổi thư mục bằng biến `VNSTYLE_HOME`.
+## Gợi ý viết lại
+
+`vnstyle rewrite` in từng chỗ bị bắt theo mức nặng:
+
+```
+3. [nặng] bold-label-bullet, in-dam-trong-cau, dòng 9: «- **Tiết kiệm chi phí:**»
+   Câu gốc: - **Tiết kiệm chi phí:** Giá vé thấp, phù hợp với nhiều đối tượng.
+   Gợi ý:   - Tiết kiệm chi phí: Giá vé thấp, phù hợp với nhiều đối tượng.  [sửa máy móc, giữ nghĩa]
+```
+
+Mỗi gợi ý có một mức tin cậy:
+
+- `auto`: sửa máy móc, giữ nghĩa. Ví dụ bỏ in đậm, bỏ "thực sự", "hai mươi năm" thành "20 năm".
+- `draft`: đổi cấu trúc câu, thường đọc tốt hơn nhưng có thể lệch nghĩa. Ví dụ "không chỉ đẹp mà còn bền" thành "đẹp, lại bền".
+- `manual`: không có câu gợi ý, vì cần thêm chi tiết mà bài chưa có. Có chỉ dẫn và ví dụ của luật.
+
+32 trong 44 luật có cách sửa tự động. Cách sửa của từng luật nằm trong `STRATEGIES` ở `vnstyle/rewrite.py`. Test kiểm tra rằng sau khi sửa, `example_bad` của luật không còn bị bắt.
+
+## Giọng riêng
+
+Đặt bài của bạn (`.txt` hoặc `.md`, có hoặc không có phần đầu `khóa: giá trị`) vào một thư mục rồi chạy `vnstyle voice build`. Nên có ít nhất 5 bài và 3.000 âm tiết; ít hơn vẫn dựng được nhưng có cảnh báo. File tên bắt đầu bằng `_` hoặc `.` bị bỏ qua.
+
+Profile chỉ lưu số liệu, không lưu câu chữ, ở `~/.vnstyle/profiles/<tên>.json` (đổi thư mục bằng biến `VNSTYLE_HOME`). `--voice` nhận tên profile hoặc đường dẫn tới file `.json`.
+
+Khi có `--voice`, kết quả có thêm khối `voice`:
+
+- `score` 0–100: càng cao càng khác giọng bạn. Với mỗi chỉ số, `z = (giá trị − trung vị của bạn) / (p90 − p10 của bạn)`, có mức sàn theo đơn vị để profile ít bài không làm z vọt lên. `score = 100 × trung bình(min(|z|, 2)) / 2`. Bài nằm trong khoảng p10–p90 của bạn ở mọi chỉ số được khoảng 10–20 điểm.
+- `flags`: các chỉ số lệch nhiều nhất (|z| > 0,5), kèm câu so sánh như "Độ dài câu trung bình: bài này 28, cao hơn giọng bạn (thường 17, khoảng 12–22)".
+- Mỗi chỗ khớp luật có thêm `in_voice`: bài mẫu của bạn cũng dùng cụm đó với tần suất tương đương. `rewrite --apply` giữ nguyên những chỗ này.
+
+Điểm giống văn máy (`score`) không đổi khi thêm `--voice`. Mô hình chấm được huấn luyện so với văn người cùng thể loại, nên không thay profile đó bằng giọng riêng.
 
 ## Cắm vào Claude Desktop / client MCP
 
@@ -107,13 +156,20 @@ Các tool:
 | Tool | Việc |
 |---|---|
 | `get_style_profile(genre?, name?)` | Chỉ dẫn và số liệu chính của văn người theo thể loại, hoặc của giọng riêng `name` |
-| `check_text(text, genre?)` | Điểm 0–100, các chỗ khớp luật, chỉ số lệch |
-| `suggest_fixes(text, genre?)` | Chỉ dẫn sửa, mức nặng trước |
+| `check_text(text, genre?, voice?)` | Điểm 0–100, các chỗ khớp luật, chỉ số lệch; có `voice` thì so thêm với giọng riêng |
+| `suggest_fixes(text, genre?, voice?)` | Chỉ dẫn sửa, mức nặng trước |
+| `rewrite_hints(text, genre?, voice?)` | Từng chỗ bị bắt, câu gốc, câu gợi ý viết lại, và cả bài đã áp gợi ý (`draft_text`) |
 | `list_rules(category?)` | Danh sách luật |
-| `build_voice_profile(samples, name)` | Dựng và lưu profile giọng riêng |
+| `build_voice_profile(samples?, name, folder?)` | Dựng và lưu profile giọng riêng, từ danh sách bài hoặc từ thư mục |
 | `list_genres()` | Thể loại có trong profile văn người và các profile giọng riêng |
 
-Prompt `viet_nhu_nguoi(topic, genre)`: quy trình hai lượt, viết nháp, gọi `check_text`, sửa theo `suggest_fixes`, kiểm tra lại.
+Các prompt:
+
+| Prompt | Việc |
+|---|---|
+| `viet_hai_luot(topic, genre?, voice?)` | Lượt 1 viết nháp, lượt 2 gọi `rewrite_hints` và tự sửa, rồi `check_text` lại |
+| `sua_ban_nhap(text, genre?, voice?)` | Chỉ lượt 2, cho bản nháp có sẵn; prompt kèm danh sách chỗ cần sửa |
+| `viet_nhu_nguoi(topic, genre?)` | Quy trình cũ của bản 0.2: nháp, `check_text`, sửa theo `suggest_fixes` |
 
 ## Cách chấm điểm
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 from . import checker as _checker
+from . import rewrite as _rewrite
 from . import voice as _voice
 from .profile import METRIC_LABELS_VI
 from .rules import load_rules
@@ -20,16 +21,22 @@ __all__ = [
     "get_style_profile",
     "check_text",
     "suggest_fixes",
+    "rewrite_hints",
     "list_rules",
     "build_voice_profile",
     "list_genres",
     "viet_nhu_nguoi",
+    "viet_hai_luot",
+    "sua_ban_nhap",
+    "PROMPT_NAMES",
     "create_server",
     "TOOL_NAMES",
     "main",
 ]
 
-TOOL_NAMES = ("get_style_profile", "check_text", "suggest_fixes", "list_rules", "build_voice_profile", "list_genres")
+TOOL_NAMES = ("get_style_profile", "check_text", "suggest_fixes", "rewrite_hints", "list_rules",
+              "build_voice_profile", "list_genres")
+PROMPT_NAMES = ("viet_nhu_nguoi", "viet_hai_luot", "sua_ban_nhap")
 
 SUMMARY_METRICS: tuple[str, ...] = (
     "sent_len_mean", "sent_len_cv", "short_sent_share", "long_sent_share", "para_sent_mean",
@@ -126,9 +133,19 @@ def get_style_profile(genre: str | None = None, name: str | None = None) -> dict
     return out
 
 
-def check_text(text: str, genre: str | None = None) -> dict[str, Any]:
-    """Check Vietnamese text: score 0–100 (higher = more AI-like), rule findings and metric flags."""
-    res = _checker.check(text, genre=genre)
+def _voice_missing(name: str) -> dict[str, Any]:
+    return {"error": f"Không có profile giọng '{name}'.", "available": _voice.list_voice_profiles()}
+
+
+def check_text(text: str, genre: str | None = None, voice: str | None = None) -> dict[str, Any]:
+    """Check Vietnamese text: score 0–100 (higher = more AI-like), rule findings and metric flags.
+
+    With ``voice`` (a saved personal voice name) also returns how far the text is from that voice.
+    """
+    try:
+        res = _checker.check(text, genre=genre, voice=voice)
+    except FileNotFoundError:
+        return _voice_missing(voice or "")
     res.pop("metrics", None)
     return res
 
@@ -146,11 +163,41 @@ def _render(items: list[dict[str, Any]]) -> str:
     return "\n".join(lines) if lines else "Không có gì cần sửa theo luật và chỉ số hiện có."
 
 
-def suggest_fixes(text: str, genre: str | None = None) -> dict[str, Any]:
+def suggest_fixes(text: str, genre: str | None = None, voice: str | None = None) -> dict[str, Any]:
     """Concrete, prioritised fix instructions for the text (high severity first)."""
-    res = _checker.check(text, genre=genre)
+    try:
+        res = _checker.check(text, genre=genre, voice=voice)
+    except FileNotFoundError:
+        return _voice_missing(voice or "")
     items = _checker.suggest(text, genre=genre, result=res)
     return {"score": res["score"], "summary_vi": res["summary_vi"], "suggestions": items, "instructions_vi": _render(items)}
+
+
+def rewrite_hints(text: str, genre: str | None = None, voice: str | None = None) -> dict[str, Any]:
+    """Every rule hit with its sentence and a suggested rewrite of that sentence.
+
+    ``confidence``: ``auto`` (safe, keeps meaning), ``draft`` (read before using) or
+    ``manual`` (no suggestion; follow ``fix`` and ``example_good``). ``draft_text`` is the
+    whole text with all suggestions applied, a starting point for the second pass.
+    """
+    try:
+        res = _checker.check(text, genre=genre, voice=voice)
+    except FileNotFoundError:
+        return _voice_missing(voice or "")
+    hints = _rewrite.rewrite_hints(text, findings=res["findings"])
+    draft, applied = _rewrite.apply_rewrites(text, findings=res["findings"])
+    out: dict[str, Any] = {
+        "score": res["score"],
+        "summary_vi": res["summary_vi"],
+        "n_hits": len(hints),
+        "hints": hints,
+        "draft_text": draft,
+        "n_applied": len(applied),
+        "instructions_vi": _rewrite.render_hints(hints),
+    }
+    if res.get("voice"):
+        out["voice"] = res["voice"]
+    return out
 
 
 def list_rules(category: str | None = None) -> dict[str, Any]:
@@ -161,15 +208,26 @@ def list_rules(category: str | None = None) -> dict[str, Any]:
     return {"count": len(sel), "categories": cats, "rules": sel}
 
 
-def build_voice_profile(samples: list[str], name: str) -> dict[str, Any]:
-    """Build and save a personal voice profile from the user's own writing samples."""
-    prof = _voice.build_voice_profile(samples, name)
+def build_voice_profile(samples: list[str] | None = None, name: str = "", folder: str | None = None) -> dict[str, Any]:
+    """Build and save a personal voice profile from the user's own writing.
+
+    Give either ``samples`` (texts) or ``folder`` (a local folder of .txt/.md files). Only numbers
+    are saved, never the texts.
+    """
+    try:
+        if folder:
+            prof = _voice.build_voice_profile_from_dir(folder, name)
+        else:
+            prof = _voice.build_voice_profile(samples or [], name)
+    except (ValueError, NotADirectoryError) as e:
+        return {"error": str(e)}
     mets = prof["overall"]["metrics"]
     return {
         "name": name,
         "path": prof.get("path"),
         "n_samples": prof["n_samples"],
         "n_words": prof["overall"]["n_words"],
+        "warnings": prof.get("warnings", []),
         "key_metrics": {k: round(mets[k]["p50"], 4) for k in SUMMARY_METRICS if k in mets},
         "guidance": _profile_guidance(mets),
     }
@@ -207,6 +265,41 @@ def viet_nhu_nguoi(topic: str = "", genre: str = "") -> str:
     )
 
 
+def viet_hai_luot(topic: str = "", genre: str = "", voice: str = "") -> str:
+    """Prompt: write a draft, run rewrite_hints, then revise from the result (two passes, at most two rounds)."""
+    g = f" thuộc thể loại '{genre}'" if genre else ""
+    t = f" về: {topic}" if topic else ""
+    args = (f', genre="{genre}"' if genre else "") + (f', voice="{voice}"' if voice else "")
+    style = f'get_style_profile(name="{voice}")' if voice else f"get_style_profile(genre={genre!r})" if genre else "get_style_profile()"
+    return (
+        f"Viết một bài tiếng Việt{g}{t}. Làm đúng hai lượt.\n\n"
+        "Lượt 1, viết nháp:\n"
+        f"1. Gọi {style} và đọc phần guidance.\n"
+        "2. Viết bản nháp: vào thẳng ý, câu dài ngắn xen kẽ, đoạn dài ngắn khác nhau, "
+        "dùng chi tiết và con số cụ thể, không tiêu đề mục, không gạch đầu dòng, không in đậm.\n\n"
+        "Lượt 2, tự sửa theo checker:\n"
+        f"3. Gọi rewrite_hints(text=<bản nháp>{args}).\n"
+        "4. Sửa từng chỗ trong 'hints', mức nặng (high) trước:\n"
+        "   - confidence 'auto': nhận câu trong 'suggestion' (chuỗi rỗng là bỏ câu đó).\n"
+        "   - confidence 'draft': dùng 'suggestion' nếu giữ đúng nghĩa, nếu không thì viết câu khác theo 'fix'.\n"
+        "   - confidence 'manual': viết lại theo 'fix', tham khảo 'example_good'. Chỉ dùng chi tiết có trong bài; "
+        "không bịa số liệu.\n"
+        "   - chỗ có in_voice=true là thói quen của người viết: giữ nguyên.\n"
+        + ("   - xem 'voice.flags': kéo các chỉ số lệch về gần giọng của người viết.\n" if voice else "")
+        + f"5. Gọi check_text(text=<bản đã sửa>{args}). Nếu điểm vẫn trên 30 hoặc còn lỗi mức nặng, "
+        "làm lại bước 3–4 thêm một vòng nữa, rồi dừng.\n\n"
+        "Không thêm ý mới khi sửa, không rải dấu ba chấm hay khẩu ngữ cho có. "
+        "Chỉ trả về bài cuối cùng, không kèm điểm hay giải thích, trừ khi người dùng hỏi."
+    )
+
+
+def sua_ban_nhap(text: str, genre: str = "", voice: str = "") -> str:
+    """Prompt: revise an existing draft using vnstyle's rewrite hints (the second pass only)."""
+    res = _checker.check(text, genre=genre or None, voice=voice or None)
+    hints = _rewrite.rewrite_hints(text, findings=res["findings"])
+    return _rewrite.revision_prompt(text, hints, score=res["score"], voice=voice or None)
+
+
 def create_server(name: str = "vnstyle") -> Any:
     """Create the MCP server with all tools and the ``viet_nhu_nguoi`` prompt registered."""
     try:
@@ -215,10 +308,12 @@ def create_server(name: str = "vnstyle") -> Any:
         from mcp.server.fastmcp import FastMCP as _Server  # type: ignore[no-redef]
 
     srv = _Server(name, instructions="Công cụ kiểm tra và hướng dẫn viết tiếng Việt tự nhiên như người viết.")
-    for fn in (get_style_profile, check_text, suggest_fixes, list_rules, build_voice_profile, list_genres):
+    for fn in (get_style_profile, check_text, suggest_fixes, rewrite_hints, list_rules, build_voice_profile, list_genres):
         srv.add_tool(fn)
     if hasattr(srv, "prompt"):
         srv.prompt(name="viet_nhu_nguoi", description="Viết tiếng Việt như người: nháp -> check_text -> sửa.")(viet_nhu_nguoi)
+        srv.prompt(name="viet_hai_luot", description="Hai lượt: viết nháp, chạy rewrite_hints, tự sửa theo kết quả.")(viet_hai_luot)
+        srv.prompt(name="sua_ban_nhap", description="Lượt hai cho một bản nháp có sẵn: kèm gợi ý viết lại từng chỗ.")(sua_ban_nhap)
     return srv
 
 

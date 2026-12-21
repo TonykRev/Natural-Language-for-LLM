@@ -1,0 +1,2827 @@
+{
+"texts": {
+"human": "Hôm qua mình đi xe buýt số 32 lên Cầu Giấy. Đông kinh khủng.\n\nXe đến muộn gần 20 phút, cả bến đứng chờ mà chẳng ai nói gì. Mình đứng cạnh một bác bán rau, bác kể con gái mới thi đỗ, học ở tận Sài Gòn, mỗi tháng gửi tiền vào hơn 3 triệu. Nghe mà thương.\n\nLên xe thì hết chỗ ngồi. Thôi kệ.\n\nĐến trường đã gần 8 giờ, lớp vào được một lúc rồi. Thầy nhìn mình một cái, không nói gì, nhưng mình biết thế là bị ghi tên đấy. Mai chắc phải dậy sớm hơn, hoặc đi xe máy của anh trai, mà anh ấy thì chẳng mấy khi cho mượn.\n",
+"ai": "## Giới thiệu\n\nTrong bối cảnh hiện nay, giao thông công cộng đóng vai trò vô cùng quan trọng trong cuộc sống của người dân đô thị. Hãy cùng tìm hiểu những lợi ích nổi bật của xe buýt.\n\nNgoài ra, xe buýt không chỉ giúp tiết kiệm chi phí mà còn góp phần nâng cao chất lượng môi trường. Điều này cho thấy tầm quan trọng của việc phát triển hệ thống giao thông một cách bền vững.\n\nBên cạnh đó, mạng lưới tuyến xe ngày càng đa dạng và phong phú, đáp ứng nhu cầu đi lại, học tập và làm việc của người dân. Không thể phủ nhận rằng xe buýt là chìa khóa để giảm ùn tắc.\n\n- **Tiết kiệm chi phí:** Giá vé thấp, phù hợp với nhiều đối tượng.\n- **Thân thiện với môi trường:** Giảm khí thải, tiếng ồn và bụi mịn.\n- **An toàn:** Tài xế được đào tạo bài bản.\n\nTóm lại, xe buýt là phương tiện vô cùng cần thiết — một lựa chọn thông minh cho mọi người.\n",
+"bad:para-open-connector": "Ngoài ra, ứng dụng còn hỗ trợ chế độ tối.",
+"good:para-open-connector": "Ứng dụng có cả chế độ tối, đỡ mỏi mắt khi đọc đêm.",
+"bad:vai-tro-quan-trong": "Giáo dục đóng vai trò vô cùng quan trọng trong sự phát triển.",
+"good:vai-tro-quan-trong": "Tỉnh nào chi nhiều cho trường học thì mười năm sau thu nhập bình quân cao hơn.",
+"bad:khong-chi-ma-con": "Sản phẩm không chỉ đẹp mà còn bền.",
+"good:khong-chi-ma-con": "Sản phẩm đẹp. Dùng hai năm vẫn chưa hỏng.",
+"bad:trong-boi-canh": "Trong bối cảnh hiện nay, an ninh mạng ngày càng được quan tâm.",
+"good:trong-boi-canh": "Tháng trước công ty tôi bị lộ mật khẩu email của ba phòng ban.",
+"bad:dieu-nay-cho-thay": "Điều này cho thấy tầm quan trọng của việc đọc sách.",
+"good:dieu-nay-cho-thay": "Lớp đọc sách đều đặn nhất cũng là lớp viết bài tốt nhất học kỳ đó.",
+"bad:mot-cach-adj": "Chúng ta cần quản lý thời gian một cách hiệu quả.",
+"good:mot-cach-adj": "Tôi chia việc theo buổi sáng và buổi chiều, sáng làm việc khó.",
+"bad:hay-cung-kham-pha": "Hãy cùng tìm hiểu chi tiết trong bài viết dưới đây.",
+"good:hay-cung-kham-pha": "Dưới đây là ba lỗi tôi gặp nhiều nhất khi cài Intune.",
+"bad:tom-lai-ket-luan": "Tóm lại, việc học ngoại ngữ mang lại nhiều lợi ích.",
+"good:tom-lai-ket-luan": "Mai tôi thử nói chuyện với khách nước ngoài ở quán, xem học được gì.",
+"bad:bold-label-bullet": "- **Tiết kiệm thời gian:** Bạn có thể làm nhiều việc hơn.",
+"good:bold-label-bullet": "Cách này giúp tôi xong việc sớm hơn khoảng một tiếng mỗi ngày.",
+"bad:da-dang-phong-phu": "Thực đơn đa dạng và phong phú.",
+"good:da-dang-phong-phu": "Quán có bún chả, nem cua bể và mấy món chay.",
+"bad:gop-phan-nang-cao": "Dự án góp phần nâng cao chất lượng cuộc sống người dân.",
+"good:gop-phan-nang-cao": "Từ khi có cầu, người trong xã đi chợ huyện mất 15 phút thay vì một tiếng.",
+"bad:chia-khoa": "Kiên trì là chìa khóa thành công.",
+"good:chia-khoa": "Tôi luyện mỗi ngày 20 phút, sau ba tháng mới thấy khác.",
+"bad:vo-cung-adj": "Sao lưu dữ liệu là việc vô cùng cần thiết.",
+"good:vo-cung-adj": "Ổ cứng hỏng tuần trước, may mà tôi có bản sao lưu từ hôm thứ Hai.",
+"bad:khong-phai-ma-la": "Vấn đề không phải là thiếu tiền, mà là thiếu người làm.",
+"good:khong-phai-ma-la": "Thiếu người làm mới là chỗ kẹt: tiền thì dự án vẫn còn.",
+"bad:heading-ket-luan": "## Kết luận\nTóm lại, đây là lựa chọn đáng cân nhắc.",
+"good:heading-ket-luan": "Tôi vẫn dùng nó đến giờ, dù pin đã chai.",
+"bad:markdown-heading": "## Vì sao nên học tiếng Anh sớm\nTrẻ học nhanh hơn.",
+"good:markdown-heading": "Trẻ học tiếng Anh nhanh hơn người lớn, ai có con nhỏ cũng thấy.",
+"bad:in-dam-trong-cau": "Điều cần nhớ là **luôn sao lưu dữ liệu**.",
+"good:in-dam-trong-cau": "Nhớ sao lưu dữ liệu trước khi cập nhật.",
+"bad:gach-ngang-ngat-y": "Hà Nội mùa thu – mùa đẹp nhất trong năm – luôn đông khách.",
+"good:gach-ngang-ngat-y": "Hà Nội đông khách nhất vào mùa thu, mùa đẹp nhất trong năm.",
+"bad:tu-tru-tinh": "Đó là những khoảnh khắc bình yên khó quên.",
+"good:tu-tru-tinh": "Chiều nào bà cũng ngồi nhặt rau ngoài hiên đến lúc tắt nắng.",
+"bad:tu-hanh-chinh": "Bạn nên cân nhắc giải pháp bền vững hơn.",
+"good:tu-hanh-chinh": "Bạn thử tính cách nào dùng được lâu hơn.",
+"bad:nguoi-doc": "Bài viết giúp người đọc hiểu rõ hơn về vấn đề này.",
+"good:nguoi-doc": "Lỗi này đến từ bộ nhớ đệm, xóa nó là xong.",
+"bad:thuc-su": "Món này thực sự rất ngon.",
+"good:thuc-su": "Món này ngon, tôi ăn hết hai bát.",
+"bad:danh-sach-dan-nhap": "Dưới đây là một số mẹo hữu ích:",
+"good:danh-sach-dan-nhap": "Tôi thường làm hai việc: tắt thông báo và để điện thoại ở phòng khác.",
+"bad:khong-phai-luc-nao": "Hai điều đó không phải lúc nào cũng đi cùng nhau.",
+"good:khong-phai-luc-nao": "Năm sau tôi sẽ chuyển sang thuê nhà gần chỗ làm.",
+"bad:khong-chi-la": "Cà phê không chỉ là thức uống, nó là văn hóa.",
+"good:khong-chi-la": "Sáng nào quán cũng kín chỗ từ sáu giờ.",
+"bad:dieu-quan-trong-la": "Điều quan trọng nhất là giữ bình tĩnh.",
+"good:dieu-quan-trong-la": "Cứ bình tĩnh đã.",
+"bad:thu-tu-liet-ke": "Thứ nhất, cần chuẩn bị tài liệu.",
+"good:thu-tu-liet-ke": "Chuẩn bị tài liệu từ tối hôm trước cho đỡ cuống.",
+"bad:cam-on-cuoi-bai": "Cảm ơn các bạn đã đọc bài viết.",
+"good:cam-on-cuoi-bai": "Có gì sai mọi người cứ góp ý.",
+"bad:chu-khong-phai": "Đây là chuyện thói quen chứ không phải chuyện tiền.",
+"good:chu-khong-phai": "Đây là chuyện thói quen, tiền thì nhà nào cũng thiếu.",
+"bad:gan-nhu": "Quán gần như lúc nào cũng kín chỗ.",
+"good:gan-nhu": "Tối thứ bảy quán kín chỗ từ 7 giờ.",
+"bad:khai-quat-moi-nguoi": "Ai cũng từng một lần lạc đường ở Hà Nội.",
+"good:khai-quat-moi-nguoi": "Tuần đầu ra Hà Nội tôi lạc ở phố Hàng Bạc hai lần.",
+"bad:co-khi-co-luc": "Có hôm tôi ngồi cả buổi, có hôm chỉ ghé qua.",
+"good:co-khi-co-luc": "Thứ ba tuần trước tôi ngồi từ 8 giờ đến trưa.",
+"bad:nam-o-cho": "Cái khó nằm ở chỗ không ai chịu bắt đầu.",
+"good:nam-o-cho": "Không ai chịu bắt đầu trước.",
+"bad:so-viet-bang-chu": "Tôi làm nghề này hơn hai mươi năm.",
+"good:so-viet-bang-chu": "Tôi làm nghề này hơn 20 năm.",
+"bad:noi-that-gia": "Nói thật, tôi chưa bao giờ thích món này.",
+"good:noi-that-gia": "Tôi chưa bao giờ thích món này.",
+"bad:nghe-thi": "Nghe thì đơn giản nhưng làm mới thấy khó.",
+"good:nghe-thi": "Làm rồi mới thấy khó.",
+"bad:khong-phai-vi": "Tôi chọn nghề này không phải vì lương.",
+"good:khong-phai-vi": "Tôi chọn nghề này vì thích làm với trẻ con.",
+"bad:la-du": "Chỉ cần một cái chảo là đủ.",
+"good:la-du": "Một cái chảo gang 26 cm dùng được hết các món này.",
+"bad:de-dam-bao": "Hãy kiểm tra lốp để đảm bảo an toàn.",
+"good:de-dam-bao": "Kiểm tra lốp trước khi đi xa, lốp non dễ nổ khi chạy nhanh.",
+"bad:dieu-nay-giup": "Điều này giúp tiết kiệm thời gian.",
+"good:dieu-nay-giup": "Làm sẵn từ tối thì sáng ra chỉ mất 5 phút.",
+"bad:ban-co-the": "Bạn có thể dùng giấm để lau kính.",
+"good:ban-co-the": "Lau kính bằng giấm pha loãng là sạch.",
+"bad:day-la-mot": "Đây là một cuốn sách đáng đọc.",
+"good:day-la-mot": "Cuốn này tôi đọc một mạch hết buổi chiều.",
+"bad:su-danh-tu-hoa": "Sự phát triển của công nghệ đã thay đổi cách học.",
+"good:su-danh-tu-hoa": "Có điện thoại rồi, học sinh tra bài trên mạng.",
+"bad:dem-y": "Thứ hai là chuyện giá cả.",
+"good:dem-y": "Giá cũng đắt hơn chỗ cũ.",
+"mix": "Hôm qua mình đi xe buýt số 32 lên Cầu Giấy. Đông kinh khủng.\n\nXe đến muộn gần 20 phút, cả bến đứng chờ mà chẳng ai nói gì. Mình đứng cạnh một bác bán rau, bác kể con gái mới thi đỗ, học ở tận Sài Gòn, mỗi tháng gửi tiền vào hơn 3 triệu. Nghe mà thương.\n\nLên xe thì hết chỗ ngồi. Thôi kệ.\n\nĐến trường đã gần 8 giờ, lớp vào được một lúc rồi. Thầy nhìn mình một cái, không nói gì, nhưng mình biết thế là bị ghi tên đấy. Mai chắc phải dậy sớm hơn, hoặc đi xe máy của anh trai, mà anh ấy thì chẳng mấy khi cho mượn.\n\n\n## Giới thiệu\n\nTrong bối cảnh hiện nay, giao thông công cộng đóng vai trò vô cùng quan trọng trong cuộc sống của người dân đô thị. Hãy cùng tìm hiểu những lợi ích nổi bật của xe buýt.\n\nNgoài ra, xe buýt không chỉ giúp tiết kiệm chi phí mà còn góp phần nâng cao chất lượng môi trường. Điều này cho thấy tầm quan trọng của việc phát triển hệ thống giao thông một cách bền vững.\n\nBên cạnh đó, mạng lưới tuyến xe ngày càng đa dạng và phong phú, đáp ứng nhu cầu đi lại, học tập và làm việc của người dân. Không thể phủ nhận rằng xe buýt là chìa khóa để giảm ùn tắc.\n\n- **Tiết kiệm chi phí:** Giá vé thấp, phù hợp với nhiều đối tượng.\n- **Thân thiện với môi trường:** Giảm khí thải, tiếng ồn và bụi mịn.\n- **An toàn:** Tài xế được đào tạo bài bản.\n\nTóm lại, xe buýt là phương tiện vô cùng cần thiết — một lựa chọn thông minh cho mọi người.\n"
+},
+"results": {
+"human|None": {
+"score": 28,
+"legacy": 12,
+"method": "model",
+"n_findings": 0
+},
+"human|blog_essay": {
+"score": 26,
+"legacy": 9,
+"method": "model",
+"n_findings": 0
+},
+"human|news_report": {
+"score": 27,
+"legacy": 12,
+"method": "model",
+"n_findings": 0
+},
+"human|academic": {
+"score": 30,
+"legacy": 12,
+"method": "model",
+"n_findings": 0
+},
+"human|forum_qa": {
+"score": 33,
+"legacy": 5,
+"method": "model",
+"n_findings": 0
+},
+"ai|None": {
+"score": 100,
+"legacy": 86,
+"method": "model",
+"n_findings": 24
+},
+"ai|blog_essay": {
+"score": 100,
+"legacy": 88,
+"method": "model",
+"n_findings": 24
+},
+"ai|news_report": {
+"score": 100,
+"legacy": 88,
+"method": "model",
+"n_findings": 20
+},
+"ai|academic": {
+"score": 100,
+"legacy": 86,
+"method": "model",
+"n_findings": 20
+},
+"ai|forum_qa": {
+"score": 100,
+"legacy": 88,
+"method": "model",
+"n_findings": 24
+},
+"bad:para-open-connector|None": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:para-open-connector|blog_essay": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:para-open-connector|news_report": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:para-open-connector|academic": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:para-open-connector|forum_qa": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:para-open-connector|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:para-open-connector|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:para-open-connector|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:para-open-connector|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:para-open-connector|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:vai-tro-quan-trong|None": {
+"score": 28,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:vai-tro-quan-trong|blog_essay": {
+"score": 28,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:vai-tro-quan-trong|news_report": {
+"score": 28,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:vai-tro-quan-trong|academic": {
+"score": 28,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:vai-tro-quan-trong|forum_qa": {
+"score": 28,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"good:vai-tro-quan-trong|None": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:vai-tro-quan-trong|blog_essay": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:vai-tro-quan-trong|news_report": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:vai-tro-quan-trong|academic": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:vai-tro-quan-trong|forum_qa": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-chi-ma-con|None": {
+"score": 21,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-chi-ma-con|blog_essay": {
+"score": 21,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-chi-ma-con|news_report": {
+"score": 21,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-chi-ma-con|academic": {
+"score": 21,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-chi-ma-con|forum_qa": {
+"score": 21,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-ma-con|None": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-ma-con|blog_essay": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-ma-con|news_report": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-ma-con|academic": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-ma-con|forum_qa": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:trong-boi-canh|None": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:trong-boi-canh|blog_essay": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:trong-boi-canh|news_report": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:trong-boi-canh|academic": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:trong-boi-canh|forum_qa": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:trong-boi-canh|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:trong-boi-canh|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:trong-boi-canh|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:trong-boi-canh|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:trong-boi-canh|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:dieu-nay-cho-thay|None": {
+"score": 19,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-nay-cho-thay|blog_essay": {
+"score": 19,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-nay-cho-thay|news_report": {
+"score": 19,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-nay-cho-thay|academic": {
+"score": 19,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-nay-cho-thay|forum_qa": {
+"score": 19,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:dieu-nay-cho-thay|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-nay-cho-thay|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-nay-cho-thay|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-nay-cho-thay|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-nay-cho-thay|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:mot-cach-adj|None": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:mot-cach-adj|blog_essay": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:mot-cach-adj|news_report": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:mot-cach-adj|academic": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:mot-cach-adj|forum_qa": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:mot-cach-adj|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:mot-cach-adj|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:mot-cach-adj|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:mot-cach-adj|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:mot-cach-adj|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:hay-cung-kham-pha|None": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:hay-cung-kham-pha|blog_essay": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:hay-cung-kham-pha|news_report": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:hay-cung-kham-pha|academic": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:hay-cung-kham-pha|forum_qa": {
+"score": 17,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:hay-cung-kham-pha|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:hay-cung-kham-pha|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:hay-cung-kham-pha|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:hay-cung-kham-pha|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:hay-cung-kham-pha|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:tom-lai-ket-luan|None": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:tom-lai-ket-luan|blog_essay": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:tom-lai-ket-luan|news_report": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:tom-lai-ket-luan|academic": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:tom-lai-ket-luan|forum_qa": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:tom-lai-ket-luan|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tom-lai-ket-luan|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tom-lai-ket-luan|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tom-lai-ket-luan|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tom-lai-ket-luan|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:bold-label-bullet|None": {
+"score": 56,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:bold-label-bullet|blog_essay": {
+"score": 56,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:bold-label-bullet|news_report": {
+"score": 56,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:bold-label-bullet|academic": {
+"score": 56,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:bold-label-bullet|forum_qa": {
+"score": 56,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"good:bold-label-bullet|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:bold-label-bullet|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:bold-label-bullet|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:bold-label-bullet|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:bold-label-bullet|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:da-dang-phong-phu|None": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:da-dang-phong-phu|blog_essay": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:da-dang-phong-phu|news_report": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:da-dang-phong-phu|academic": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:da-dang-phong-phu|forum_qa": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:da-dang-phong-phu|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:da-dang-phong-phu|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:da-dang-phong-phu|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:da-dang-phong-phu|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:da-dang-phong-phu|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:gop-phan-nang-cao|None": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:gop-phan-nang-cao|blog_essay": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:gop-phan-nang-cao|news_report": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:gop-phan-nang-cao|academic": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"bad:gop-phan-nang-cao|forum_qa": {
+"score": 19,
+"legacy": 100,
+"method": "model",
+"n_findings": 3
+},
+"good:gop-phan-nang-cao|None": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:gop-phan-nang-cao|blog_essay": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:gop-phan-nang-cao|news_report": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:gop-phan-nang-cao|academic": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:gop-phan-nang-cao|forum_qa": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:chia-khoa|None": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:chia-khoa|blog_essay": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:chia-khoa|news_report": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:chia-khoa|academic": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:chia-khoa|forum_qa": {
+"score": 17,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:chia-khoa|None": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:chia-khoa|blog_essay": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:chia-khoa|news_report": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:chia-khoa|academic": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:chia-khoa|forum_qa": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:vo-cung-adj|None": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:vo-cung-adj|blog_essay": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:vo-cung-adj|news_report": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:vo-cung-adj|academic": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:vo-cung-adj|forum_qa": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:vo-cung-adj|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:vo-cung-adj|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:vo-cung-adj|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:vo-cung-adj|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:vo-cung-adj|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:khong-phai-ma-la|None": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-ma-la|blog_essay": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-ma-la|news_report": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-ma-la|academic": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-ma-la|forum_qa": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-phai-ma-la|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-ma-la|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-ma-la|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-ma-la|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-ma-la|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:heading-ket-luan|None": {
+"score": 50,
+"legacy": 100,
+"method": "model",
+"n_findings": 4
+},
+"bad:heading-ket-luan|blog_essay": {
+"score": 50,
+"legacy": 100,
+"method": "model",
+"n_findings": 4
+},
+"bad:heading-ket-luan|news_report": {
+"score": 32,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:heading-ket-luan|academic": {
+"score": 32,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:heading-ket-luan|forum_qa": {
+"score": 50,
+"legacy": 100,
+"method": "model",
+"n_findings": 4
+},
+"good:heading-ket-luan|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:heading-ket-luan|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:heading-ket-luan|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:heading-ket-luan|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:heading-ket-luan|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:markdown-heading|None": {
+"score": 27,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:markdown-heading|blog_essay": {
+"score": 27,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:markdown-heading|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:markdown-heading|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:markdown-heading|forum_qa": {
+"score": 27,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:markdown-heading|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:markdown-heading|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:markdown-heading|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:markdown-heading|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:markdown-heading|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:in-dam-trong-cau|None": {
+"score": 51,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:in-dam-trong-cau|blog_essay": {
+"score": 51,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:in-dam-trong-cau|news_report": {
+"score": 51,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:in-dam-trong-cau|academic": {
+"score": 51,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:in-dam-trong-cau|forum_qa": {
+"score": 51,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:in-dam-trong-cau|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:in-dam-trong-cau|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:in-dam-trong-cau|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:in-dam-trong-cau|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:in-dam-trong-cau|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:gach-ngang-ngat-y|None": {
+"score": 9,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:gach-ngang-ngat-y|blog_essay": {
+"score": 9,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:gach-ngang-ngat-y|news_report": {
+"score": 9,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:gach-ngang-ngat-y|academic": {
+"score": 9,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:gach-ngang-ngat-y|forum_qa": {
+"score": 9,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:gach-ngang-ngat-y|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:gach-ngang-ngat-y|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:gach-ngang-ngat-y|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:gach-ngang-ngat-y|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:gach-ngang-ngat-y|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:tu-tru-tinh|None": {
+"score": 22,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:tu-tru-tinh|blog_essay": {
+"score": 22,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:tu-tru-tinh|news_report": {
+"score": 22,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:tu-tru-tinh|academic": {
+"score": 22,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:tu-tru-tinh|forum_qa": {
+"score": 22,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:tu-tru-tinh|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tu-tru-tinh|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tu-tru-tinh|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tu-tru-tinh|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tu-tru-tinh|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:tu-hanh-chinh|None": {
+"score": 21,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:tu-hanh-chinh|blog_essay": {
+"score": 21,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:tu-hanh-chinh|news_report": {
+"score": 21,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:tu-hanh-chinh|academic": {
+"score": 21,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:tu-hanh-chinh|forum_qa": {
+"score": 21,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:tu-hanh-chinh|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tu-hanh-chinh|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tu-hanh-chinh|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tu-hanh-chinh|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:tu-hanh-chinh|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:nguoi-doc|None": {
+"score": 28,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:nguoi-doc|blog_essay": {
+"score": 28,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:nguoi-doc|news_report": {
+"score": 28,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:nguoi-doc|academic": {
+"score": 28,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:nguoi-doc|forum_qa": {
+"score": 28,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:nguoi-doc|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nguoi-doc|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nguoi-doc|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nguoi-doc|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nguoi-doc|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:thuc-su|None": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:thuc-su|blog_essay": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:thuc-su|news_report": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:thuc-su|academic": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:thuc-su|forum_qa": {
+"score": 16,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:thuc-su|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:thuc-su|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:thuc-su|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:thuc-su|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:thuc-su|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:danh-sach-dan-nhap|None": {
+"score": 41,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:danh-sach-dan-nhap|blog_essay": {
+"score": 41,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:danh-sach-dan-nhap|news_report": {
+"score": 41,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:danh-sach-dan-nhap|academic": {
+"score": 41,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:danh-sach-dan-nhap|forum_qa": {
+"score": 41,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:danh-sach-dan-nhap|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:danh-sach-dan-nhap|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:danh-sach-dan-nhap|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:danh-sach-dan-nhap|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:danh-sach-dan-nhap|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:khong-phai-luc-nao|None": {
+"score": 22,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-luc-nao|blog_essay": {
+"score": 22,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-luc-nao|news_report": {
+"score": 22,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-luc-nao|academic": {
+"score": 22,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-luc-nao|forum_qa": {
+"score": 22,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-phai-luc-nao|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-luc-nao|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-luc-nao|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-luc-nao|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-luc-nao|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:khong-chi-la|None": {
+"score": 25,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-chi-la|blog_essay": {
+"score": 25,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-chi-la|news_report": {
+"score": 25,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-chi-la|academic": {
+"score": 25,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-chi-la|forum_qa": {
+"score": 25,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-la|None": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-la|blog_essay": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-la|news_report": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-la|academic": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-chi-la|forum_qa": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-quan-trong-la|None": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-quan-trong-la|blog_essay": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-quan-trong-la|news_report": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-quan-trong-la|academic": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-quan-trong-la|forum_qa": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:dieu-quan-trong-la|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-quan-trong-la|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-quan-trong-la|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-quan-trong-la|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-quan-trong-la|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:thu-tu-liet-ke|None": {
+"score": 31,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:thu-tu-liet-ke|blog_essay": {
+"score": 31,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:thu-tu-liet-ke|news_report": {
+"score": 31,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:thu-tu-liet-ke|academic": {
+"score": 31,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:thu-tu-liet-ke|forum_qa": {
+"score": 31,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:thu-tu-liet-ke|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:thu-tu-liet-ke|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:thu-tu-liet-ke|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:thu-tu-liet-ke|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:thu-tu-liet-ke|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:cam-on-cuoi-bai|None": {
+"score": 18,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:cam-on-cuoi-bai|blog_essay": {
+"score": 18,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:cam-on-cuoi-bai|news_report": {
+"score": 18,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:cam-on-cuoi-bai|academic": {
+"score": 18,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:cam-on-cuoi-bai|forum_qa": {
+"score": 18,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:cam-on-cuoi-bai|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:cam-on-cuoi-bai|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:cam-on-cuoi-bai|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:cam-on-cuoi-bai|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:cam-on-cuoi-bai|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:chu-khong-phai|None": {
+"score": 50,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:chu-khong-phai|blog_essay": {
+"score": 50,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:chu-khong-phai|news_report": {
+"score": 50,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:chu-khong-phai|academic": {
+"score": 50,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:chu-khong-phai|forum_qa": {
+"score": 50,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:chu-khong-phai|None": {
+"score": 45,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:chu-khong-phai|blog_essay": {
+"score": 45,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:chu-khong-phai|news_report": {
+"score": 45,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:chu-khong-phai|academic": {
+"score": 45,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:chu-khong-phai|forum_qa": {
+"score": 45,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:gan-nhu|None": {
+"score": 44,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:gan-nhu|blog_essay": {
+"score": 44,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:gan-nhu|news_report": {
+"score": 44,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:gan-nhu|academic": {
+"score": 44,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:gan-nhu|forum_qa": {
+"score": 44,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:gan-nhu|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:gan-nhu|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:gan-nhu|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:gan-nhu|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:gan-nhu|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:khai-quat-moi-nguoi|None": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khai-quat-moi-nguoi|blog_essay": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khai-quat-moi-nguoi|news_report": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khai-quat-moi-nguoi|academic": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khai-quat-moi-nguoi|forum_qa": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khai-quat-moi-nguoi|None": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khai-quat-moi-nguoi|blog_essay": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khai-quat-moi-nguoi|news_report": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khai-quat-moi-nguoi|academic": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khai-quat-moi-nguoi|forum_qa": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:co-khi-co-luc|None": {
+"score": 40,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:co-khi-co-luc|blog_essay": {
+"score": 40,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:co-khi-co-luc|news_report": {
+"score": 40,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:co-khi-co-luc|academic": {
+"score": 40,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:co-khi-co-luc|forum_qa": {
+"score": 40,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:co-khi-co-luc|None": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:co-khi-co-luc|blog_essay": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:co-khi-co-luc|news_report": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:co-khi-co-luc|academic": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:co-khi-co-luc|forum_qa": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:nam-o-cho|None": {
+"score": 36,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:nam-o-cho|blog_essay": {
+"score": 36,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:nam-o-cho|news_report": {
+"score": 36,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:nam-o-cho|academic": {
+"score": 36,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:nam-o-cho|forum_qa": {
+"score": 36,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:nam-o-cho|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nam-o-cho|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nam-o-cho|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nam-o-cho|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nam-o-cho|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:so-viet-bang-chu|None": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:so-viet-bang-chu|blog_essay": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:so-viet-bang-chu|news_report": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:so-viet-bang-chu|academic": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:so-viet-bang-chu|forum_qa": {
+"score": 39,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:so-viet-bang-chu|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:so-viet-bang-chu|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:so-viet-bang-chu|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:so-viet-bang-chu|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:so-viet-bang-chu|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:noi-that-gia|None": {
+"score": 38,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:noi-that-gia|blog_essay": {
+"score": 38,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:noi-that-gia|news_report": {
+"score": 38,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:noi-that-gia|academic": {
+"score": 38,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:noi-that-gia|forum_qa": {
+"score": 38,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:noi-that-gia|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:noi-that-gia|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:noi-that-gia|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:noi-that-gia|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:noi-that-gia|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:nghe-thi|None": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:nghe-thi|blog_essay": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:nghe-thi|news_report": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:nghe-thi|academic": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:nghe-thi|forum_qa": {
+"score": 29,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:nghe-thi|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nghe-thi|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nghe-thi|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nghe-thi|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:nghe-thi|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:khong-phai-vi|None": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-vi|blog_essay": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-vi|news_report": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-vi|academic": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:khong-phai-vi|forum_qa": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:khong-phai-vi|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-vi|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-vi|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-vi|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:khong-phai-vi|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:la-du|None": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:la-du|blog_essay": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:la-du|news_report": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:la-du|academic": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:la-du|forum_qa": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:la-du|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:la-du|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:la-du|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:la-du|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:la-du|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:de-dam-bao|None": {
+"score": 30,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:de-dam-bao|blog_essay": {
+"score": 30,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:de-dam-bao|news_report": {
+"score": 30,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:de-dam-bao|academic": {
+"score": 30,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:de-dam-bao|forum_qa": {
+"score": 30,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:de-dam-bao|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:de-dam-bao|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:de-dam-bao|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:de-dam-bao|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:de-dam-bao|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:dieu-nay-giup|None": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-nay-giup|blog_essay": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-nay-giup|news_report": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-nay-giup|academic": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"bad:dieu-nay-giup|forum_qa": {
+"score": 31,
+"legacy": 100,
+"method": "model",
+"n_findings": 1
+},
+"good:dieu-nay-giup|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-nay-giup|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-nay-giup|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-nay-giup|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dieu-nay-giup|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:ban-co-the|None": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:ban-co-the|blog_essay": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:ban-co-the|news_report": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:ban-co-the|academic": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:ban-co-the|forum_qa": {
+"score": 20,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:ban-co-the|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:ban-co-the|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:ban-co-the|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:ban-co-the|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:ban-co-the|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:day-la-mot|None": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:day-la-mot|blog_essay": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:day-la-mot|news_report": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:day-la-mot|academic": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:day-la-mot|forum_qa": {
+"score": 24,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:day-la-mot|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:day-la-mot|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:day-la-mot|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:day-la-mot|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:day-la-mot|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:su-danh-tu-hoa|None": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:su-danh-tu-hoa|blog_essay": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:su-danh-tu-hoa|news_report": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:su-danh-tu-hoa|academic": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"bad:su-danh-tu-hoa|forum_qa": {
+"score": 26,
+"legacy": 50,
+"method": "model",
+"n_findings": 1
+},
+"good:su-danh-tu-hoa|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:su-danh-tu-hoa|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:su-danh-tu-hoa|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:su-danh-tu-hoa|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:su-danh-tu-hoa|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"bad:dem-y|None": {
+"score": 49,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:dem-y|blog_essay": {
+"score": 49,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:dem-y|news_report": {
+"score": 49,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:dem-y|academic": {
+"score": 49,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"bad:dem-y|forum_qa": {
+"score": 49,
+"legacy": 100,
+"method": "model",
+"n_findings": 2
+},
+"good:dem-y|None": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dem-y|blog_essay": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dem-y|news_report": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dem-y|academic": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"good:dem-y|forum_qa": {
+"score": 17,
+"legacy": 0,
+"method": "model",
+"n_findings": 0
+},
+"mix|None": {
+"score": 100,
+"legacy": 79,
+"method": "model",
+"n_findings": 24
+},
+"mix|blog_essay": {
+"score": 100,
+"legacy": 81,
+"method": "model",
+"n_findings": 24
+},
+"mix|news_report": {
+"score": 100,
+"legacy": 84,
+"method": "model",
+"n_findings": 20
+},
+"mix|academic": {
+"score": 100,
+"legacy": 76,
+"method": "model",
+"n_findings": 20
+},
+"mix|forum_qa": {
+"score": 100,
+"legacy": 76,
+"method": "model",
+"n_findings": 24
+}
+}
+}

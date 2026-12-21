@@ -1,4 +1,4 @@
-"""Command line: ``vnstyle build-profile | compare | check | serve``."""
+"""Command line: ``vnstyle build-profile | compare | check | rewrite | voice | serve``."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from .checker import check, suggest
 from .contrast import contrast_texts
 from .io import parse_doc, read_dir
 from .profile import build_profile, compare, save_profile, write_report_md
+from .rewrite import apply_rewrites, render_hints, revision_prompt, rewrite_hints
 
 __all__ = ["main"]
 
@@ -55,27 +56,138 @@ def cmd_compare(a: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_check(a: argparse.Namespace) -> int:
-    raw = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
+def _read_input(file: str) -> tuple[str, dict[str, str]]:
+    raw = sys.stdin.read() if file == "-" else Path(file).read_text(encoding="utf-8")
     doc = parse_doc(raw)
-    genre = a.genre or doc.meta.get("genre")
-    res = check(doc.text, genre=genre, profile=a.profile)
+    return doc.text, doc.meta
+
+
+def _voice_error(name: str) -> int:
+    from .voice import list_voice_profiles
+
+    have = ", ".join(list_voice_profiles()) or "chưa có"
+    print(f"Không có profile giọng '{name}' (đang có: {have}). Dựng bằng: vnstyle voice build --input <thư mục> --name {name}",
+          file=sys.stderr)
+    return 1
+
+
+def cmd_check(a: argparse.Namespace) -> int:
+    text, meta = _read_input(a.file)
+    genre = a.genre or meta.get("genre")
+    try:
+        res = check(text, genre=genre, profile=a.profile, voice=a.voice)
+    except FileNotFoundError:
+        return _voice_error(a.voice)
     if a.json:
-        res["suggestions"] = suggest(doc.text, genre=genre, result=res)
+        res["suggestions"] = suggest(text, genre=genre, result=res)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
     print(res["summary_vi"])
     for h in res["findings"]:
-        print(f"  [{h['severity']}] {h['rule_id']}: «{h['match']}» — {h['fix']}")
+        mark = " (giọng riêng)" if h.get("in_voice") else ""
+        print(f"  [{h['severity']}] {h['rule_id']}{mark}: «{h['match']}» — {h['fix']}")
     for f in res["metric_flags"]:
         print(f"  [chỉ số] {f['label_vi']} = {f['value']} (khoảng {f['p10']}–{f['p90']}, {f['direction']})")
-    items = suggest(doc.text, genre=genre, result=res)
+    if res.get("voice"):
+        for w in res["voice"].get("warnings", []):
+            print(f"  [giọng] Cảnh báo: {w}")
+        for f in res["voice"]["flags"][:8]:
+            print(f"  [giọng] {f['advice_vi']}")
+    items = suggest(text, genre=genre, result=res)
     if items:
         print("\nGợi ý sửa:")
         for it in items:
             n = f" [{it['count']} chỗ]" if it["kind"] == "rule" else ""
             print(f"  - ({it['severity']}) {it['instruction']}{n}")
+    print("\nXem câu gợi ý viết lại cho từng chỗ: vnstyle rewrite <file>")
     return 0
+
+
+def cmd_rewrite(a: argparse.Namespace) -> int:
+    text, meta = _read_input(a.file)
+    genre = a.genre or meta.get("genre")
+    try:
+        res = check(text, genre=genre, profile=a.profile, voice=a.voice)
+    except FileNotFoundError:
+        return _voice_error(a.voice)
+    hints = rewrite_hints(text, findings=res["findings"])
+    if a.apply:
+        new, _ = apply_rewrites(text, include_draft=not a.auto_only, findings=res["findings"])
+        print(new, end="" if new.endswith("\n") else "\n")
+        return 0
+    if a.prompt:
+        print(revision_prompt(text, hints, score=res["score"], voice=res.get("voice", {}).get("name")))
+        return 0
+    if a.json:
+        draft, applied = apply_rewrites(text, include_draft=not a.auto_only, findings=res["findings"])
+        print(json.dumps({"score": res["score"], "n_hits": len(hints), "hints": hints, "draft": draft,
+                          "n_applied": len(applied)}, ensure_ascii=False, indent=2))
+        return 0
+    print(res["summary_vi"])
+    print()
+    print(render_hints(hints))
+    if hints:
+        n_auto = sum(1 for h in hints if h["confidence"] == "auto")
+        n_draft = sum(1 for h in hints if h["confidence"] == "draft")
+        n_manual = len(hints) - n_auto - n_draft
+        print(f"\n{len(hints)} chỗ: {n_auto} sửa máy móc, {n_draft} bản nháp cần đọc lại, {n_manual} cần tự viết lại.")
+        print("In bản đã áp gợi ý: --apply. In lời nhắc cho LLM sửa lượt hai: --prompt.")
+    return 0
+
+
+def cmd_voice(a: argparse.Namespace) -> int:
+    from . import voice as V
+
+    if a.voice_cmd == "build":
+        try:
+            prof = V.build_voice_profile_from_dir(a.input, a.name, save=False)
+        except (NotADirectoryError, ValueError) as e:
+            print(f"Lỗi: {e}", file=sys.stderr)
+            return 1
+        path = V.profiles_dir() / f"{a.name}.json"
+        if a.out:
+            path = Path(a.out)
+        elif path.exists() and not a.force:
+            print(f"Đã có profile '{a.name}' ({path}). Thêm --force để ghi đè.", file=sys.stderr)
+            return 1
+        save_profile(prof, path)
+        ov = prof["overall"]
+        print(f"Đã ghi {path}: {prof['source_files']} file, {ov['n_words']} âm tiết.")
+        for w in prof["warnings"]:
+            print(f"  Cảnh báo: {w}")
+        print(f"Dùng: vnstyle check bai.txt --voice {a.name if not a.out else path}")
+        return 0
+    if a.voice_cmd == "list":
+        names = V.list_voice_profiles()
+        print("\n".join(names) if names else f"Chưa có profile giọng nào trong {V.profiles_dir()}.")
+        return 0
+    if a.voice_cmd == "show":
+        try:
+            prof = V.resolve_voice(a.name)
+        except FileNotFoundError:
+            return _voice_error(a.name)
+        from .profile import METRIC_LABELS_VI
+        from .server import SUMMARY_METRICS
+
+        ov = prof.get("overall", {})
+        print(f"Giọng '{prof.get('name', a.name)}': {prof.get('n_samples', ov.get('n_docs', 0))} bài, {ov.get('n_words', 0)} âm tiết.")
+        for w in prof.get("warnings", []):
+            print(f"  Cảnh báo: {w}")
+        mets = ov.get("metrics", {})
+        for k in SUMMARY_METRICS:
+            if k in mets and mets[k].get("n"):
+                m = mets[k]
+                print(f"  {METRIC_LABELS_VI.get(k, k):<40} {m['p50']:.3g}  (p10–p90: {m['p10']:.3g}–{m['p90']:.3g})")
+        rr = prof.get("rule_rates") or {}
+        if rr:
+            top = sorted(rr.items(), key=lambda kv: -kv[1])[:8]
+            print("  Luật cũng gặp trong bài của bạn (/1000 âm tiết): " + ", ".join(f"{k} {v:g}" for k, v in top))
+        return 0
+    if a.voice_cmd == "delete":
+        ok = V.delete_voice_profile(a.name)
+        print(f"Đã xóa '{a.name}'." if ok else f"Không có profile '{a.name}'.")
+        return 0 if ok else 1
+    return 1
 
 
 def cmd_serve(a: argparse.Namespace) -> int:
@@ -109,8 +221,35 @@ def build_parser() -> argparse.ArgumentParser:
     k.add_argument("file")
     k.add_argument("--genre", default=None)
     k.add_argument("--profile", default=None, help="Profile văn người (mặc định data/profiles/human_profile.json)")
+    k.add_argument("--voice", default=None, help="Tên profile giọng riêng (hoặc đường dẫn .json) để so độ lệch")
     k.add_argument("--json", action="store_true")
     k.set_defaults(func=cmd_check)
+
+    w = sub.add_parser("rewrite", help="Gợi ý viết lại từng chỗ bị luật bắt ('-' = stdin)")
+    w.add_argument("file")
+    w.add_argument("--genre", default=None)
+    w.add_argument("--profile", default=None, help="Profile văn người")
+    w.add_argument("--voice", default=None, help="Giữ thói quen của giọng riêng này")
+    g = w.add_mutually_exclusive_group()
+    g.add_argument("--apply", action="store_true", help="In văn bản đã áp các gợi ý")
+    g.add_argument("--prompt", action="store_true", help="In lời nhắc để LLM sửa lượt hai")
+    g.add_argument("--json", action="store_true")
+    w.add_argument("--auto-only", action="store_true", help="Chỉ áp gợi ý máy móc, bỏ bản nháp")
+    w.set_defaults(func=cmd_rewrite)
+
+    v = sub.add_parser("voice", help="Profile giọng riêng: build | list | show | delete")
+    vs = v.add_subparsers(dest="voice_cmd", required=True)
+    vb = vs.add_parser("build", help="Dựng profile từ thư mục bài của bạn (.txt, .md)")
+    vb.add_argument("--input", required=True)
+    vb.add_argument("--name", required=True)
+    vb.add_argument("--out", default=None, help="Ghi ra file này thay vì $VNSTYLE_HOME/profiles/<tên>.json")
+    vb.add_argument("--force", action="store_true", help="Ghi đè profile cùng tên")
+    vs.add_parser("list", help="Liệt kê profile đã lưu")
+    vsh = vs.add_parser("show", help="Xem số liệu chính của một profile")
+    vsh.add_argument("name")
+    vd = vs.add_parser("delete", help="Xóa một profile")
+    vd.add_argument("name")
+    v.set_defaults(func=cmd_voice)
 
     s = sub.add_parser("serve", help="Chạy MCP server (stdio)")
     s.set_defaults(func=cmd_serve)
