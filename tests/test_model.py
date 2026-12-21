@@ -20,7 +20,8 @@ def test_packaged_model_matches_rules():
     model = load_model(MODEL)
     assert model is not None
     rule_feats = {f.split(":", 1)[1] for f in model["features"] if f.startswith("rule:")}
-    assert rule_feats == {r.id for r in load_rules()}, "rules changed: retrain with scripts/train_model.py"
+    # strict_genre rules (genres with no data, see vnstyle/genres.py) are not model features.
+    assert rule_feats == {r.id for r in load_rules() if not r.strict_genre}, "rules changed: retrain with scripts/train_model.py"
     assert all(f.startswith(("rule:", "z:")) for f in model["features"])
     assert not any(f in model["features"] for f in ("z:n_words", "z:n_chars", "z:n_sentences", "z:n_paragraphs"))
 

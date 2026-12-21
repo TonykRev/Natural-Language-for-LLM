@@ -11,7 +11,7 @@ from typing import Sequence
 from .checker import check, suggest
 from .contrast import contrast_texts
 from .io import parse_doc, read_dir
-from .profile import build_profile, compare, save_profile, write_report_md
+from .profile import build_profile, compare, load_profile, merge_profiles, save_profile, write_report_md
 from .rewrite import apply_rewrites, render_hints, revision_prompt, rewrite_hints
 
 __all__ = ["main"]
@@ -190,6 +190,37 @@ def cmd_voice(a: argparse.Namespace) -> int:
     return 1
 
 
+def cmd_genres(a: argparse.Namespace) -> int:
+    from .checker import load_default_human_profile
+    from .genres import GENRES
+
+    have = set(((load_default_human_profile() or {}).get("groups") or {}))
+    print(f"{'Thể loại':<16} {'Tên':<28} Profile")
+    for g in GENRES.values():
+        state = "có" if g.id in have else ("chưa có, tự dựng (docs/the-loai-moi.md)" if not g.measured else "thiếu")
+        print(f"{g.id:<16} {g.label_vi:<28} {state}")
+    return 0
+
+
+def cmd_merge_profile(a: argparse.Namespace) -> int:
+    from .checker import default_human_profile_path
+
+    base_path = Path(a.base) if a.base else default_human_profile_path()
+    if not base_path.is_file():
+        print(f"Không thấy profile gốc {base_path}", file=sys.stderr)
+        return 1
+    base, extra = load_profile(base_path), load_profile(a.extra)
+    merged = merge_profiles(base, extra, replace=a.replace)
+    added = merged["merged"][-1]["groups"]
+    if not added:
+        print("Không thêm nhóm nào (đã có sẵn; dùng --replace để ghi đè).", file=sys.stderr)
+        return 1
+    save_profile(merged, a.out)
+    print(f"Đã ghi {a.out}, thêm nhóm: {', '.join(added)}.")
+    print(f"Dùng: đặt VNSTYLE_HUMAN_PROFILE={a.out} hoặc vnstyle check bai.txt --profile {a.out}")
+    return 0
+
+
 def cmd_serve(a: argparse.Namespace) -> int:
     from .server import main as serve
 
@@ -250,6 +281,16 @@ def build_parser() -> argparse.ArgumentParser:
     vd = vs.add_parser("delete", help="Xóa một profile")
     vd.add_argument("name")
     v.set_defaults(func=cmd_voice)
+
+    gp = sub.add_parser("genres", help="Liệt kê thể loại và trạng thái profile")
+    gp.set_defaults(func=cmd_genres)
+
+    mp = sub.add_parser("merge-profile", help="Thêm nhóm thể loại từ profile của bạn vào profile văn người")
+    mp.add_argument("extra", help="Profile dựng bằng build-profile (chỉ lấy phần groups)")
+    mp.add_argument("--base", default=None, help="Profile gốc (mặc định profile trong gói)")
+    mp.add_argument("--out", required=True)
+    mp.add_argument("--replace", action="store_true", help="Ghi đè nhóm đã có")
+    mp.set_defaults(func=cmd_merge_profile)
 
     s = sub.add_parser("serve", help="Chạy MCP server (stdio)")
     s.set_defaults(func=cmd_serve)

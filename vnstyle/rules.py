@@ -9,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
 
+from .genres import excluded_rules
 from .lexicon import DATA_DIR
 from .text import normalize
 
@@ -37,6 +38,7 @@ class Rule:
     flags: list[str] = field(default_factory=list)
     case_sensitive: bool = False
     evidence: dict[str, Any] | None = None
+    strict_genre: bool = False
 
     def __post_init__(self) -> None:
         if self.severity not in SEVERITY_WEIGHT:
@@ -53,7 +55,15 @@ class Rule:
         return self._regex
 
     def applies_to(self, genre: str | None) -> bool:
-        """A rule with ``genres=None`` applies everywhere; with no genre given, all rules apply."""
+        """A rule with ``genres=None`` applies everywhere; with no genre given, all rules apply.
+
+        Exceptions: a ``strict_genre`` rule applies only when its genre is given, and a
+        genre in :mod:`vnstyle.genres` may switch rules off (``excluded_rules``).
+        """
+        if self.strict_genre:
+            return genre is not None and self.genres is not None and genre in self.genres
+        if genre is not None and self.id in excluded_rules(genre):
+            return False
         return genre is None or self.genres is None or genre in self.genres
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,6 +75,8 @@ class Rule:
             d.pop("case_sensitive")
         if self.evidence is None:
             d.pop("evidence")
+        if not self.strict_genre:
+            d.pop("strict_genre")
         return d
 
 

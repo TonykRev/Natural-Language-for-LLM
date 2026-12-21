@@ -1,0 +1,15 @@
+## 1. Mục tiêu
+
+Nhóm dựng một API đặt lịch khám cho phòng khám của trường. Bản cũ chạy PHP 5.6, mỗi lần tải danh sách lịch mất khoảng 4 giây.
+
+## 2. Cách làm
+
+Chúng em viết lại phần đọc dữ liệu bằng FastAPI 0.110 và PostgreSQL 15. Thử hai cách lưu đệm: Redis và bảng tạm trong Postgres. Redis nhanh hơn nhưng máy chủ của trường không cho cài thêm dịch vụ, nên nhóm chọn bảng tạm.
+
+Kết quả đo trên 2.000 lượt gọi:
+- bản cũ: trung vị 3,9 giây;
+- bản mới: trung vị 0,42 giây, p95 là 0,9 giây.
+
+## 3. Kết luận
+
+API mới đã chạy thử hai tuần ở phòng khám. Phần gửi tin nhắn nhắc lịch chưa xong vì chưa có tài khoản SMS; nhóm sẽ làm tiếp ở học kỳ sau.

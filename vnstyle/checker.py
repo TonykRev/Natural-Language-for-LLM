@@ -33,6 +33,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from .genres import get_genre, ignored_metrics
 from .lexicon import DATA_DIR
 from .metrics import SHORT_DOC_WORDS, compute
 from .model import contributions, feature_vector, load_model, predict
@@ -172,13 +173,15 @@ def metric_ranges(
     return dict(HEURISTIC_RANGES), "heuristic"
 
 
-def _metric_flags(m: dict[str, Any], ranges: dict[str, tuple[float, float]], source: str) -> tuple[list[dict[str, Any]], int]:
+def _metric_flags(
+    m: dict[str, Any], ranges: dict[str, tuple[float, float]], source: str, ignore: frozenset[str] = frozenset()
+) -> tuple[list[dict[str, Any]], int]:
     flags: list[dict[str, Any]] = []
     checked = 0
     if m["n_words"] < SHORT_DOC_WORDS:
         return flags, 0
     for k, ai_dir in CHECKED_METRICS.items():
-        if k not in ranges:
+        if k not in ranges or k in ignore:
             continue
         if k in _PARA_METRICS and m["n_paragraphs"] < 3:
             continue
@@ -223,7 +226,7 @@ def check(
     density = weight * 1000.0 / max(m["n_words"], 100)
     r_part = min(1.0, density / RULE_SATURATION)
     ranges, source = metric_ranges(prof, genre)
-    flags, checked = _metric_flags(m, ranges, source)
+    flags, checked = _metric_flags(m, ranges, source, ignored_metrics(genre))
     m_part = (len(flags) / checked) if checked else None
     legacy = round(100 * (W_RULES * r_part + W_METRICS * m_part)) if m_part is not None else round(100 * r_part)
     model = load_model() if source != "heuristic" else None
@@ -258,6 +261,10 @@ def check(
             parts.append(f"Cả {checked} chỉ số đều nằm trong khoảng thường gặp của văn người.")
         if source == "heuristic":
             parts.append("Chưa có profile văn người, đang dùng ngưỡng tạm.")
+        elif genre and source == "profile:overall":
+            g = get_genre(genre)
+            name = f"'{genre}' ({g.label_vi})" if g else f"'{genre}'"
+            parts.append(f"Thể loại {name} chưa có profile văn người; đang so với số liệu chung của 7 thể loại.")
     else:
         parts.append("Văn bản quá ngắn (dưới 50 âm tiết) nên không so chỉ số.")
 

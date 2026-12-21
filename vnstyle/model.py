@@ -10,7 +10,9 @@ Features (all computed against the human profile of the text's genre):
 * ``rule:<id>``: ``log(1 + weighted hits per 1000 syllables)`` for each rule,
   with the length floored at 100 syllables (same density as the checker).
 * ``z:<metric>``: ``(value - human p50) / (human p90 - human p10)``, clipped to
-  ±4; 0 for texts under 50 syllables or when the metric is not in the profile.
+  ±4; 0 for texts under 50 syllables, when the metric is not in the profile,
+  or when the genre ignores it (see :mod:`vnstyle.genres`; none of the 7
+  measured genres ignores any metric).
 
 Size counts (characters, syllables, sentences, paragraphs) are left out on
 purpose: AI and human sets differ in length for reasons that are not style.
@@ -25,6 +27,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
+from .genres import ignored_metrics
 from .lexicon import DATA_DIR
 from .metrics import METRIC_KEYS, SHORT_DOC_WORDS
 from .rules import SEVERITY_WEIGHT
@@ -91,12 +94,13 @@ def feature_vector(
         feats[f"rule:{rid}"] = math.log1p(weights.get(rid, 0.0) * 1000.0 / n)
     stats = _block(profile, genre)
     short = int(metrics.get("n_words", 0)) < SHORT_DOC_WORDS
+    ignore = ignored_metrics(genre)
     for k in METRIC_KEYS:
         if k in SIZE_KEYS:
             continue
         z = 0.0
         s = stats.get(k)
-        if s and not short and isinstance(metrics.get(k), (int, float)):
+        if s and not short and k not in ignore and isinstance(metrics.get(k), (int, float)):
             spread = max(float(s["p90"]) - float(s["p10"]), abs(float(s.get("sd", 0.0))), _SPREAD_FLOOR)
             z = (float(metrics[k]) - float(s["p50"])) / spread
             z = max(-Z_CLIP, min(Z_CLIP, z))

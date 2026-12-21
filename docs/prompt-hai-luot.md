@@ -54,6 +54,6 @@ Muốn sửa máy móc trước rồi mới đưa LLM: `vnstyle rewrite nhap.txt
 | `fix`, `example_good` | Chỉ dẫn và ví dụ của luật |
 | `in_voice` | Chỉ có khi dùng `voice`: bài mẫu của bạn cũng hay dùng cụm này |
 
-Gợi ý được sinh bằng luật, không dùng LLM. Trong 44 luật, 32 luật có cách sửa tự động (một số chỉ cho vài cách viết), 12 luật cần tự viết vì phải thêm chi tiết mà bài chưa có (ví dụ `co-khi-co-luc`: "kể một lần cụ thể").
+Gợi ý được sinh bằng luật, không dùng LLM. Trong 47 luật (44 luật chung và 3 luật cho báo cáo, tiểu luận), 34 luật có cách sửa tự động (một số chỉ cho vài cách viết), 13 luật cần tự viết vì phải thêm chi tiết mà bài chưa có (ví dụ `co-khi-co-luc`: "kể một lần cụ thể").
 
 Đừng sửa chỉ để hạ điểm. Thêm dấu ba chấm, ngoặc đơn hay khẩu ngữ cho có thì văn không hay hơn.

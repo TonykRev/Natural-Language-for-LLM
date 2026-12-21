@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 from . import checker as _checker
+from . import genres as _genres
 from . import rewrite as _rewrite
 from . import voice as _voice
 from .profile import METRIC_LABELS_VI
@@ -113,6 +114,8 @@ def get_style_profile(genre: str | None = None, name: str | None = None) -> dict
             block, source = groups[genre], f"profile:{genre}"
         else:
             block, source = prof.get("overall", {}), "profile:overall"
+    gi = _genres.get_genre(genre)
+    general = list(gi.guidance) if gi and gi.guidance else list(GENERAL_GUIDANCE)
     mets = block.get("metrics", {})
     key = {
         k: {"label_vi": METRIC_LABELS_VI.get(k, k), **{q: round(mets[k][q], 4) for q in ("p10", "p50", "p90")}}
@@ -124,12 +127,16 @@ def get_style_profile(genre: str | None = None, name: str | None = None) -> dict
         "genre": genre,
         "n_docs": block.get("n_docs", 0),
         "n_words": block.get("n_words", 0),
-        "guidance": _profile_guidance(mets) + list(GENERAL_GUIDANCE),
+        "guidance": _profile_guidance(mets) + general,
         "key_metrics": key,
         "top_para_openers": block.get("top_para_openers", [])[:10],
     }
+    if gi:
+        out["genre_label_vi"] = gi.label_vi
     if genre and not name and source == "profile:overall":
         out["note"] = f"Không có nhóm thể loại '{genre}', dùng số liệu tổng."
+        if gi and not gi.measured:
+            out["note"] += " Thể loại này chưa có dữ liệu trong repo; xem docs/the-loai-moi.md để tự dựng profile."
     return out
 
 
@@ -240,7 +247,13 @@ def list_genres() -> dict[str, Any]:
         {"genre": g, "n_docs": b.get("n_docs", 0), "n_words": b.get("n_words", 0)}
         for g, b in sorted((prof or {}).get("groups", {}).items())
     ]
-    out: dict[str, Any] = {"genres": genres, "voice_profiles": _voice.list_voice_profiles()}
+    have = {g["genre"] for g in genres}
+    known = [
+        {"genre": g.id, "label_vi": g.label_vi, "measured": g.measured, "has_profile": g.id in have,
+         **({"description_vi": g.description_vi} if g.description_vi else {})}
+        for g in _genres.GENRES.values()
+    ]
+    out: dict[str, Any] = {"genres": genres, "known_genres": known, "voice_profiles": _voice.list_voice_profiles()}
     if prof is None:
         out["note"] = "Chưa có profile văn người; dựng bằng 'vnstyle build-profile'."
     return out

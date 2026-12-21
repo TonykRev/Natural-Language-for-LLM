@@ -25,7 +25,8 @@ from typing import Any, Iterable
 from .io import Doc
 from .metrics import METRIC_KEYS, aggregate, compute, paragraph_openers, percentile
 
-__all__ = ["build_profile", "compare", "cohens_d", "write_report_md", "save_profile", "load_profile", "METRIC_LABELS_VI"]
+__all__ = ["build_profile", "compare", "cohens_d", "write_report_md", "save_profile", "load_profile",
+           "merge_profiles", "METRIC_LABELS_VI"]
 
 PROFILE_VERSION = 1
 
@@ -128,6 +129,27 @@ def save_profile(profile: dict[str, Any], path: str | Path) -> Path:
 def load_profile(path: str | Path) -> dict[str, Any]:
     """Read a profile JSON file."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def merge_profiles(base: dict[str, Any], extra: dict[str, Any], replace: bool = False) -> dict[str, Any]:
+    """Add the genre groups of *extra* to *base* and return a new profile.
+
+    ``overall`` stays the one of *base*, so scores for genres already in *base*
+    do not move. A group present in both is kept from *base* unless ``replace``.
+    Per-document rows of *extra* are dropped (the packaged profile has none).
+    """
+    out = json.loads(json.dumps(base))
+    groups = out.setdefault("groups", {})
+    added = []
+    for g, block in (extra.get("groups") or {}).items():
+        if g in groups and not replace:
+            continue
+        groups[g] = block
+        added.append(g)
+    out["groups"] = dict(sorted(groups.items()))
+    notes = out.get("merged", [])
+    out["merged"] = notes + [{"groups": added, "created": extra.get("created", "")}]
+    return out
 
 
 def cohens_d(a: list[float], b: list[float]) -> float:

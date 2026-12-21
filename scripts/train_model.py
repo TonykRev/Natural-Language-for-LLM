@@ -179,7 +179,8 @@ def main(argv=None):
     ap.add_argument("--json-out")
     a = ap.parse_args(argv)
     rows = json.load(open(a.manifest, encoding="utf-8"))
-    rule_ids = [r.id for r in load_rules()]
+    # strict_genre rules only fire for genres with no training data (vnstyle/genres.py); leave them out.
+    rule_ids = [r.id for r in load_rules() if not r.strict_genre]
     docs = load(rows)
     if a.report:
         tr = [d for d in docs if d[0]["split"] == "train"]

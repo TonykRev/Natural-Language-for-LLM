@@ -166,4 +166,4 @@ python scripts/eval_rules.py --set nguoi=../data/human_v2 --set claude=../data/a
 
 ## Bản 0.3
 
-Bản 0.3 thêm gợi ý viết lại và giọng riêng, không đổi luật, mô hình hay profile. Điểm của mọi văn bản giống hệt bản 0.2; `tests/test_baseline.py` kiểm tra điều này trên 455 cặp văn bản và thể loại. Số liệu trong báo cáo này vẫn đúng.
+Bản 0.3 thêm gợi ý viết lại, giọng riêng và ba thể loại chưa có dữ liệu (`tech_report`, `course_project`, `student_essay`, xem [`the-loai-moi.md`](the-loai-moi.md)). Mô hình và profile không đổi; 44 luật cũ không đổi, có thêm 3 luật chỉ chạy khi ghi rõ một trong ba thể loại mới. Với 7 thể loại cũ và khi không ghi thể loại, điểm giống hệt bản 0.2; `tests/test_baseline.py` kiểm tra điều này trên 455 cặp văn bản và thể loại. Số liệu trong báo cáo này vẫn đúng.

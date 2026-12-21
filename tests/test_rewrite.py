@@ -7,6 +7,10 @@ from vnstyle.rewrite import (
 from vnstyle.rules import Rule, find_matches, load_rules
 
 RULES = load_rules()
+
+
+def _genre(rule: Rule):
+    return rule.genres[0] if rule.strict_genre else None
 # Rules whose strategy only covers some phrasings; the other phrasings stay manual.
 PARTIAL = {"dieu-nay-cho-thay": "Có thể thấy rằng, giá nhà tăng nhanh.",
            "nam-o-cho": "Cái khó nằm ở chỗ không ai chịu làm."}
@@ -22,17 +26,17 @@ def test_every_rule_has_a_plan():
 def test_rewrite_removes_the_hit(rule: Rule):
     text = PARTIAL.get(rule.id, rule.example_bad)
     assert rule.regex.search(text)
-    new, applied = apply_rewrites(text)
+    new, applied = apply_rewrites(text, genre=_genre(rule))
     assert applied, rule.id
     assert not rule.regex.search(new), (rule.id, new)
-    hint = next(h for h in rewrite_hints(text) if h["rule_id"] == rule.id)
+    hint = next(h for h in rewrite_hints(text, genre=_genre(rule)) if h["rule_id"] == rule.id)
     assert hint["confidence"] in ("auto", "draft") and hint["suggestion"] is not None
 
 
 @pytest.mark.parametrize("rid", sorted(MANUAL_RULES))
 def test_manual_rules_give_instruction_and_example(rid):
     r = next(x for x in RULES if x.id == rid)
-    h = next(h for h in rewrite_hints(r.example_bad) if h["rule_id"] == rid)
+    h = next(h for h in rewrite_hints(r.example_bad, genre=_genre(r)) if h["rule_id"] == rid)
     assert h["suggestion"] is None and h["confidence"] == "manual" and h["action"] == "manual"
     assert h["fix"] and h["example_good"] == r.example_good
 

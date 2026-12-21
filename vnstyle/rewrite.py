@@ -376,6 +376,15 @@ def _hanh_chinh(text: str, hit: dict[str, Any]) -> Edit | None:
     return Edit(hit["start"], hit["end"], repl, "draft") if repl else None
 
 
+def _opening_phrase(text: str, hit: dict[str, Any]) -> Edit | None:
+    """Delete a stock opener at the start of a sentence ("Trong thời đại 4.0, ...", "Từ những phân tích trên, ...")."""
+    s, _ = sentence_span(text, hit["start"])
+    tail = re.match(r"[ \t]*,[ \t]*(?:(?:có thể )?(?:kết luận|thấy|nói) (?:rằng|là)[ \t]*)?", text[hit["end"]:])
+    if hit["start"] != s or not tail:
+        return None
+    return Edit(hit["start"], hit["end"] + tail.end(), "", "draft")
+
+
 def _strip_bold(text: str, hit: dict[str, Any]) -> Edit:
     return Edit(hit["start"], hit["end"], hit["match"].replace("**", ""), "auto")
 
@@ -418,12 +427,15 @@ STRATEGIES: dict[str, Strategy] = {
     "nghe-thi": _nghe_thi,
     "de-dam-bao": _de_dam_bao,
     "ban-co-the": _ban_co_the,
+    "thoi-dai-4-0": _opening_phrase,
+    "tu-nhung-phan-tich-tren": _opening_phrase,
 }
 
 #: Rules whose fix needs content the text does not have (a concrete detail, a number).
 MANUAL_RULES: frozenset[str] = frozenset({
     "chia-khoa", "tu-tru-tinh", "nguoi-doc", "danh-sach-dan-nhap", "khong-chi-la", "co-khi-co-luc",
     "khong-phai-vi", "la-du", "dieu-nay-giup", "day-la-mot", "su-danh-tu-hoa", "dem-y",
+    "ngay-cang-chung-chung",
 })
 
 

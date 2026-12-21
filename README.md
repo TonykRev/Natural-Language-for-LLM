@@ -6,7 +6,8 @@
 
 - **Gợi ý viết lại.** Lệnh `vnstyle rewrite` và tool MCP `rewrite_hints` trả về từng chỗ bị luật bắt, câu chứa nó và câu gợi ý viết lại. Prompt `viet_hai_luot` và `sua_ban_nhap` cho quy trình hai lượt: viết nháp, chạy checker, tự sửa. Xem [`docs/prompt-hai-luot.md`](docs/prompt-hai-luot.md).
 - **Giọng riêng.** `vnstyle voice build` dựng profile từ thư mục bài của bạn. `vnstyle check --voice <tên>` cho biết bài lệch giọng bạn bao nhiêu và lệch ở đâu.
-- Điểm chấm giống hệt bản 0.2. Test `tests/test_baseline.py` khóa điểm của 455 cặp văn bản và thể loại.
+- **Thể loại mới:** `tech_report` (báo cáo kỹ thuật), `course_project` (bài tập lớn), `student_essay` (tiểu luận). Repo chưa có dữ liệu cho chúng; xem [`docs/the-loai-moi.md`](docs/the-loai-moi.md) để biết checker làm gì khác và cách tự dựng profile.
+- Điểm chấm của 7 thể loại cũ giống hệt bản 0.2. Test `tests/test_baseline.py` khóa điểm của 455 cặp văn bản và thể loại.
 
 ## Đo được gì
 
@@ -22,7 +23,7 @@ So 1.520 bài người (7 thể loại: tin tức, bình luận, blog, công ngh
 
 - **Đo giọng văn** (`vnstyle.metrics`): hơn 40 chỉ số cho mỗi văn bản, như độ dài câu và độ biến thiên, nhịp đoạn, từ nối mở đoạn, cụm sáo, ngôi xưng, khẩu ngữ, gạch đầu dòng, chữ đậm, dấu câu, MATTR, liệt kê ba vế.
 - **Profile và so sánh** (`vnstyle.profile`, `vnstyle.contrast`): dựng profile văn người theo thể loại, so với văn AI bằng Cohen's d và n-gram (weighted log-odds, Monroe et al. 2008).
-- **Checker** (`vnstyle.checker`, `vnstyle.model`): chấm điểm 0–100 (càng cao càng giống văn máy) từ 44 luật regex (`vnstyle/data/rules.json`) và độ lệch so với văn người cùng thể loại, bằng một mô hình hồi quy logistic nhỏ (`vnstyle/data/model.json`), kèm gợi ý sửa và danh sách tín hiệu đẩy điểm lên nhiều nhất. Profile văn người đã dựng sẵn ở `vnstyle/data/profiles/human_profile.json` (chỉ có số liệu, không có câu chữ).
+- **Checker** (`vnstyle.checker`, `vnstyle.model`): chấm điểm 0–100 (càng cao càng giống văn máy) từ 44 luật regex chung (`vnstyle/data/rules.json`; thêm 3 luật chỉ cho thể loại báo cáo, tiểu luận) và độ lệch so với văn người cùng thể loại, bằng một mô hình hồi quy logistic nhỏ (`vnstyle/data/model.json`), kèm gợi ý sửa và danh sách tín hiệu đẩy điểm lên nhiều nhất. Profile văn người đã dựng sẵn ở `vnstyle/data/profiles/human_profile.json` (chỉ có số liệu, không có câu chữ).
 - **Gợi ý viết lại** (`vnstyle.rewrite`): với mỗi chỗ bị luật bắt, đưa ra câu viết lại. Sinh bằng luật, không gọi LLM.
 - **Giọng riêng** (`vnstyle.voice`): dựng profile từ bài viết của chính bạn, đo độ lệch so với giọng đó.
 - **MCP server** (`vnstyle.server`): cắm vào Claude Desktop hoặc client MCP khác.
@@ -79,6 +80,10 @@ vnstyle voice list
 vnstyle voice show toi
 vnstyle check bai.txt --voice toi
 
+# Thể loại và profile tự dựng
+vnstyle genres
+vnstyle merge-profile the-loai-moi.json --out human_profile_moi.json
+
 # Chạy MCP server (stdio)
 vnstyle serve          # hoặc: python -m vnstyle.server
 ```
@@ -115,7 +120,7 @@ Mỗi gợi ý có một mức tin cậy:
 - `draft`: đổi cấu trúc câu, thường đọc tốt hơn nhưng có thể lệch nghĩa. Ví dụ "không chỉ đẹp mà còn bền" thành "đẹp, lại bền".
 - `manual`: không có câu gợi ý, vì cần thêm chi tiết mà bài chưa có. Có chỉ dẫn và ví dụ của luật.
 
-32 trong 44 luật có cách sửa tự động. Cách sửa của từng luật nằm trong `STRATEGIES` ở `vnstyle/rewrite.py`. Test kiểm tra rằng sau khi sửa, `example_bad` của luật không còn bị bắt.
+34 trong 47 luật có cách sửa tự động. Cách sửa của từng luật nằm trong `STRATEGIES` ở `vnstyle/rewrite.py`. Test kiểm tra rằng sau khi sửa, `example_bad` của luật không còn bị bắt.
 
 ## Giọng riêng
 
@@ -161,7 +166,7 @@ Các tool:
 | `rewrite_hints(text, genre?, voice?)` | Từng chỗ bị bắt, câu gốc, câu gợi ý viết lại, và cả bài đã áp gợi ý (`draft_text`) |
 | `list_rules(category?)` | Danh sách luật |
 | `build_voice_profile(samples?, name, folder?)` | Dựng và lưu profile giọng riêng, từ danh sách bài hoặc từ thư mục |
-| `list_genres()` | Thể loại có trong profile văn người và các profile giọng riêng |
+| `list_genres()` | Thể loại có trong profile văn người, mọi thể loại đã biết (`known_genres`), và các profile giọng riêng |
 
 Các prompt:
 
@@ -184,7 +189,7 @@ Xem docstring `vnstyle/checker.py` và `vnstyle/model.py`. Tóm tắt:
 
 ## Thêm luật và từ
 
-- `vnstyle/data/rules.json`: mỗi luật có `id`, `category`, `pattern` (regex Python, mặc định không phân biệt hoa thường), `severity` (low, medium, high), `why`, `fix`, `example_bad`, `example_good`, `genres` (null là mọi thể loại), `source` (`measured`: đo ra từ dữ liệu, `known`: dấu hiệu đã biết, mẫu chưa đủ để đo), `evidence` (tần suất đo được trên văn người, AI mặc định, AI "viết như người"). Test kiểm tra `example_bad` phải khớp và `example_good` không được khớp.
+- `vnstyle/data/rules.json`: mỗi luật có `id`, `category`, `pattern` (regex Python, mặc định không phân biệt hoa thường), `severity` (low, medium, high), `why`, `fix`, `example_bad`, `example_good`, `genres` (null là mọi thể loại), `source` (`measured`: đo ra từ dữ liệu, `known`: dấu hiệu đã biết, mẫu chưa đủ để đo), `strict_genre` (true: chỉ chạy khi ghi rõ một thể loại trong `genres`), `evidence` (tần suất đo được trên văn người, AI mặc định, AI "viết như người"). Test kiểm tra `example_bad` phải khớp và `example_good` không được khớp.
 - `vnstyle/data/lexicon.json`: các nhóm từ (connectors, stock_phrases, hedges, intensifiers, first_person, second_person, passive, colloquial). Dùng `...` cho khoảng trống trong cụm, ví dụ `không chỉ ... mà còn`.
 
 ## Kiểm thử
