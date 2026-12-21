@@ -20,6 +20,13 @@ Score (0–100, higher = more AI-like). Two methods:
 * ``score = round(100 * (0.6 * R + 0.4 * M))``; if no metric could be checked
   (e.g. text under 50 syllables) ``score = round(100 * R)``.
 
+``overuse`` lists "humanising" features used far more than human writers do:
+metrics the model reads as human when high (ellipses, parentheses, colloquial
+particles, exclamation and question marks, digits, quotes) whose value is above
+``p90 + (p90 - p10)`` of the human profile for the genre. These can be sprinkled
+in just to lower the score; the warning does not change the score. Needs a
+human profile; empty without one.
+
 With ``voice=`` (a saved voice name, a profile path or dict, see
 :mod:`vnstyle.voice`) the result also gets a ``voice`` block: distance 0–100
 from the user's own writing and the metrics that differ most. Findings then
@@ -123,6 +130,45 @@ METRIC_ADVICE: dict[tuple[str, str], str] = {
     ("ellipsis_per_1k", "low"): "Không có dấu ba chấm nào. Ở thể loại này người viết hay bỏ lửng câu (...); dùng nếu hợp giọng.",
 }
 
+
+
+#: Metrics with a negative model weight (more reads as human), so they can be
+#: overdone to dodge the score. See docs/bao-cao-so-sanh.md ("Hạn chế").
+OVERUSE_METRICS: tuple[str, ...] = (
+    "ellipsis_per_1k", "paren_per_1k", "colloquial_per_1k", "exclam_per_sent",
+    "question_per_sent", "digit_token_share", "quote_per_1k",
+)
+OVERUSE_ADVICE: dict[str, str] = {
+    "ellipsis_per_1k": "Dấu ba chấm dày hơn hẳn văn người. Bỏ bớt; chỉ giữ chỗ thật sự bỏ lửng.",
+    "paren_per_1k": "Ngoặc đơn dày hơn hẳn văn người. Đưa phần chú thích vào câu hoặc bỏ.",
+    "colloquial_per_1k": "Tiểu từ khẩu ngữ (nhé, đấy, thế, mà) dày hơn hẳn văn người cùng thể loại; nghe như cố tỏ ra tự nhiên.",
+    "exclam_per_sent": "Nhiều dấu chấm than hơn hẳn văn người. Bớt cảm thán.",
+    "question_per_sent": "Nhiều câu hỏi hơn hẳn văn người. Giữ câu hỏi thật, bỏ câu hỏi tu từ cho có.",
+    "digit_token_share": "Chữ số dày hơn hẳn văn người. Kiểm tra lại số liệu có thật và cần thiết không.",
+    "quote_per_1k": "Trích dẫn trong ngoặc kép dày hơn hẳn văn người. Bỏ ngoặc kép không cần.",
+}
+
+
+def _overuse(m: dict[str, Any], prof: dict[str, Any] | None, genre: str | None, source: str) -> list[dict[str, Any]]:
+    if not prof or source == "heuristic" or m["n_words"] < SHORT_DOC_WORDS:
+        return []
+    from .model import _block
+
+    stats = _block(prof, genre)
+    out = []
+    for k in OVERUSE_METRICS:
+        st = stats.get(k)
+        if not st or not st.get("n"):
+            continue
+        if k in ("exclam_per_sent", "question_per_sent") and m["n_sentences"] < 5:
+            continue
+        p10, p90 = float(st["p10"]), float(st["p90"])
+        limit = p90 + (p90 - p10)
+        v = float(m[k])
+        if limit > 0 and v > limit:
+            out.append({"metric": k, "label_vi": METRIC_LABELS_VI.get(k, k), "value": round(v, 4),
+                        "limit": round(limit, 4), "p90": round(p90, 4), "advice_vi": OVERUSE_ADVICE[k]})
+    return out
 
 
 def _signal_label(feature: str, rule_cats: dict[str, str]) -> str:
@@ -270,6 +316,10 @@ def check(
             parts.append(f"Thể loại {name} chưa có profile văn người; đang so với số liệu chung của 7 thể loại.")
     else:
         parts.append("Văn bản quá ngắn (dưới 50 âm tiết) nên không so chỉ số.")
+    overuse = _overuse(m, prof, genre, source)
+    if overuse:
+        parts.append("Có dấu hiệu sửa quá tay: " + ", ".join(o["label_vi"] for o in overuse)
+                     + " cao hơn hẳn văn người.")
 
     res: dict[str, Any] = {
         "score": score,
@@ -286,6 +336,7 @@ def check(
                         "model_prob": None if model_prob is None else round(model_prob, 4),
                         "legacy_score": legacy},
         "top_signals": top_signals,
+        "overuse": overuse,
         "metrics": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in m.items()},
         "summary_vi": " ".join(parts),
     }
@@ -368,6 +419,19 @@ def suggest(
                 "count": 1,
                 "instruction": advice,
                 "why": f"Giá trị {f['value']} nằm ngoài khoảng {f['p10']}–{f['p90']} ({f['range_source']}).",
+                "examples": [],
+            }
+        )
+    for o in res.get("overuse", []):
+        items.append(
+            {
+                "kind": "overuse",
+                "id": o["metric"],
+                "category": "overuse",
+                "severity": "medium",
+                "count": 1,
+                "instruction": o["advice_vi"],
+                "why": f"Giá trị {o['value']} vượt mức {o['limit']} (p90 văn người {o['p90']} cộng thêm một khoảng p10–p90).",
                 "examples": [],
             }
         )
