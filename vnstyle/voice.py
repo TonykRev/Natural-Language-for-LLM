@@ -96,7 +96,7 @@ def _rule_rates(samples: list[str]) -> dict[str, float]:
     return {k: round(v * 1000.0 / n, 4) for k, v in sorted(counts.items())}
 
 
-def build_voice_profile(samples: list[str], name: str, save: bool = True) -> dict[str, Any]:
+def build_voice_profile(samples: list[str], name: str, save: bool = True, tokenizer: str | None = None) -> dict[str, Any]:
     """Build a voice profile from writing samples and (by default) save it.
 
     Short samples (<50 syllables) are left out of the statistics unless every
@@ -108,7 +108,7 @@ def build_voice_profile(samples: list[str], name: str, save: bool = True) -> dic
         raise ValueError("cần ít nhất một bài mẫu không rỗng")
     path = _path(name)
     docs = [Doc(meta={"genre": "voice"}, text=s, id=f"{name}-{i}") for i, s in enumerate(samples)]
-    prof = build_profile(docs, group_by=None, kind="voice")
+    prof = build_profile(docs, group_by=None, kind="voice", tokenizer=tokenizer)
     prof["name"] = name
     prof["n_samples"] = len(samples)
     prof["rule_rates"] = _rule_rates(samples)
@@ -150,12 +150,14 @@ def read_samples_dir(folder: str | os.PathLike[str], patterns: Iterable[str] = (
     return docs
 
 
-def build_voice_profile_from_dir(folder: str | os.PathLike[str], name: str, save: bool = True) -> dict[str, Any]:
+def build_voice_profile_from_dir(
+    folder: str | os.PathLike[str], name: str, save: bool = True, tokenizer: str | None = None
+) -> dict[str, Any]:
     """Build a voice profile from a folder of your own writing (``.txt``/``.md``)."""
     docs = read_samples_dir(folder)
     if not docs:
         raise ValueError(f"không thấy file .txt hoặc .md nào trong {folder}")
-    prof = build_voice_profile([d.text for d in docs], name, save=False)
+    prof = build_voice_profile([d.text for d in docs], name, save=False, tokenizer=tokenizer)
     prof["source_files"] = len(docs)
     if save:
         save_profile(prof, _path(name))
@@ -215,6 +217,10 @@ def spread_floor(metric: str) -> float:
         return 0.02
     if metric == "heading_lines":
         return 1.0
+    if metric == "syll_per_word":
+        return 0.05
+    if metric.startswith("sent_len_words"):
+        return 2.0
     return 0.05
 
 
@@ -224,22 +230,37 @@ def _fmt(v: float) -> str:
     return f"{v:.2f}".rstrip("0").rstrip(".") if v != int(v) else str(int(v))
 
 
-def voice_distance(metrics: dict[str, Any], voice: dict[str, Any]) -> dict[str, Any]:
-    """How far a text's metrics sit from a voice profile (see the module docstring)."""
-    stats = (voice.get("overall") or {}).get("metrics", {})
+_WORD_KEYS = ("syll_per_word", "compound_share", "mattr_100_words", "sent_len_words_mean", "sent_len_words_sd")
+
+
+def voice_distance(
+    metrics: dict[str, Any], voice: dict[str, Any], word_metrics: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """How far a text's metrics sit from a voice profile (see the module docstring).
+
+    When the voice was built with a tokenizer and ``word_metrics`` (same
+    tokenizer) are given, the word-level metrics count too.
+    """
+    stats = dict((voice.get("overall") or {}).get("metrics", {}))
+    keys = list(VOICE_METRICS)
+    wstats = (voice.get("overall") or {}).get("word_metrics")
+    if wstats and word_metrics and word_metrics.get("tokenizer") == voice.get("tokenizer"):
+        stats.update(wstats)
+        metrics = {**metrics, **word_metrics}
+        keys += [k for k in _WORD_KEYS if k in wstats]
     name = voice.get("name", "")
     flags: list[dict[str, Any]] = []
     zs: list[float] = []
     short = int(metrics.get("n_words", 0)) < SHORT_DOC_WORDS
     if not short:
-        for k in VOICE_METRICS:
+        for k in keys:
             s = stats.get(k)
             v = metrics.get(k)
             if not s or not s.get("n") or not isinstance(v, (int, float)):
                 continue
             if k in _PARA_METRICS and metrics.get("n_paragraphs", 0) < 3:
                 continue
-            if k in _SENT_DISPERSION and metrics.get("n_sentences", 0) < 5:
+            if (k in _SENT_DISPERSION or k == "sent_len_words_sd") and metrics.get("n_sentences", 0) < 5:
                 continue
             p10, p50, p90 = float(s["p10"]), float(s["p50"]), float(s["p90"])
             spread = max(p90 - p10, spread_floor(k))
@@ -270,6 +291,7 @@ def voice_distance(metrics: dict[str, Any], voice: dict[str, Any]) -> dict[str, 
         "metrics_checked": checked,
         "flags": flags,
         "n_samples": voice.get("n_samples", (voice.get("overall") or {}).get("n_docs", 0)),
+        "tokenizer": voice.get("tokenizer", "syllable"),
         "summary_vi": summary,
     }
     if voice.get("warnings"):

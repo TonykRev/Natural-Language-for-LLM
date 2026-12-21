@@ -8,6 +8,7 @@
 - **Giọng riêng.** `vnstyle voice build` dựng profile từ thư mục bài của bạn. `vnstyle check --voice <tên>` cho biết bài lệch giọng bạn bao nhiêu và lệch ở đâu.
 - **Thể loại mới:** `tech_report` (báo cáo kỹ thuật), `course_project` (bài tập lớn), `student_essay` (tiểu luận). Repo chưa có dữ liệu cho chúng; xem [`docs/the-loai-moi.md`](docs/the-loai-moi.md) để biết checker làm gì khác và cách tự dựng profile.
 - **Nguồn AI mới:** `scripts/gen_ai_samples.py` sinh văn từ Gemini, DeepSeek, Qwen theo bộ đề `scripts/de_bai.json`, để bạn tự đo và huấn luyện lại. Xem [`docs/sinh-van-ai.md`](docs/sinh-van-ai.md).
+- **Tách từ ghép (tùy chọn):** `--tokenizer underthesea` hoặc `--tokenizer pyvi` thêm số liệu theo từ ghép và cho phép so n-gram theo từ. Mặc định vẫn đếm theo âm tiết.
 - Điểm chấm của 7 thể loại cũ giống hệt bản 0.2. Test `tests/test_baseline.py` khóa điểm của 455 cặp văn bản và thể loại.
 
 ## Đo được gì
@@ -29,7 +30,7 @@ So 1.520 bài người (7 thể loại: tin tức, bình luận, blog, công ngh
 - **Giọng riêng** (`vnstyle.voice`): dựng profile từ bài viết của chính bạn, đo độ lệch so với giọng đó.
 - **MCP server** (`vnstyle.server`): cắm vào Claude Desktop hoặc client MCP khác.
 
-Chỉ dùng thư viện chuẩn Python; MCP server cần thêm gói `mcp`. "Từ" trong mọi chỉ số là **âm tiết** (tách theo khoảng trắng). Tách từ ghép bằng `underthesea` hoặc `pyvi` là tùy chọn cho sau này, hiện chưa dùng.
+Chỉ dùng thư viện chuẩn Python; MCP server cần thêm gói `mcp`. "Từ" trong mọi chỉ số là **âm tiết** (tách theo khoảng trắng). Tách từ ghép bằng `underthesea` hoặc `pyvi` là tùy chọn (`--tokenizer`, xem mục "Tách từ ghép"); nó thêm số liệu theo từ, không đổi điểm.
 
 ## Cài đặt
 
@@ -37,6 +38,7 @@ Chỉ dùng thư viện chuẩn Python; MCP server cần thêm gói `mcp`. "Từ
 pip install -e .            # chỉ thư viện + CLI
 pip install -e ".[mcp]"     # thêm MCP server
 pip install -e ".[dev]"     # thêm pytest
+pip install -e ".[pyvi]"    # tách từ ghép bằng pyvi (hoặc ".[underthesea]")
 ```
 
 Yêu cầu Python 3.10 trở lên (đã thử trên 3.13, `mcp` 2.3.0).
@@ -136,6 +138,24 @@ Khi có `--voice`, kết quả có thêm khối `voice`:
 - Mỗi chỗ khớp luật có thêm `in_voice`: bài mẫu của bạn cũng dùng cụm đó với tần suất tương đương. `rewrite --apply` giữ nguyên những chỗ này.
 
 Điểm giống văn máy (`score`) không đổi khi thêm `--voice`. Mô hình chấm được huấn luyện so với văn người cùng thể loại, nên không thay profile đó bằng giọng riêng.
+
+## Tách từ ghép
+
+Mặc định mọi chỉ số đếm theo âm tiết. Mô hình chấm, các luật và profile văn người trong gói đều dựa trên âm tiết, nên tách từ **không đổi điểm**. Khi chọn một bộ tách từ, vnstyle thêm:
+
+- `word_metrics` trong kết quả `check`: số từ, số âm tiết mỗi từ, tỉ lệ từ ghép, MATTR tính theo từ, độ dài câu tính theo từ.
+- Khối `word_metrics` trong profile (`build-profile`, `voice build`), và các chỉ số này trong bảng so sánh của `compare` khi cả hai profile dùng cùng bộ tách.
+- N-gram theo từ trong `compare` (`xe_buýt` là một đơn vị).
+- Profile giọng riêng dựng có `--tokenizer` sẽ tự dùng bộ tách đó khi `check --voice`, và tính cả chỉ số theo từ vào độ lệch giọng.
+
+```bash
+pip install -e ".[pyvi]"            # hoặc ".[underthesea]"
+vnstyle check bai.txt --tokenizer pyvi
+vnstyle compare --human data/human --ai data/ai --out-dir out/ --tokenizer underthesea
+vnstyle voice build --input ~/bai-cua-toi --name toi --tokenizer pyvi
+```
+
+Hai bộ tách cho kết quả gần nhau nhưng không giống hệt, nên đừng so profile dựng bằng bộ này với văn bản đo bằng bộ kia. Trên hai đoạn mẫu trong `tests/conftest.py`, tỉ lệ từ ghép của đoạn văn người khoảng 8%, của đoạn văn AI khoảng 50%. Đó mới là hai đoạn, chưa đo trên bộ dữ liệu.
 
 ## Cắm vào Claude Desktop / client MCP
 

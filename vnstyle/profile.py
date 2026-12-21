@@ -51,20 +51,27 @@ METRIC_LABELS_VI: dict[str, str] = {
     "quote_per_1k": "trích dẫn trong ngoặc kép /1000 từ", "paren_per_1k": "ngoặc đơn /1000 từ",
     "digit_token_share": "tỉ lệ từ có chữ số", "mattr_100": "độ đa dạng từ (MATTR-100)",
     "repeated_opener_share": "tỉ lệ câu lặp 2 âm tiết mở đầu", "triad_per_1k": "liệt kê ba vế /1000 từ",
+    # word-level (only with a tokenizer, see vnstyle.segment)
+    "n_lex_words": "số từ (đã tách từ ghép)", "syll_per_word": "số âm tiết mỗi từ",
+    "compound_share": "tỉ lệ từ ghép (≥2 âm tiết)", "mattr_100_words": "độ đa dạng từ, tính theo từ ghép",
+    "sent_len_words_mean": "độ dài câu trung bình (từ)", "sent_len_words_sd": "độ lệch chuẩn độ dài câu (từ)",
 }
 
 # Raw size counts are not style; they are reported but excluded from comparisons.
 _SIZE_KEYS = {"n_chars", "n_words", "n_sentences", "n_paragraphs"}
 
 
-def _summarise(rows: list[dict[str, Any]], docs: list[Doc], exclude_short: bool) -> dict[str, Any]:
-    use = [r for r in rows if not (exclude_short and r.get("short"))] or rows
+def _summarise(
+    rows: list[dict[str, Any]], docs: list[Doc], exclude_short: bool, wrows: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
+    keep = [i for i, r in enumerate(rows) if not (exclude_short and r.get("short"))] or list(range(len(rows)))
+    use = [rows[i] for i in keep]
     openers: Counter[str] = Counter()
     n_paras = 0
     for d, r in zip(docs, rows):
         openers.update(paragraph_openers(d.text))
         n_paras += int(r.get("n_paragraphs", 0))
-    return {
+    out = {
         "n_docs": len(rows),
         "n_short": sum(1 for r in rows if r.get("short")),
         "n_words": int(sum(r.get("n_words", 0) for r in rows)),
@@ -74,6 +81,11 @@ def _summarise(rows: list[dict[str, Any]], docs: list[Doc], exclude_short: bool)
             for c, n in openers.most_common(15)
         ],
     }
+    if wrows is not None:
+        from .segment import WORD_METRIC_KEYS
+
+        out["word_metrics"] = aggregate([wrows[i] for i in keep], WORD_METRIC_KEYS)
+    return out
 
 
 def build_profile(
@@ -82,15 +94,24 @@ def build_profile(
     exclude_short: bool = True,
     keep_docs: bool = True,
     kind: str = "corpus",
+    tokenizer: str | None = None,
 ) -> dict[str, Any]:
     """Build a profile from documents.
 
     ``group_by`` names a metadata key (default ``genre``); documents without it go
     to group ``"unknown"``. ``exclude_short`` leaves documents under 50 syllables
     out of the statistics (they are still counted, unless all are short).
+    ``tokenizer`` (``underthesea``, ``pyvi``; see :mod:`vnstyle.segment`) adds a
+    ``word_metrics`` block to every group and ``tokenizer`` to the profile; the
+    syllable metrics are unchanged.
     """
     docs = [d for d in docs if d.text.strip()]
     rows = [compute(d.text) for d in docs]
+    wrows = None
+    if tokenizer and tokenizer != "syllable":
+        from .segment import word_metrics
+
+        wrows = [word_metrics(d.text, tokenizer) for d in docs]
     groups: dict[str, list[int]] = {}
     for i, d in enumerate(docs):
         g = (d.meta.get(group_by) if group_by else None) or "unknown"
@@ -100,20 +121,25 @@ def build_profile(
         "kind": kind,
         "created": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
         "group_by": group_by,
-        "overall": _summarise(rows, docs, exclude_short),
+        "overall": _summarise(rows, docs, exclude_short, wrows),
         "groups": {
-            g: _summarise([rows[i] for i in idx], [docs[i] for i in idx], exclude_short)
+            g: _summarise([rows[i] for i in idx], [docs[i] for i in idx], exclude_short,
+                          [wrows[i] for i in idx] if wrows is not None else None)
             for g, idx in sorted(groups.items())
         },
     }
+    if wrows is not None:
+        prof["tokenizer"] = tokenizer
     if keep_docs:
         prof["docs"] = [
             {
                 "id": d.id,
                 "group": (d.meta.get(group_by) if group_by else None) or "unknown",
                 "metrics": {k: (round(v, 5) if isinstance(v, float) else v) for k, v in r.items()},
+                **({"word_metrics": {k: (round(v, 5) if isinstance(v, float) else v)
+                                     for k, v in wrows[i].items() if k != "tokenizer"}} if wrows is not None else {}),
             }
-            for d, r in zip(docs, rows)
+            for i, (d, r) in enumerate(zip(docs, rows))
         ]
     return prof
 
@@ -175,7 +201,7 @@ def _doc_values(profile: dict[str, Any], key: str, group: str | None, exclude_sh
         m = d.get("metrics", {})
         if exclude_short and m.get("short"):
             continue
-        v = m.get(key)
+        v = m.get(key, (d.get("word_metrics") or {}).get(key))
         if isinstance(v, (int, float)) and not isinstance(v, bool):
             out.append(float(v))
     return out
@@ -195,7 +221,12 @@ def compare(
     ``group`` restricts both sides to one genre.
     """
     out: list[dict[str, Any]] = []
-    for k in METRIC_KEYS:
+    keys = list(METRIC_KEYS)
+    if human_profile.get("tokenizer") and human_profile.get("tokenizer") == ai_profile.get("tokenizer"):
+        from .segment import WORD_METRIC_KEYS
+
+        keys += [k for k in WORD_METRIC_KEYS if k != "n_lex_words"]
+    for k in keys:
         if k in _SIZE_KEYS:
             continue
         h = _doc_values(human_profile, k, group, exclude_short)

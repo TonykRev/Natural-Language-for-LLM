@@ -212,12 +212,15 @@ def check(
     genre: str | None = None,
     profile: dict[str, Any] | str | Path | None = None,
     voice: dict[str, Any] | str | Path | None = None,
+    tokenizer: str | None = None,
 ) -> dict[str, Any]:
     """Check *text*; return ``{score, findings, metric_flags, summary_vi, ...}``.
 
     ``profile`` may be a profile dict, a path, or None (use the default human
     profile when it exists). ``voice`` adds a ``voice`` block (see the module
-    docstring). See the module docstring for the score formula.
+    docstring). ``tokenizer`` (``underthesea``/``pyvi``) adds ``word_metrics``
+    without changing the score; a voice built with a tokenizer uses its own.
+    See the module docstring for the score formula.
     """
     prof = _resolve_profile(profile)
     m = compute(text)
@@ -286,11 +289,25 @@ def check(
         "metrics": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in m.items()},
         "summary_vi": " ".join(parts),
     }
+    wm = None
+    if tokenizer and tokenizer != "syllable":
+        from .segment import word_metrics
+
+        wm = word_metrics(text, tokenizer)
+        res["word_metrics"] = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in wm.items()}
     if voice is not None:
         from .voice import mark_in_voice, resolve_voice, voice_distance
 
         vprof = resolve_voice(voice)
-        vblock = voice_distance(m, vprof)
+        vtok = vprof.get("tokenizer")
+        if vtok and (wm is None or wm.get("tokenizer") != vtok):
+            from .segment import TokenizerUnavailable, word_metrics
+
+            try:
+                wm = word_metrics(text, vtok)
+            except TokenizerUnavailable:
+                wm = None
+        vblock = voice_distance(m, vprof, word_metrics=wm)
         res["findings"] = mark_in_voice(findings, m["n_words"], vprof)
         vblock["findings_in_voice"] = sum(1 for h in res["findings"] if h["in_voice"])
         res["voice"] = vblock

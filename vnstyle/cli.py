@@ -27,7 +27,7 @@ def cmd_build_profile(a: argparse.Namespace) -> int:
     if not docs:
         print(f"Không thấy file .txt nào trong {a.input}", file=sys.stderr)
         return 1
-    prof = build_profile(docs, group_by=a.group_by)
+    prof = build_profile(docs, group_by=a.group_by, tokenizer=a.tokenizer)
     save_profile(prof, a.out)
     print(f"Đã ghi {a.out}: {prof['overall']['n_docs']} tài liệu, {prof['overall']['n_words']} âm tiết, "
           f"nhóm: {', '.join(prof['groups'])}")
@@ -40,11 +40,11 @@ def cmd_compare(a: argparse.Namespace) -> int:
         print("Cần có văn bản ở cả hai thư mục --human và --ai", file=sys.stderr)
         return 1
     out = Path(a.out_dir)
-    hp = build_profile(hdocs, group_by=a.group_by)
-    ap = build_profile(adocs, group_by=a.group_by)
+    hp = build_profile(hdocs, group_by=a.group_by, tokenizer=a.tokenizer)
+    ap = build_profile(adocs, group_by=a.group_by, tokenizer=a.tokenizer)
     comp = compare(hp, ap)
     ngr = contrast_texts([d.text for d in hdocs], [d.text for d in adocs], top=a.top,
-                         min_count=a.min_count, min_docs=a.min_docs)
+                         min_count=a.min_count, min_docs=a.min_docs, tokenizer=a.tokenizer)
     save_profile(hp, out / "human_profile.json")
     save_profile(ap, out / "ai_profile.json")
     _dump(comp, out / "comparison.json")
@@ -75,7 +75,7 @@ def cmd_check(a: argparse.Namespace) -> int:
     text, meta = _read_input(a.file)
     genre = a.genre or meta.get("genre")
     try:
-        res = check(text, genre=genre, profile=a.profile, voice=a.voice)
+        res = check(text, genre=genre, profile=a.profile, voice=a.voice, tokenizer=a.tokenizer)
     except FileNotFoundError:
         return _voice_error(a.voice)
     if a.json:
@@ -88,6 +88,12 @@ def cmd_check(a: argparse.Namespace) -> int:
         print(f"  [{h['severity']}] {h['rule_id']}{mark}: «{h['match']}» — {h['fix']}")
     for f in res["metric_flags"]:
         print(f"  [chỉ số] {f['label_vi']} = {f['value']} (khoảng {f['p10']}–{f['p90']}, {f['direction']})")
+    if res.get("word_metrics"):
+        from .profile import METRIC_LABELS_VI
+
+        wm = res["word_metrics"]
+        print(f"  [từ ghép, {wm['tokenizer']}] " + "; ".join(
+            f"{METRIC_LABELS_VI.get(k, k)} {wm[k]:.3g}" for k in ("n_lex_words", "syll_per_word", "compound_share", "sent_len_words_mean")))
     if res.get("voice"):
         for w in res["voice"].get("warnings", []):
             print(f"  [giọng] Cảnh báo: {w}")
@@ -140,8 +146,8 @@ def cmd_voice(a: argparse.Namespace) -> int:
 
     if a.voice_cmd == "build":
         try:
-            prof = V.build_voice_profile_from_dir(a.input, a.name, save=False)
-        except (NotADirectoryError, ValueError) as e:
+            prof = V.build_voice_profile_from_dir(a.input, a.name, save=False, tokenizer=a.tokenizer)
+        except (NotADirectoryError, ValueError, RuntimeError) as e:
             print(f"Lỗi: {e}", file=sys.stderr)
             return 1
         path = V.profiles_dir() / f"{a.name}.json"
@@ -236,6 +242,8 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--input", required=True, help="Thư mục chứa .txt (đọc đệ quy)")
     b.add_argument("--out", required=True, help="File JSON đầu ra")
     b.add_argument("--group-by", default="genre", help="Khóa metadata để chia nhóm (mặc định genre)")
+    b.add_argument("--tokenizer", default=None, choices=["syllable", "underthesea", "pyvi"],
+                     help="Tách từ ghép (cần cài gói tương ứng); mặc định đếm theo âm tiết")
     b.set_defaults(func=cmd_build_profile)
 
     c = sub.add_parser("compare", help="So sánh văn người và văn AI")
@@ -246,6 +254,8 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--top", type=int, default=50, help="Số n-gram mỗi bên")
     c.add_argument("--min-count", type=int, default=5)
     c.add_argument("--min-docs", type=int, default=3)
+    c.add_argument("--tokenizer", default=None, choices=["syllable", "underthesea", "pyvi"],
+                     help="Tách từ ghép (cần cài gói tương ứng); mặc định đếm theo âm tiết")
     c.set_defaults(func=cmd_compare)
 
     k = sub.add_parser("check", help="Kiểm tra một file văn bản ('-' = stdin)")
@@ -254,6 +264,8 @@ def build_parser() -> argparse.ArgumentParser:
     k.add_argument("--profile", default=None, help="Profile văn người (mặc định data/profiles/human_profile.json)")
     k.add_argument("--voice", default=None, help="Tên profile giọng riêng (hoặc đường dẫn .json) để so độ lệch")
     k.add_argument("--json", action="store_true")
+    k.add_argument("--tokenizer", default=None, choices=["syllable", "underthesea", "pyvi"],
+                     help="Tách từ ghép (cần cài gói tương ứng); mặc định đếm theo âm tiết")
     k.set_defaults(func=cmd_check)
 
     w = sub.add_parser("rewrite", help="Gợi ý viết lại từng chỗ bị luật bắt ('-' = stdin)")
@@ -275,6 +287,9 @@ def build_parser() -> argparse.ArgumentParser:
     vb.add_argument("--name", required=True)
     vb.add_argument("--out", default=None, help="Ghi ra file này thay vì $VNSTYLE_HOME/profiles/<tên>.json")
     vb.add_argument("--force", action="store_true", help="Ghi đè profile cùng tên")
+    vb.add_argument("--tokenizer", default=None, choices=["syllable", "underthesea", "pyvi"],
+                     help="Tách từ ghép (cần cài gói tương ứng); mặc định đếm theo âm tiết")
+
     vs.add_parser("list", help="Liệt kê profile đã lưu")
     vsh = vs.add_parser("show", help="Xem số liệu chính của một profile")
     vsh.add_argument("name")
@@ -299,8 +314,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point; returns the exit code."""
+    from .segment import TokenizerUnavailable
+
     args = build_parser().parse_args(argv)
-    return int(args.func(args) or 0)
+    try:
+        return int(args.func(args) or 0)
+    except TokenizerUnavailable as e:
+        print(f"Lỗi: {e}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
