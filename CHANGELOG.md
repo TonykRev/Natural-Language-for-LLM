@@ -16,6 +16,12 @@ Ghi theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/). Phiên bản 
 - Script sinh văn Gemini, DeepSeek, Qwen (`scripts/gen_ai_samples.py`) và bộ đề `scripts/de_bai.json`; `train_model.py --group-generated`.
 - Tách từ ghép tùy chọn bằng `underthesea` hoặc `pyvi` (`--tokenizer`).
 - File `LICENSE` (MIT), GitHub Actions chạy test và phát hành PyPI, hướng dẫn cài cho Cursor, Gemini CLI, Claude Code.
+- Chấm theo đoạn: `vnstyle check --by-paragraph`, tool MCP `check_paragraphs` (`vnstyle/paragraphs.py`).
+- Viết lại bằng LLM, tùy chọn: `vnstyle rewrite --llm claude|gemini|openai|ollama` với các chốt kiểm tra (`vnstyle/llm.py`); gói tùy chọn `vnstyle[claude]`.
+- Cảnh báo sửa quá tay: trường `overuse` trong kết quả `check` và mục `kind="overuse"` trong `suggest`.
+- Trang chạy trong trình duyệt bằng Pyodide (`web/index.html`, `scripts/build_web.py`), workflow GitHub Pages.
+- Công cụ đo: `scripts/eval_voice.py`, `scripts/eval_rewrites.py`, `scripts/calibrate.py` (ngưỡng theo thể loại, `vnstyle/data/thresholds.json` nếu có), `scripts/eval_drift.py`; `docs/do-luong.md`.
+- `ruff` và `mypy` trong CI; cấu hình trong `pyproject.toml`.
 
 ### Sửa
 

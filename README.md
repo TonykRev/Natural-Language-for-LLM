@@ -9,6 +9,11 @@
 - **Thể loại mới:** `tech_report` (báo cáo kỹ thuật), `course_project` (bài tập lớn), `student_essay` (tiểu luận). Repo chưa có dữ liệu cho chúng; xem [`docs/the-loai-moi.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/the-loai-moi.md) để biết checker làm gì khác và cách tự dựng profile.
 - **Nguồn AI mới:** `scripts/gen_ai_samples.py` sinh văn từ Gemini, DeepSeek, Qwen theo bộ đề `scripts/de_bai.json`, để bạn tự đo và huấn luyện lại. Xem [`docs/sinh-van-ai.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/sinh-van-ai.md).
 - **Tách từ ghép (tùy chọn):** `--tokenizer underthesea` hoặc `--tokenizer pyvi` thêm số liệu theo từ ghép và cho phép so n-gram theo từ. Mặc định vẫn đếm theo âm tiết.
+- **Chấm theo đoạn:** `vnstyle check --by-paragraph` chỉ ra đoạn nào đẩy điểm lên nhiều nhất trong bài dài.
+- **Viết lại bằng LLM (tùy chọn):** `vnstyle rewrite --llm claude` nhờ mô hình viết lại theo gợi ý, rồi chỉ nhận bản viết lại khi điểm giảm thật, không bịa số liệu, không sửa quá tay.
+- **Cảnh báo sửa quá tay:** báo khi bài rải dấu ba chấm, ngoặc đơn, khẩu ngữ dày hơn hẳn văn người, kiểu sửa chỉ để hạ điểm.
+- **Chạy trong trình duyệt:** trang `web/index.html` chạy vnstyle bằng Pyodide, văn bản không rời máy.
+- **Công cụ đo:** script đo độ lệch giọng, chất lượng gợi ý viết lại, ngưỡng theo thể loại và văn người sau 2022. Xem [`docs/do-luong.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/do-luong.md).
 - **Đóng gói:** file `LICENSE` (MIT), GitHub Actions chạy test trên Python 3.10–3.13, workflow phát hành lên PyPI, hướng dẫn cài cho Cursor và Gemini CLI.
 - Điểm chấm của 7 thể loại cũ giống hệt bản 0.2. Test `tests/test_baseline.py` khóa điểm của 455 cặp văn bản và thể loại.
 
@@ -29,6 +34,8 @@ So 1.520 bài người (7 thể loại: tin tức, bình luận, blog, công ngh
 - **Checker** (`vnstyle.checker`, `vnstyle.model`): chấm điểm 0–100 (càng cao càng giống văn máy) từ 44 luật regex chung (`vnstyle/data/rules.json`; thêm 3 luật chỉ cho thể loại báo cáo, tiểu luận) và độ lệch so với văn người cùng thể loại, bằng một mô hình hồi quy logistic nhỏ (`vnstyle/data/model.json`), kèm gợi ý sửa và danh sách tín hiệu đẩy điểm lên nhiều nhất. Profile văn người đã dựng sẵn ở `vnstyle/data/profiles/human_profile.json` (chỉ có số liệu, không có câu chữ).
 - **Gợi ý viết lại** (`vnstyle.rewrite`): với mỗi chỗ bị luật bắt, đưa ra câu viết lại. Sinh bằng luật, không gọi LLM.
 - **Giọng riêng** (`vnstyle.voice`): dựng profile từ bài viết của chính bạn, đo độ lệch so với giọng đó.
+- **Chấm theo đoạn** (`vnstyle.paragraphs`): mỗi đoạn góp bao nhiêu vào điểm cả bài.
+- **Viết lại bằng LLM** (`vnstyle.llm`, tùy chọn): vòng viết lại có kiểm tra, dùng Claude, Gemini, API tương thích OpenAI hoặc Ollama.
 - **MCP server** (`vnstyle.server`): cắm vào Claude Desktop hoặc client MCP khác.
 
 Chỉ dùng thư viện chuẩn Python; MCP server cần thêm gói `mcp`. "Từ" trong mọi chỉ số là **âm tiết** (tách theo khoảng trắng). Tách từ ghép bằng `underthesea` hoặc `pyvi` là tùy chọn (`--tokenizer`, xem mục "Tách từ ghép"); nó thêm số liệu theo từ, không đổi điểm.
@@ -81,11 +88,15 @@ vnstyle compare --human data/human --ai data/ai --out-dir out/
 vnstyle check bai.txt --genre blog_essay
 vnstyle check bai.txt --json
 
+# Đoạn nào đẩy điểm lên nhiều nhất
+vnstyle check bai.txt --by-paragraph
+
 # Gợi ý viết lại từng chỗ
 vnstyle rewrite bai.txt --genre blog_essay
 vnstyle rewrite bai.txt --apply        # in bài đã áp gợi ý (--auto-only: chỉ chỗ chắc giữ nghĩa)
 vnstyle rewrite bai.txt --prompt       # in lời nhắc để LLM sửa lượt hai
 vnstyle rewrite bai.txt --json
+vnstyle rewrite bai.txt --llm claude   # nhờ LLM viết lại, có kiểm tra (cần vnstyle[claude])
 
 # Giọng riêng
 vnstyle voice build --input ~/bai-cua-toi --name toi
@@ -134,6 +145,49 @@ Mỗi gợi ý có một mức tin cậy:
 - `manual`: không có câu gợi ý, vì cần thêm chi tiết mà bài chưa có. Có chỉ dẫn và ví dụ của luật.
 
 34 trong 47 luật có cách sửa tự động. Cách sửa của từng luật nằm trong `STRATEGIES` ở `vnstyle/rewrite.py`. Test kiểm tra rằng sau khi sửa, `example_bad` của luật không còn bị bắt.
+
+### Viết lại bằng LLM
+
+Gợi ý theo luật chỉ sửa từng cụm từ, không đổi được nhịp câu và nhịp đoạn, nên điểm thường giảm ít (đoạn AI mẫu trong test: 100 còn 98). `--llm` giao bài, các gợi ý và lời khuyên về nhịp văn cho một mô hình, rồi kiểm tra bản viết lại. Bản viết lại **bị bỏ** (giữ bản cũ) khi:
+
+- rỗng, hoặc dài ngắn lệch quá 40% so với bản cũ (dễ mất hoặc thêm ý);
+- có con số không có trong bản cũ, viết bằng chữ số hay bằng chữ (bịa số liệu);
+- có thêm cảnh báo sửa quá tay;
+- điểm không giảm.
+
+Mặc định tối đa 2 lượt, dừng khi điểm xuống 30 (`--rounds`, `--target`). Bài in ra stdout, nhật ký từng lượt in ra stderr.
+
+```bash
+pip install "vnstyle[claude]"
+ant auth login                      # hoặc đặt ANTHROPIC_API_KEY
+vnstyle rewrite nhap.txt --llm claude > ban-sua.txt
+```
+
+| `--llm` | Cần | Mô hình mặc định |
+|---|---|---|
+| `claude` | gói `anthropic` (`vnstyle[claude]`); `ant auth login` hoặc `ANTHROPIC_API_KEY` | `claude-opus-5-5` |
+| `gemini` | `GEMINI_API_KEY` | `gemini-2.5-flash` |
+| `openai` | `VNSTYLE_LLM_API_KEY`, `VNSTYLE_LLM_BASE_URL` (DeepSeek, Qwen, máy chủ tự dựng…) | phải ghi `--model` |
+| `ollama` | Ollama chạy trên máy (`OLLAMA_HOST`) | phải ghi `--model` |
+
+Với `claude`, yêu cầu bật cơ chế dự phòng phía máy chủ (`fallbacks="default"`): nếu mô hình từ chối, API tự chạy lại trên một mô hình dự phòng. Mỗi lượt là một lần gọi API có tính phí.
+
+## Chấm theo đoạn
+
+`vnstyle check bai.txt --by-paragraph` (tool MCP `check_paragraphs`) bỏ lần lượt từng đoạn ra khỏi bài, xem điểm giảm bao nhiêu, rồi xếp đoạn theo phần đóng góp. Danh sách gạch đầu dòng liền nhau tính là một đoạn; tiêu đề mục gắn với đoạn ngay sau. Mức đóng góp tính trên thang logit của mô hình (trước khi đổi ra 0–100), vì điểm 0–100 bão hòa: bài 100 điểm bỏ một đoạn vẫn 100. Điểm cả bài không đổi.
+
+## Sửa quá tay
+
+Mô hình đọc dấu ba chấm, ngoặc đơn, khẩu ngữ, chấm than, câu hỏi, chữ số và ngoặc kép là dấu hiệu văn người, nên rải chúng vào là hạ được điểm. Ví dụ trong `tests/test_overuse.py`: một đoạn rải đầy "...", "(...)", "nhé", "cơ" được **0 điểm**. Vì vậy `check` có thêm trường `overuse`: chỉ số nào vượt `p90 + (p90 − p10)` của văn người cùng thể loại thì bị báo, kèm lời khuyên. Cảnh báo không đổi điểm; cần có profile văn người.
+
+## Chạy trong trình duyệt
+
+```bash
+python scripts/build_web.py              # ghi site/index.html và site/vnstyle.zip
+python -m http.server -d site 8000       # mở http://localhost:8000
+```
+
+Trang tải Pyodide từ cdn.jsdelivr.net, giải nén gói vnstyle (khoảng 95 KB) rồi chạy hoàn toàn trong trình duyệt: điểm, gợi ý viết lại, đoạn đẩy điểm, cảnh báo sửa quá tay. Văn bản không được gửi đi đâu. Workflow `.github/workflows/pages.yml` tự đưa trang lên GitHub Pages khi gộp vào `main`; cần bật một lần ở Settings, Pages, Source: GitHub Actions.
 
 ## Giọng riêng
 
@@ -250,6 +304,7 @@ Các tool:
 | `get_style_profile(genre?, name?)` | Chỉ dẫn và số liệu chính của văn người theo thể loại, hoặc của giọng riêng `name` |
 | `check_text(text, genre?, voice?)` | Điểm 0–100, các chỗ khớp luật, chỉ số lệch; có `voice` thì so thêm với giọng riêng |
 | `suggest_fixes(text, genre?, voice?)` | Chỉ dẫn sửa, mức nặng trước |
+| `check_paragraphs(text, genre?)` | Đoạn nào đẩy điểm lên nhiều nhất |
 | `rewrite_hints(text, genre?, voice?)` | Từng chỗ bị bắt, câu gốc, câu gợi ý viết lại, và cả bài đã áp gợi ý (`draft_text`) |
 | `list_rules(category?)` | Danh sách luật |
 | `build_voice_profile(samples?, name, folder?)` | Dựng và lưu profile giọng riêng, từ danh sách bài hoặc từ thư mục |
@@ -272,7 +327,7 @@ Xem docstring `vnstyle/checker.py` và `vnstyle/model.py`. Tóm tắt:
 - Kết quả có `score_method` (`model` hoặc `legacy`), `top_signals` (các luật hoặc chỉ số đẩy điểm lên nhiều nhất) và `score_parts.legacy_score` để so.
 - Nếu không có profile văn người hoặc file mô hình, checker dùng công thức của bản 0.1: `100 × (0,6·R + 0,4·M)`, với `R = min(1, mật độ luật / 20)` và `M` là tỉ lệ chỉ số lệch khỏi khoảng p10–p90 của văn người theo chiều giống máy.
 
-Ở ngưỡng 50 điểm, 10% bài người trong tập test bị chấm là giống AI. Điểm là tín hiệu để sửa văn, không đủ để kết luận một bài cụ thể do máy viết.
+Ở ngưỡng 50 điểm, 10% bài người trong tập test bị chấm là giống AI, và tỉ lệ này khác nhau giữa các thể loại. `scripts/calibrate.py` tính ngưỡng riêng cho từng thể loại từ văn người chưa dùng để huấn luyện, ghi ra `vnstyle/data/thresholds.json` (hoặc file trong biến `VNSTYLE_THRESHOLDS`). Có file đó thì kết quả có thêm trường `thresholds` và một câu trong `summary_vi`; điểm không đổi. Repo chưa kèm file này vì cần dữ liệu ngoài repo. Điểm là tín hiệu để sửa văn, không đủ để kết luận một bài cụ thể do máy viết.
 
 ## Thêm luật và từ
 
@@ -285,7 +340,9 @@ Xem docstring `vnstyle/checker.py` và `vnstyle/model.py`. Tóm tắt:
 python3 -m pytest -q
 ```
 
-GitHub Actions (`.github/workflows/test.yml`) chạy test trên Python 3.10–3.13 (Linux), 3.13 trên Windows và macOS, một lượt có cài `pyvi` và `underthesea`, và một lượt dựng gói rồi cài thử. Phát hành lên PyPI: xem [`docs/phat-hanh.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/phat-hanh.md).
+Kiểm tra mã: `ruff check vnstyle scripts tests` và `mypy vnstyle` (cấu hình trong `pyproject.toml`).
+
+GitHub Actions (`.github/workflows/test.yml`) chạy `ruff`, `mypy` và test trên Python 3.10–3.13 (Linux), 3.13 trên Windows và macOS, một lượt có cài `pyvi` và `underthesea`, và một lượt dựng gói rồi cài thử. Phát hành lên PyPI: xem [`docs/phat-hanh.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/phat-hanh.md).
 
 Văn bản trong `tests/` là đoạn tự viết, không phải dữ liệu thật.
 
@@ -298,7 +355,8 @@ Văn bản gốc nằm ngoài repo, ở `../data/` (xem `../data/README.md`), v�
 - Văn Claude dặn kỹ chỉ có 108 bài và thiếu thể loại công nghệ, bảo mật. Chưa có văn Gemini, DeepSeek, Qwen trong dữ liệu huấn luyện; có script để tự sinh (`docs/sinh-van-ai.md`).
 - Văn ChatGPT/GPT-4 là câu trả lời cho lời nhắc đa dạng, không cùng chủ đề với văn người, nên một phần chênh lệch là do loại văn bản.
 - Với văn Claude đã dặn kỹ, ở ngưỡng 50 điểm bộ chấm chỉ bắt được khoảng một nửa. Một kiểu dặn mới có thể né được.
-- Một số đặc trưng có trọng số (dấu ba chấm, ngoặc đơn) dễ bị thêm vào cho có. Gợi ý sửa nên đọc như lời khuyên về nhịp văn, không phải mẹo né bộ chấm.
+- Một số đặc trưng có trọng số (dấu ba chấm, ngoặc đơn) dễ bị thêm vào cho có. Cảnh báo sửa quá tay bắt được trường hợp lộ liễu, nhưng rải vừa phải vẫn có thể hạ điểm. Gợi ý sửa nên đọc như lời khuyên về nhịp văn, không phải mẹo né bộ chấm.
+- Nhiều phần của bản 0.3 (độ lệch giọng, thể loại mới, gợi ý viết lại, văn Gemini/DeepSeek/Qwen) chưa được đo trên dữ liệu thật. Danh sách việc cần đo ở [`docs/do-luong.md`](https://github.com/TonykRev/Natural-Language-for-LLM/blob/main/docs/do-luong.md).
 
 ## Giấy phép
 
