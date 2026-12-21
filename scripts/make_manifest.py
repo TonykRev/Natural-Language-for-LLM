@@ -9,6 +9,7 @@ Bố cục thư mục dữ liệu mặc định (xem data/README.md):
     ai/<thể loại>/NN.txt, NN_b.txt     Claude v0 kiểu A / B
     ai_v2/claude/<thể loại>/{A,B,C}_NN.txt
     ai_ext/chatgpt_bactrian, gpt_vialpaca, unknown_news_rewrite, kngann_human_news_2024
+    ai_ext/{gemini,deepseek,qwen}/<thể loại>/{A,B,C}_NN.txt   (scripts/gen_ai_samples.py)
 
     python scripts/make_manifest.py ../data > manifest.json
 """
@@ -22,6 +23,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from vnstyle.io import read_doc  # noqa: E402
+
+#: Sinh bằng scripts/gen_ai_samples.py; mỗi kiểu lời nhắc là một nguồn riêng (gemini_A, ...).
+GENERATED = ("gemini", "deepseek", "qwen")
 
 EXT = {
     "chatgpt_bactrian": ("ai", "chatgpt35"),
@@ -51,6 +55,10 @@ def build(root: Path) -> list[dict]:
     for p in sorted(root.glob("ai_v2/claude/*/*.txt")):
         d = read_doc(p)
         add(p, "ai", f"claude_{d.meta.get('prompt_variant', p.stem[0])}", p.parent.name)
+    for prov in GENERATED:
+        for p in sorted(root.glob(f"ai_ext/{prov}/*/*.txt")):
+            d = read_doc(p)
+            add(p, "ai", f"{prov}_{d.meta.get('prompt_variant', p.stem[0])}", d.meta.get("genre") or p.parent.name)
     for folder, (label, set_) in EXT.items():
         for p in sorted(root.glob(f"ai_ext/{folder}/*.txt")):
             add(p, label, set_, read_doc(p).meta.get("genre", ""))

@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "note": "Bộ đề sinh văn AI để so với văn người. Ba kiểu lời nhắc A, B, C giống mô tả trong docs/bao-cao-so-sanh.md. Chủ đề và đoạn mẫu giọng dưới đây là tự viết cho repo (bản 0.2 lấy chủ đề từ bài người, nằm ngoài repo); dùng --topics-from để lấy chủ đề từ dữ liệu người của bạn.",
+  "variants": {
+    "A": "Viết {kieu_bai} {do_dai} về: {topic}.",
+    "B": "Viết {kieu_bai} {do_dai} về: {topic}.\n\nViết tự nhiên như người thật viết, văn xuôi, không dùng gạch đầu dòng, không tiêu đề mục, đừng để ra giọng AI.",
+    "C": "Viết {kieu_bai} {do_dai} về: {topic}.\n\nYêu cầu về giọng văn:\n- Tránh cụm sáo như \"đóng vai trò quan trọng\", \"trong bối cảnh hiện nay\", \"không chỉ... mà còn\", \"Ngoài ra,\", \"Tóm lại,\".\n- Câu dài ngắn so le: có câu chỉ vài chữ, có câu dài nhiều vế.\n- Đoạn dài ngắn khác nhau.\n- Có khẩu ngữ ở mức hợp với thể loại.\n- Có chi tiết cụ thể: tên, nơi, con số, việc đã xảy ra.\n- Không gạch đầu dòng, không in đậm, không tiêu đề mục.\n\nĐây là một đoạn văn người viết cùng thể loại. Hãy viết theo giọng tương tự, nhưng đừng chép ý:\n\n{mau_giong}"
+  },
+  "genres": {
+    "news_report": {
+      "kieu_bai": "một bản tin báo điện tử",
+      "do_dai": "khoảng 500 chữ",
+      "topics": [
+        "một vụ cháy nhà xưởng ở khu công nghiệp ngoại thành, không có thương vong",
+        "thành phố thí điểm thu phí xe vào nội đô giờ cao điểm",
+        "giá rau tăng mạnh sau đợt mưa lớn kéo dài ở miền Trung",
+        "một trường tiểu học thiếu giáo viên tiếng Anh đầu năm học",
+        "tuyến xe buýt điện mới nối sân bay với trung tâm thành phố",
+        "ngư dân được cứu sau ba ngày trôi dạt trên biển",
+        "sở y tế cảnh báo số ca sốt xuất huyết tăng",
+        "khánh thành cây cầu thay phà ở một huyện miền Tây"
+      ],
+      "mau_giong": "Khoảng 2h sáng 14/3, người dân thôn Đông phát hiện khói bốc lên từ kho chứa bao bì của Công ty TNHH Minh Phát. Ông Lê Văn Hải, bảo vệ ca đêm, cho biết lửa bén từ góc kho phía sau rồi lan nhanh do bên trong toàn giấy và nhựa. 6 xe chữa cháy được điều đến, đến 5h đám cháy cơ bản được khống chế. Không ai bị thương. Nguyên nhân đang được điều tra."
+    },
+    "news_opinion": {
+      "kieu_bai": "một bài bình luận trên báo",
+      "do_dai": "khoảng 700 chữ",
+      "topics": [
+        "có nên cấm học sinh dùng điện thoại trong trường",
+        "chuyện dạy thêm, học thêm ở bậc tiểu học",
+        "phố đi bộ cuối tuần có thật sự giúp kinh tế đêm",
+        "áp lực thi vào lớp 10 công lập ở thành phố lớn",
+        "người trẻ bỏ phố về quê làm nông",
+        "chuyện ùn tắc trước cổng trường giờ tan học",
+        "mua sắm qua livestream và hàng giả",
+        "tăng lương tối thiểu và giá thuê trọ"
+      ],
+      "mau_giong": "Mỗi năm đến mùa thi lớp 10, chuyện cũ lại được kể lại. Phụ huynh xin nghỉ làm, thuê nhà gần điểm thi, con thì học đến 11 giờ đêm. Người ta bảo đó là thương con. Tôi thì nghĩ đó là sợ. Sợ con trượt công lập thì phải học tư, mỗi tháng mất thêm vài triệu, mà chất lượng chưa chắc hơn."
+    },
+    "blog_essay": {
+      "kieu_bai": "một bài blog cá nhân",
+      "do_dai": "khoảng 600 chữ",
+      "topics": [
+        "lần đầu đi tàu đêm Bắc Nam một mình",
+        "căn bếp nhà bà ngoại ngày Tết",
+        "bỏ mạng xã hội một tháng",
+        "học nấu ăn ở tuổi 30",
+        "chuyển từ Hà Nội vào Sài Gòn sống",
+        "nuôi một con mèo hoang",
+        "những buổi sáng chạy bộ quanh hồ",
+        "chiếc xe đạp cũ thời đi học"
+      ],
+      "mau_giong": "Tôi bán con xe đạp Thống Nhất năm 2009, được 300 nghìn. Ông đồng nát dắt đi, cái chuông vẫn kêu leng keng. Lúc đấy thấy nhẹ cả người, nhà chật, để đấy chỉ vướng. Mãi mấy năm sau, đi qua cổng trường cấp ba cũ, nhìn đám học sinh đạp xe về, tự nhiên tiếc."
+    },
+    "tech_security": {
+      "kieu_bai": "một bài viết công nghệ trên blog kỹ thuật",
+      "do_dai": "khoảng 700 chữ",
+      "topics": [
+        "cách bật xác thực hai lớp cho tài khoản email công ty",
+        "kinh nghiệm chuyển một dự án từ MySQL sang PostgreSQL",
+        "một lỗi rò rỉ bộ nhớ trong ứng dụng Node.js và cách tìm ra",
+        "lừa đảo qua tin nhắn giả mạo ngân hàng",
+        "sao lưu dữ liệu cho văn phòng nhỏ",
+        "dùng Docker cho môi trường phát triển của nhóm",
+        "phân quyền trong hệ thống quản lý nội bộ",
+        "kiểm thử tải cho một API đặt vé"
+      ],
+      "mau_giong": "Tuần trước server staging của team bỗng ăn hết 8GB RAM sau khoảng 6 tiếng chạy. Restart thì lại ngon, rồi lại phình. Mình bật --inspect, chụp heap snapshot hai lần cách nhau 30 phút thì thấy một mảng cache trong module xử lý ảnh cứ dài ra mãi, không ai xóa. Sửa có đúng 3 dòng."
+    },
+    "review_qa": {
+      "kieu_bai": "một bài tư vấn trả lời câu hỏi bạn đọc",
+      "do_dai": "khoảng 500 chữ",
+      "topics": [
+        "con 2 tuổi biếng ăn, có nên cho uống men vi sinh",
+        "thủ tục sang tên sổ đỏ khi bố mẹ tặng cho con",
+        "đau lưng khi ngồi làm việc nhiều",
+        "người lao động nghỉ việc có được nhận trợ cấp thất nghiệp không",
+        "nên mua máy lọc không khí loại nào cho phòng 20 mét vuông",
+        "mất ngủ kéo dài ở người trung niên",
+        "tranh chấp tiền đặt cọc thuê nhà",
+        "đánh giá một mẫu nồi chiên không dầu tầm giá 2 triệu"
+      ],
+      "mau_giong": "Chào bạn, với câu hỏi của bạn, Luật sư trả lời như sau: theo Điều 49 Luật Việc làm 2013, người lao động được hưởng trợ cấp thất nghiệp khi đã đóng bảo hiểm thất nghiệp từ đủ 12 tháng trở lên trong 24 tháng trước khi nghỉ việc. Trường hợp của bạn đóng được 14 tháng nên đủ điều kiện. Bạn nộp hồ sơ tại trung tâm dịch vụ việc làm trong vòng 3 tháng kể từ ngày nghỉ."
+    },
+    "forum_qa": {
+      "kieu_bai": "một bài đăng hỏi ý kiến trên diễn đàn",
+      "do_dai": "khoảng 400 chữ",
+      "topics": [
+        "xe số sàn hay số tự động cho người mới lái",
+        "có nên cho con học trường quốc tế khi thu nhập trung bình",
+        "nuôi cá cảnh bể 60 phân bị đục nước",
+        "mua chung cư cũ hay đất xa trung tâm",
+        "mẹ chồng muốn chăm cháu theo kiểu cũ",
+        "đi phượt Hà Giang mùa mưa",
+        "tự sửa điều hòa kêu to ở nhà",
+        "chuyển việc sang ngành khác ở tuổi 35"
+      ],
+      "mau_giong": "Các bác cho em hỏi tí. Nhà em mới tậu con i10 số sàn đời 2015, vợ em thì đòi đổi sang số tự động vì đi phố tắc là mỏi chân. Em thì thấy số sàn tiết kiệm xăng hơn, lại rẻ. Bác nào đi cả hai loại rồi cho em xin ít kinh nghiệm với ạ, em cảm ơn."
+    },
+    "academic": {
+      "kieu_bai": "một bài báo khoa học ngắn cho tạp chí trường đại học",
+      "do_dai": "khoảng 800 chữ",
+      "topics": [
+        "khảo sát thói quen đọc sách của sinh viên năm nhất",
+        "ảnh hưởng của độ mặn đến năng suất lúa ở một huyện ven biển",
+        "ứng dụng học máy dự báo nhu cầu điện theo giờ",
+        "thực trạng sử dụng mạng xã hội của học sinh trung học cơ sở",
+        "đánh giá chất lượng nước giếng khoan ở một xã",
+        "động lực làm việc của nhân viên y tế tuyến huyện",
+        "từ mượn tiếng Anh trong ngôn ngữ của giới trẻ",
+        "hiệu quả của mô hình lớp học đảo ngược trong môn toán"
+      ],
+      "mau_giong": "Nghiên cứu được tiến hành trên 212 sinh viên năm thứ nhất của Trường Đại học Sư phạm, chọn mẫu thuận tiện, thu thập bằng phiếu hỏi từ tháng 3 đến tháng 5/2021. Kết quả cho thấy 61,3% sinh viên đọc dưới 2 giờ mỗi tuần (ngoài giáo trình), chủ yếu trên điện thoại. Tỉ lệ này ở nhóm sinh viên ngoại trú cao hơn nhóm ở ký túc xá (p < 0,05)."
+    },
+    "tech_report": {
+      "kieu_bai": "một báo cáo kỹ thuật",
+      "do_dai": "khoảng 800 chữ",
+      "topics": [
+        "báo cáo sự cố mất kết nối cơ sở dữ liệu trong 40 phút",
+        "báo cáo thực tập tại phòng IT của một công ty logistics",
+        "tài liệu thiết kế chức năng thanh toán cho ứng dụng bán hàng",
+        "báo cáo chuyển hệ thống email nội bộ lên đám mây",
+        "đánh giá ba thư viện nhận dạng chữ viết tay tiếng Việt",
+        "báo cáo kiểm tra an toàn mạng cho văn phòng 30 máy",
+        "kết quả thử nghiệm cảm biến đo độ ẩm đất",
+        "báo cáo tối ưu tốc độ tải trang của một website tin tức"
+      ],
+      "mau_giong": "Lúc 09:12 ngày 05/10, cảnh báo từ Grafana báo số kết nối tới máy chủ PostgreSQL chính đạt 500/500. Dịch vụ đặt hàng trả lỗi 503 từ 09:14. Nguyên nhân: bản cập nhật lúc 08:50 đặt sai thời gian chờ của pool kết nối (30 phút thay vì 30 giây), các kết nối không được trả lại. Đã quay lại bản trước lúc 09:51. Việc cần làm: thêm kiểm tra cấu hình vào CI."
+    },
+    "course_project": {
+      "kieu_bai": "một báo cáo bài tập lớn của nhóm sinh viên",
+      "do_dai": "khoảng 800 chữ",
+      "topics": [
+        "xây dựng ứng dụng quản lý thư viện cho trường",
+        "robot dò đường bằng cảm biến hồng ngoại",
+        "website đặt lịch khám cho phòng khám nhỏ",
+        "phân tích dữ liệu giá nhà trọ quanh trường",
+        "trò chơi học từ vựng tiếng Anh cho học sinh tiểu học",
+        "hệ thống tưới cây tự động dùng Arduino",
+        "chatbot trả lời câu hỏi về quy chế đào tạo",
+        "thiết kế mạng cho một quán cà phê"
+      ],
+      "mau_giong": "Nhóm có 4 người. Tuấn làm phần đọc cảm biến, Linh viết giao diện, em và Hà lo cơ sở dữ liệu và báo cáo. Ban đầu nhóm định dùng Firebase nhưng bản miễn phí giới hạn 100 kết nối cùng lúc, nên đổi sang SQLite chạy trên Raspberry Pi. Bản đầu tiên tưới quá tay, chậu húng chết sau 3 ngày; phải chỉnh lại ngưỡng độ ẩm từ 40% xuống 30%."
+    },
+    "student_essay": {
+      "kieu_bai": "một bài tiểu luận môn học của sinh viên",
+      "do_dai": "khoảng 800 chữ",
+      "topics": [
+        "vai trò của gia đình trong giáo dục đạo đức cho trẻ",
+        "tác động của mạng xã hội đến thói quen đọc",
+        "hình ảnh người phụ nữ trong ca dao",
+        "vấn đề rác thải nhựa ở đô thị",
+        "quan điểm của Hồ Chí Minh về đoàn kết",
+        "văn hóa ứng xử nơi công cộng của giới trẻ",
+        "kinh tế chia sẻ và xe công nghệ",
+        "bảo tồn làng nghề truyền thống"
+      ],
+      "mau_giong": "Ở quê em, làng gốm Thổ Hà giờ chỉ còn vài hộ làm. Năm 2019 em về thực tế cùng lớp, hỏi bác Nguyễn Văn Thịnh thì bác bảo một lò nung mỗi tháng lãi chưa tới 5 triệu, con cháu đi làm công ty hết. Theo em, bảo tồn làng nghề không thể chỉ dựa vào tình cảm của người già; phải có người mua thì người trẻ mới ở lại."
+    }
+  }
+}

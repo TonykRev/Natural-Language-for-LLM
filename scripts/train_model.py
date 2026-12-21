@@ -14,6 +14,9 @@ profile văn người (profile chỉ lấy văn trước 30/11/2022).
 --report: dựng profile + mô hình từ phần train, chấm phần test, in AUC theo từng
 nguồn AI, từng kiểu lời nhắc và từng thể loại.
 --all: dựng từ toàn bộ (train + test) để đóng gói.
+--group-generated: văn Gemini, DeepSeek, Qwen (scripts/gen_ai_samples.py) mỗi mô hình
+tính là một nguồn, thay vì mỗi kiểu lời nhắc một nguồn như Claude. Nên bật khi
+thêm cả ba mô hình, để 9 nguồn mới không lấn 6 nguồn cũ.
 """
 from __future__ import annotations
 
@@ -35,6 +38,14 @@ from vnstyle.profile import build_profile, save_profile  # noqa: E402
 from vnstyle.rules import find_matches, load_rules  # noqa: E402
 
 GROUP = {"claude_v0_A": "claude_A", "claude_v0_B": "claude_B"}
+GENERATED = ("gemini", "deepseek", "qwen")
+
+
+def group_generated() -> None:
+    """Weight Gemini / DeepSeek / Qwen per model instead of per prompt variant."""
+    for prov in GENERATED:
+        for v in "ABC":
+            GROUP[f"{prov}_{v}"] = prov
 HUMAN_EXTRA_SHARE = 0.15
 
 
@@ -177,7 +188,10 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--profile-out")
     ap.add_argument("--json-out")
+    ap.add_argument("--group-generated", action="store_true")
     a = ap.parse_args(argv)
+    if a.group_generated:
+        group_generated()
     rows = json.load(open(a.manifest, encoding="utf-8"))
     # strict_genre rules only fire for genres with no training data (vnstyle/genres.py); leave them out.
     rule_ids = [r.id for r in load_rules() if not r.strict_genre]

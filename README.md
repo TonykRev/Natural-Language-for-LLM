@@ -7,6 +7,7 @@
 - **Gợi ý viết lại.** Lệnh `vnstyle rewrite` và tool MCP `rewrite_hints` trả về từng chỗ bị luật bắt, câu chứa nó và câu gợi ý viết lại. Prompt `viet_hai_luot` và `sua_ban_nhap` cho quy trình hai lượt: viết nháp, chạy checker, tự sửa. Xem [`docs/prompt-hai-luot.md`](docs/prompt-hai-luot.md).
 - **Giọng riêng.** `vnstyle voice build` dựng profile từ thư mục bài của bạn. `vnstyle check --voice <tên>` cho biết bài lệch giọng bạn bao nhiêu và lệch ở đâu.
 - **Thể loại mới:** `tech_report` (báo cáo kỹ thuật), `course_project` (bài tập lớn), `student_essay` (tiểu luận). Repo chưa có dữ liệu cho chúng; xem [`docs/the-loai-moi.md`](docs/the-loai-moi.md) để biết checker làm gì khác và cách tự dựng profile.
+- **Nguồn AI mới:** `scripts/gen_ai_samples.py` sinh văn từ Gemini, DeepSeek, Qwen theo bộ đề `scripts/de_bai.json`, để bạn tự đo và huấn luyện lại. Xem [`docs/sinh-van-ai.md`](docs/sinh-van-ai.md).
 - Điểm chấm của 7 thể loại cũ giống hệt bản 0.2. Test `tests/test_baseline.py` khóa điểm của 455 cặp văn bản và thể loại.
 
 ## Đo được gì
@@ -206,7 +207,7 @@ Văn bản gốc nằm ngoài repo, ở `../data/` (xem `../data/README.md`), v�
 
 ## Hạn chế
 
-- Văn Claude dặn kỹ chỉ có 108 bài và thiếu thể loại công nghệ, bảo mật. Chưa có văn Gemini và các mô hình tiếng Việt.
+- Văn Claude dặn kỹ chỉ có 108 bài và thiếu thể loại công nghệ, bảo mật. Chưa có văn Gemini, DeepSeek, Qwen trong dữ liệu huấn luyện; có script để tự sinh (`docs/sinh-van-ai.md`).
 - Văn ChatGPT/GPT-4 là câu trả lời cho lời nhắc đa dạng, không cùng chủ đề với văn người, nên một phần chênh lệch là do loại văn bản.
 - Với văn Claude đã dặn kỹ, ở ngưỡng 50 điểm bộ chấm chỉ bắt được khoảng một nửa. Một kiểu dặn mới có thể né được.
 - Một số đặc trưng có trọng số (dấu ba chấm, ngoặc đơn) dễ bị thêm vào cho có. Gợi ý sửa nên đọc như lời khuyên về nhịp văn, không phải mẹo né bộ chấm.
